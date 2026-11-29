@@ -33,7 +33,7 @@ DEF5 = [0, 1, 2, 3, 4]
 NL = 8
 T0 = np.datetime64("2024-01-01T00:00")
 NH = int((np.datetime64("2026-12-01T00:00") - T0) / np.timedelta64(1, "h"))
-OFF = 21                                  # yerel (UTC+3) 2 Oca 2024 00.00 = UTC 1 Oca 21.00
+OFF = 22                                  # yerel gün 01.00 … 24.00 damgaları (yağış önceki saatin toplamı; 29 Kas 2026)
 ND = (NH - OFF) // 24
 DSTART = OFF + 24 * np.arange(ND)         # her yerel günün ilk model saati (indeks)
 def hix(s): return int((np.datetime64(s) - T0) / np.timedelta64(1, "h"))

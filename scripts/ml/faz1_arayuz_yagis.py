@@ -38,7 +38,7 @@ SETS = {"V5": [IFS, GFS, ICON, UKMO, ARP], "V5-ARPEGE": [IFS, GFS, ICON, UKMO], 
 NL = 8
 T0 = np.datetime64("2024-01-01T00:00")
 NH = int((np.datetime64("2026-12-01T00:00") - T0) / np.timedelta64(1, "h"))
-OFF = 21; ND = (NH - OFF) // 24; DSTART = OFF + 24 * np.arange(ND)
+OFF = 22; ND = (NH - OFF) // 24; DSTART = OFF + 24 * np.arange(ND)
 def hix(s): return int((np.datetime64(s) - T0) / np.timedelta64(1, "h"))
 TR_END, TE_END = hix("2025-11-01T00:00") - 3, hix("2026-11-01T00:00") - 3
 DSPLIT = np.where(DSTART < TR_END, 0, np.where(DSTART < TE_END, 1, 2))
