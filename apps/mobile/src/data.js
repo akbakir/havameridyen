@@ -74,15 +74,9 @@ export function gust(m, i) {
 export const daysOf = (times) => groupDays(times);
 export const dayIndexOf = (days, i) => Math.max(0, days.findIndex((d) => i >= d.h0 && i < d.h1));
 
-// Önceki saati kapsayan değerler (yağış, kar, hamle) günün a0–a1 saatlerinden (damga 01:00 … ertesi gün 00:00;
-// 29 Kas 2026, lib/agreement.js groupDays); anlık değerler h0–h1'den.
-const ACC_KEYS = new Set(["precip_amount", "snowfall", "showers", "wind_gust"]);
-const dayRange = (day, key) => (ACC_KEYS.has(key) ? [day.a0 ?? day.h0, day.a1 ?? day.h1] : [day.h0, day.h1]);
-
 export function dayVals(m, key, day) {
   const a = [];
-  const [i0, i1] = dayRange(day, key);
-  for (let i = i0; i < i1; i++) {
+  for (let i = day.h0; i < day.h1; i++) {
     const v = val(m, key, i);
     if (v != null) a.push(v);
   }
@@ -108,8 +102,12 @@ export const daySnow = (m, day) => {
   return a.length ? sum(a) : null;
 };
 export function hasSnowDay(m, day) {
-  if (dayVals(m, "snowfall", day).some((s) => s >= 0.05)) return true;
-  return dayVals(m, "snow_depth", day).some((sd) => sd >= 0.05);
+  for (let i = day.h0; i < day.h1; i++) {
+    const s = val(m, "snowfall", i);
+    const sd = val(m, "snow_depth", i);
+    if ((s != null && s >= 0.05) || (sd != null && sd >= 0.05)) return true;
+  }
+  return false;
 }
 
 // Son 12 saatin toplam yağışı (MGM şiddet sınıfı için)
@@ -163,8 +161,8 @@ export function hakim(m, day) {
 export function dayGust(m, day) {
   let g = null;
   let at = null;
-  const [i0, i1] = dayRange(day, "wind_gust");
-  for (let i = i0; i < i1; i++) {
+  // Hamle önceki saatin en büyüğü: günün a0–a1 saatleri (damga 01:00 … ertesi gün 00:00; 29 Kas 2026)
+  for (let i = day.a0 ?? day.h0; i < (day.a1 ?? day.h1); i++) {
     const v = gust(m, i);
     if (v != null && (g == null || v > g)) {
       g = v;
