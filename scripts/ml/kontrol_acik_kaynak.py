@@ -84,7 +84,7 @@ def station_list():
         icao = next((x for x in parts[4:] if len(x) == 4 and x.isalpha() and x.isupper() and x.startswith("LT")), "")
         rows.append((parts[0], lat, lon, elev, wmo, icao))
     L = pd.DataFrame(rows, columns=["id", "lat", "lon", "elev", "wmo", "icao"])
-    L = L[(L.lat.between(35.5, 42.5)) & (L.lon.between(25.5, 45.0))].drop_duplicates("id")
+    L = L[(L.lat.between(35.5, 42.5)) & (L.lon.between(25.5, 45.0)) & L.id.str.startswith("TU")].drop_duplicates("id")   # yalnız Türkiye
     return L
 
 def match(L):
@@ -137,7 +137,7 @@ def read_one(path, fmt):
 def download(M):
     ids = sorted(set(M.ghcnh_id) - {""})
     print(f"GHCNh: {len(ids)} istasyon × {len(YEARS)} yıl indirilecek (var olanlar atlanır)")
-    fmt_ok = None; parts = []
+    fmt_ok = None; parts = []; n_ok = n_yok = 0
     for i, gid in enumerate(ids):
         for y in YEARS:
             have = [p for p in HAM.glob(f"GHCNh_{gid}_{y}.*")]
@@ -147,17 +147,22 @@ def download(M):
                     url = tpl.format(y=y, id=gid)
                     try:
                         b = get(url); ext = "parquet" if fmt == "parquet" else "psv"
-                        (HAM / f"GHCNh_{gid}_{y}.{ext}").write_bytes(b); fmt_ok = tpl; have = [HAM / f"GHCNh_{gid}_{y}.{ext}"]; break
+                        (HAM / f"GHCNh_{gid}_{y}.{ext}").write_bytes(b); fmt_ok = tpl; have = [HAM / f"GHCNh_{gid}_{y}.{ext}"]
+                        n_ok += 1; break
                     except Exception as e:
-                        if i == 0 and y == YEARS[0]: print("  denendi:", url, "→", e)
-                        time.sleep(0.3)
+                        if fmt_ok is None and n_yok < 3: print("\n  denendi:", url, "→", e)
+                        time.sleep(0.2)
+                else:
+                    n_yok += 1
+                    if fmt_ok is None and n_yok >= 12:
+                        sys.exit("\nİlk 12 istasyon-yılın hiçbiri indirilemedi; adres kalıbı yanlış olabilir. 'denendi' satırlarını Claude'a iletin.")
             for p in have:
                 try:
                     d = read_one(p, "parquet" if p.suffix == ".parquet" else "psv")
                     if d is not None: d["ghcnh_id"] = gid; parts.append(d)
                 except Exception as e:
                     print("  okunamadı:", p.name, e)
-        print(f"\r  {i+1}/{len(ids)} {gid}", end="", flush=True)
+        print(f"\r  {i+1}/{len(ids)} {gid} · indirilen {n_ok} · bulunamayan {n_yok}   ", end="", flush=True)
     print()
     if not parts: sys.exit("Hiç GHCNh dosyası indirilemedi / okunamadı. Yukarıdaki 'denendi' satırlarını Claude'a iletin.")
     G = pd.concat(parts, ignore_index=True)
