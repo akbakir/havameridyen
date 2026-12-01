@@ -9,9 +9,9 @@ Yöntemler (hepsi aynı saatlerde kıyaslanır):
   ortanca5_ham        sitedeki ortanca (5 model)
   emos_bugun          faz1.py'deki EMOS: sapması düzeltilmiş modeller, ridge + yayılım regresyonu, genişleyen pencere, aylık
   emos_crps_genis     aynı girdi ve pencere, parametreler CRPS en küçüklemeyle  (yalnız kayıp fonksiyonunun etkisi)
-  emos_crps30         sapması düzeltilmiş modeller, CRPS, son 30 gün, haftalık yenileme  (plan)
+  emos_crps30         sapması düzeltilmiş modeller, CRPS, son 30 gün, 2 haftada bir yenileme  (plan)
   emos_crps60         aynı, son 60 gün  (plan)
-  emos_crps60_ham     ham modeller + gün içi harmonikler (24 ve 12 saatlik sin/cos), CRPS, son 60 gün, haftalık
+  emos_crps60_ham     ham modeller + gün içi harmonikler (24 ve 12 saatlik sin/cos), CRPS, son 60 gün, 2 haftada bir
                       (sapma düzeltmesi yok; sapmayı pencere ve harmonikler öğrenir — planın en yalın hâli)
 Sapma düzeltmesi faz1.py ile aynı: istasyon × saat + istasyon × saat × ay kalıntısı, n + 20 büzülme, o aydan önceki veriyle.
 Kayan pencerede, pencerede en az %40 saat dolu olan modeller girer; satır sayısı yetmezse en seyrek model çıkar.
@@ -80,10 +80,14 @@ def fit_ridge(A, S2, y):
     c, d = np.linalg.lstsq(np.c_[np.ones(len(y)), S2], (y - A @ b) ** 2, rcond=None)[0]
     return b, max(c, 0.05), max(d, 0.0)
 
-def fit_crps(A, S2, y, pen):
-    """μ = A·b, σ² = e^g + e^h·S2; ortalama CRPS + ridge (pen sütunlarında) en küçüklenir."""
-    b0, c0, d0 = fit_ridge(A, S2, y)
-    th0 = np.r_[b0, np.log(c0), np.log(max(d0, 1e-3))]
+def fit_crps(A, S2, y, pen, warm=None):
+    """μ = A·b, σ² = e^g + e^h·S2; ortalama CRPS + ridge (pen sütunlarında) en küçüklenir.
+    warm: bir önceki eğitimin parametreleri (aynı boyutta ise başlangıç olarak kullanılır — hız)."""
+    if warm is not None and len(warm) == A.shape[1] + 2:
+        th0 = warm
+    else:
+        b0, c0, d0 = fit_ridge(A, S2, y)
+        th0 = np.r_[b0, np.log(c0), np.log(max(d0, 1e-3))]
     k = A.shape[1]; n = len(y); lam = 1.0 / n
     def f(th):
         b, g, h = th[:k], th[k], th[k + 1]
@@ -94,9 +98,9 @@ def fit_crps(A, S2, y, pen):
         gb = A.T @ dmu / n + 2 * lam * b * pen
         gg = np.mean(ds * np.exp(g) / (2 * s)); gh = np.mean(ds * np.exp(h) * S2 / (2 * s))
         return L.mean() + lam * np.sum(pen * b * b), np.r_[gb, gg, gh]
-    r = minimize(f, th0, jac=True, method="L-BFGS-B", options={"maxiter": 200})
+    r = minimize(f, th0, jac=True, method="L-BFGS-B", options={"maxiter": 80, "ftol": 1e-7, "gtol": 1e-5})
     th = r.x if np.all(np.isfinite(r.x)) else th0
-    return th[:k], float(np.exp(th[k])), float(np.exp(th[k + 1]))
+    return th[:k], float(np.exp(th[k])), float(np.exp(th[k + 1])), th
 
 def predict(b, c, d, A, S2):
     return A @ b, np.sqrt(c + d * S2)
@@ -122,7 +126,7 @@ print(f"Gözlem: {obsf.name} · {len(OT)} istasyon")
 AGG = np.zeros((len(METHODS), NL, 6))            # n, Σe, Σ|e|, Σe², Σcrps, kapsama80
 AYM = np.zeros((len(METHODS), 12, 2))            # öncü 1: n, Σ|e| (test ayları)
 IST = np.zeros((NS, len(METHODS), 2))            # öncü 1: n, Σ|e|
-WEEK = 7 * 24
+WEEK = 14 * 24                                   # kayan pencerede yenileme: 2 haftada bir (hız; 1 Ara)
 
 def window_models(X, k, minfrac):
     """kayan pencerede yeterince dolu modeller (en doludan seyreğe)"""
@@ -136,6 +140,7 @@ def station(si, P, obs):
         te = okO.copy(); te[:TE0] = False; te[TE1:] = False
         if te.sum() < 500: continue
         F = {k: np.full(NH, np.nan) for k in METHODS}; S = {k: np.full(NH, np.nan) for k in EMOS}
+        WARM = {}                                                    # kayan pencere: (yöntem, modeller) → son parametreler
         c5 = np.sum(~np.isnan(X[:5]), 0)
         F["ortanca5_ham"] = np.where(c5 >= 3, np.nanmedian(X[:5], 0), np.nan)
         for mi in TEST_MONTHS:
@@ -162,9 +167,11 @@ def station(si, P, obs):
                 Z = Xc[ae]; A = np.c_[np.ones(ktr.sum()), Z[:, ktr].T]; S2 = np.var(Z[:, ktr], 0); y = obs[ktr]
                 kh = here & full; Ah = np.c_[np.ones(kh.sum()), Z[:, kh].T]; S2h = np.var(Z[:, kh], 0)
                 pen = np.r_[0, np.ones(len(ae))]
-                for key, fit in (("emos_bugun", lambda: fit_ridge(A, S2, y)), ("emos_crps_genis", lambda: fit_crps(A, S2, y, pen))):
-                    b, c, d = fit()
-                    F[key][kh], S[key][kh] = predict(b, c, d, Ah, S2h)
+                b, c, d = fit_ridge(A, S2, y)
+                F["emos_bugun"][kh], S["emos_bugun"][kh] = predict(b, c, d, Ah, S2h)
+                wk_ = ("genis", tuple(ae))
+                b, c, d, WARM[wk_] = fit_crps(A, S2, y, pen, WARM.get(wk_))
+                F["emos_crps_genis"][kh], S["emos_crps_genis"][kh] = predict(b, c, d, Ah, S2h)
             # --- kayan pencere, haftalık yenileme ---
             idx = np.where(HMON == mi)[0]; m0, m1 = idx[0], idx[-1] + 1
             for w0 in range(m0, m1, WEEK):
@@ -186,7 +193,8 @@ def station(si, P, obs):
                     A = np.c_[np.ones(ktr.sum()), H[ktr], Z[:, ktr].T]; S2 = np.var(Z[:, ktr], 0)
                     Ah = np.c_[np.ones(kh.sum()), H[kh], Z[:, kh].T]; S2h = np.var(Z[:, kh], 0)
                     pen = np.r_[0, np.zeros(H.shape[1]), np.ones(len(ms))]
-                    b, c, d = fit_crps(A, S2, obs[ktr], pen)
+                    wk_ = (key, tuple(ms))
+                    b, c, d, WARM[wk_] = fit_crps(A, S2, obs[ktr], pen, WARM.get(wk_))
                     F[key][kh], S[key][kh] = predict(b, c, d, Ah, S2h)
         common = te.copy()
         for k in METHODS: common &= ~np.isnan(F[k])
