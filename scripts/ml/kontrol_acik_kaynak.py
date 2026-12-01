@@ -140,6 +140,8 @@ def download(M):
     ids = sorted(set(M.ghcnh_id) - {""})
     print(f"GHCNh: {len(ids)} istasyon × {len(YEARS)} yıl indirilecek (var olanlar atlanır)")
     fmt_ok = None; parts = []; n_ok = n_yok = 0
+    if any(HAM.glob("GHCNh_*.parquet")): fmt_ok = FILE_URLS[0][1]          # önceki indirme çalışmış: kalıp doğru
+    elif any(HAM.glob("GHCNh_*.psv")): fmt_ok = FILE_URLS[1][1]
     for i, gid in enumerate(ids):
         for y in YEARS:
             have = [p for p in HAM.glob(f"GHCNh_{gid}_{y}.*")]
@@ -152,7 +154,7 @@ def download(M):
                         (HAM / f"GHCNh_{gid}_{y}.{ext}").write_bytes(b); fmt_ok = tpl; have = [HAM / f"GHCNh_{gid}_{y}.{ext}"]
                         n_ok += 1; break
                     except Exception as e:
-                        if fmt_ok is None and n_yok < 3: print("\n  denendi:", url, "→", e)
+                        if fmt_ok is None and n_yok < 1: print("\n  denendi:", url, "→", e)
                         time.sleep(0.2)
                 else:
                     n_yok += 1
