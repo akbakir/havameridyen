@@ -107,7 +107,9 @@ def match(L):
     return pd.DataFrame(out, columns=["istasyon", "yerel", "ghcnh_id", "eslesme", "uzaklik_km"])
 
 # ---------------- 2. indirme + çözümleme ----------------
-KEEP = ["temperature", "precipitation_6_hour", "precipitation_12_hour", "precipitation_24_hour"]
+PLEN = [1, 3, 6, 9, 12, 15, 18, 21, 24]                                   # GHCNh birikim süreleri (sa)
+PCOL = {L: ("precipitation" if L == 1 else f"precipitation_{L}_hour") for L in PLEN}
+KEEP = ["temperature"] + [PCOL[L] for L in PLEN]
 GOOD_QC = {"", "0", "1", "4", "5", "9", "A", "C", "I", "M", "P", "R", "U"}
 
 def read_one(path, fmt):
@@ -173,7 +175,10 @@ def download(M):
 L = station_list()
 M = match(L); M.to_csv(OUT / "kapsama.csv", index=False)
 print(f"GHCNh Türkiye istasyonu: {len(L)} · eşleşen: {(M.ghcnh_id != '').sum()}/{len(M)}")
-G = pd.read_parquet(OBS / "ghcnh.parquet") if (OBS / "ghcnh.parquet").exists() and "--indir" not in sys.argv else download(M)
+G = pd.read_parquet(OBS / "ghcnh.parquet") if (OBS / "ghcnh.parquet").exists() and "--indir" not in sys.argv else None
+if G is not None and not all(c in G.columns for c in KEEP):
+    print("ghcnh.parquet eski sütunlarla; ham dosyalardan yeniden kuruluyor (indirme yok)"); G = None
+if G is None: G = download(M)
 if "--indir" in sys.argv: sys.exit(0)
 
 # ---------------- 3. YEREL ve diğer gözlemler (saat dizileri) ----------------
@@ -192,12 +197,17 @@ del Y
 # GHCNh: saat başı (±10 dk) sıcaklık; yağış toplamları bitiş saatine
 G["ts"] = pd.to_datetime(G.ts); mm = G.ts.dt.minute
 G["i"] = hi(G.ts.dt.round("h")); G = G[(G.i >= 0) & (G.i < NH)]
-GT, G6, G12, G24 = {}, {}, {}, {}
+GT, GP = {}, {}                                     # GP[id][L] = L saatlik birikim, bitiş saatine
+te = (G.i >= int((np.datetime64("2025-11-01") - T0) / np.timedelta64(1, "h"))) & (G.i < int((np.datetime64("2026-11-01") - T0) / np.timedelta64(1, "h")))
+PDIAG = {L: G.loc[te & G[PCOL[L]].notna()].assign(h=lambda x: x.ts.dt.round("h").dt.hour).groupby("h").size() for L in PLEN}
 for gid, g in G.groupby("ghcnh_id"):
     m_ = (mm.loc[g.index] <= 10) | (mm.loc[g.index] >= 50)
-    for D, col, msk in ((GT, "temperature", m_), (G6, "precipitation_6_hour", None), (G12, "precipitation_12_hour", None), (G24, "precipitation_24_hour", None)):
-        a = np.full(NH, np.nan, np.float32); gg = g if msk is None else g[msk]; gg = gg[gg[col].notna()]
-        a[gg.i.values] = gg[col].values; D[gid] = a
+    gg = g[m_ & g.temperature.notna()]; a = np.full(NH, np.nan, np.float32); a[gg.i.values] = gg.temperature.values; GT[gid] = a
+    GP[gid] = {}
+    for L in PLEN:
+        gg = g[g[PCOL[L]].notna()]
+        if gg.empty: continue
+        a = np.full(NH, np.nan, np.float32); a[gg.i.values] = gg[PCOL[L]].values; GP[gid][L] = a
 # METAR (havalimanları; GHCNh'de sıcaklık yoksa yedek)
 MT = {}
 if (OBS / "metar.parquet").exists():
@@ -227,15 +237,19 @@ for s, (_, m) in zip(stations, M.iterrows()):
                        round(float(np.mean(np.abs(d) <= 0.5)), 3) if k.any() else np.nan))
     # yağış: 06–06 UTC günü
     yr = YR.get(no)
-    if yr is None or m.ghcnh_id not in G6: continue
-    p6, p12, p24 = G6[m.ghcnh_id], G12[m.ghcnh_id], G24[m.ghcnh_id]
+    if yr is None or m.ghcnh_id not in GP: continue
+    P = GP[m.ghcnh_id]; Ls = sorted(P, reverse=True)
     for d0 in range(6 + 24 * ((TE0 - 6) // 24 + 1), TE1 - 24, 24):     # d0 = günün 06 UTC'si; bitiş d0+24
         e = d0 + 24
         if np.isnan(yr[d0:e]).sum() > 2: continue
         yo = float(np.nansum(yr[d0:e]))
-        if not np.isnan(p24[e]): sv, how = float(p24[e]), "24"
-        elif not np.isnan(p12[e]) and not np.isnan(p12[e - 12]): sv, how = float(p12[e] + p12[e - 12]), "2x12"
-        elif all(not np.isnan(p6[e - 6 * j]) for j in range(4)): sv, how = float(sum(p6[e - 6 * j] for j in range(4))), "4x6"
+        # d0'dan e'ye ardışık birikimlerle örtme (uzun parçalar önce): best[t] = (toplam, parçalar)
+        best = {d0: (0.0, ())}
+        for t in range(d0 + 1, e + 1):
+            for L in Ls:
+                if t - L in best and not np.isnan(P[L][t]):
+                    best[t] = (best[t - L][0] + float(P[L][t]), best[t - L][1] + (L,)); break
+        if e in best: sv, how = best[e][0], "+".join(str(x) for x in best[e][1])
         else: sv, how = np.nan, "yok"
         rows_r.append((s["id"], d0, yo, sv, how))
 KT = pd.DataFrame(rows_t, columns=["istasyon", "kaynak", "eslesme", "n_saat", "test_yili_doluluk", "mae", "sapma", "pay_05"])
@@ -248,9 +262,14 @@ if (OBS / "ogimet_synop.csv").exists() and (OBS / "yerel_gunluk.parquet").exists
     O = pd.read_csv(OBS / "ogimet_synop.csv", header=None, names=["no", "d", "hh", "t"], dtype={"d": str})
     O["date"] = pd.to_datetime(O.d); O = O.pivot_table(index=["no", "date"], columns="hh", values="t", aggfunc="first").reset_index()
     O = O.rename(columns={6: "omin", 18: "omax"})
-    yg = pd.read_parquet(OBS / "yerel_gunluk.parquet"); yg["no"] = yg.no.astype(int); yg = yg[yg.qc.fillna("") == ""]
-    c = O.merge(yg, on=["no", "date"])
-    ext = {k: (c[a] - c[b]).dropna() for k, a, b in (("maks", "omax", "tmax"), ("min", "omin", "tmin"))}
+    # yerel_gunluk.parquet Ogimet'le doldurulmuş olabilir → bağımsız karşılaştırma: YEREL saatlik maks (06–18) / min (18–06)
+    O = O[O.no.isin(YT.keys())]; O["i"] = hi(O.date); O = O[(O.i >= 24) & (O.i + 18 < NH)]
+    mx, mn = [], []
+    for no_, i_, ox, on in O[["no", "i", "omax", "omin"]].itertuples(index=False):
+        a = YT[int(no_)]
+        if not np.isnan(ox) and np.isnan(a[i_ + 6:i_ + 19]).sum() <= 1: mx.append(ox - np.nanmax(a[i_ + 6:i_ + 19]))
+        if not np.isnan(on) and np.isnan(a[i_ - 6:i_ + 7]).sum() <= 1: mn.append(on - np.nanmin(a[i_ - 6:i_ + 7]))
+    ext = {"maks": pd.Series(mx), "min": pd.Series(mn)}
 
 # ---------------- 5. EMOS etkisi (sıcaklık, ridge, genişleyen pencere) ----------------
 MODELS = ["ecmwf_ifs", "gfs_seamless", "icon_seamless", "ukmo_seamless", "meteofrance_seamless",
@@ -307,13 +326,19 @@ for si, s in enumerate(cov_ids):
         te = np.zeros(NH, bool); te[TE0:TE1] = True
         k = te & ~np.isnan(yt) & ~np.isnan(fy) & ~np.isnan(fo) & ~np.isnan(med)
         for j, f in enumerate((med, fy, fo)): E[j, n] += [k.sum(), np.abs(f[k] - yt[k]).sum()]
-        if n == 1 and k.any(): EI.append((s["id"], np.abs(fy[k] - yt[k]).mean(), np.abs(fo[k] - yt[k]).mean()))
+        if k.any(): EI.append((s["id"], n, np.abs(fy[k] - yt[k]).mean(), np.abs(fo[k] - yt[k]).mean(), int(k.sum())))
     print(f"\r  {si+1}/{len(cov_ids)} {s['id']} · {(time.time()-t0)/60:.1f} dk", end="", flush=True)
 print()
 ER = pd.DataFrame({"oncu_gun": range(NL), "ortanca5_site": E[0, :, 1] / np.maximum(E[0, :, 0], 1),
                    "emos_yerel_hedef": E[1, :, 1] / np.maximum(E[1, :, 0], 1), "emos_acik_hedef": E[2, :, 1] / np.maximum(E[2, :, 0], 1)}).round(3)
 ER.to_csv(OUT / "emos.csv", index=False)
-EI = pd.DataFrame(EI, columns=["istasyon", "mae_yerel_hedef", "mae_acik_hedef"])
+EI = pd.DataFrame(EI, columns=["istasyon", "oncu_gun", "mae_yerel_hedef", "mae_acik_hedef", "n"]); EI.to_csv(OUT / "emos_istasyon.csv", index=False)
+# kalite süzgeci: açık kaynak ↔ YEREL saatlik sıcaklık MAE ≤ 0,5 °C ve |sapma| ≤ 0,3 °C olan istasyonlar
+TEMIZ = set(KT[(KT.mae <= 0.5) & (KT.sapma.abs() <= 0.3)].istasyon)
+def ozet_emos(df):
+    g = df.assign(a=df.mae_yerel_hedef * df.n, b=df.mae_acik_hedef * df.n).groupby("oncu_gun")[["a", "b", "n"]].sum()
+    return pd.DataFrame({"emos_yerel_hedef": g.a / g.n, "emos_acik_hedef": g.b / g.n, "fark_%": 100 * (g.b / g.a - 1)}).round(3)
+ER2 = ozet_emos(EI[EI.istasyon.isin(TEMIZ)]); ER2.to_csv(OUT / "emos_temiz.csv")
 
 # ---------------- 6. özet ----------------
 with open(OUT / "ozet.txt", "w", encoding="utf-8") as fo:
@@ -332,14 +357,16 @@ with open(OUT / "ozet.txt", "w", encoding="utf-8") as fo:
         fo.write("   En kötü 10 istasyon (MAE):\n" + KT.sort_values("mae", ascending=False).head(10).to_string(index=False) + "\n\n")
     if ext:
         for k, d in ext.items():
-            fo.write(f"2b. Günlük {k}, Ogimet ↔ YEREL: {len(d)} gün · MAE {d.abs().mean():.2f} °C · sapma {d.mean():+.2f} · "
+            fo.write(f"2b. Günlük {k}, Ogimet ↔ YEREL saatlik {'maks (06–18 UTC)' if k == 'maks' else 'min (18–06 UTC)'}: {len(d)} gün · MAE {d.abs().mean():.2f} °C · sapma {d.mean():+.2f} · "
                      f"|fark| ≤ 0,5 °C %{100 * (d.abs() <= 0.5).mean():.0f}\n")
         fo.write("\n")
     if not KR.empty:
         r = KR; v = r.dropna(subset=["acik_mm"])
         fo.write(f"2c. 24 saatlik yağış (06–06 UTC), GHCNh ↔ YEREL, test yılı: {r.istasyon.nunique()} istasyon, {len(r)} gün\n")
-        fo.write(f"   rapor tamlığı %{100 * len(v) / max(len(r), 1):.0f} (24 sa %{100 * (r.nasil == '24').mean():.0f}, "
-                 f"2×12 %{100 * (r.nasil == '2x12').mean():.0f}, 4×6 %{100 * (r.nasil == '4x6').mean():.0f})\n")
+        fo.write(f"   rapor tamlığı %{100 * len(v) / max(len(r), 1):.0f} · en sık birleşimler: "
+                 + ", ".join(f"{k} %{100 * x:.0f}" for k, x in r.nasil.value_counts(normalize=True).head(6).items()) + "\n")
+        tam = v.groupby("istasyon").size() / r.groupby("istasyon").size()
+        fo.write(f"   istasyon tamlığı ortanca %{100 * tam.median():.0f} · ≥ %80 tam istasyon {int((tam >= 0.8).sum())}/{r.istasyon.nunique()}\n")
         if len(v):
             yw, ow = v.yerel_mm >= 0.2, v.acik_mm >= 0.2
             fo.write(f"   toplam oranı (açık / YEREL) {v.acik_mm.sum() / max(v.yerel_mm.sum(), 1e-9):.2f} · korelasyon {v.yerel_mm.corr(v.acik_mm):.2f}\n")
@@ -347,11 +374,14 @@ with open(OUT / "ozet.txt", "w", encoding="utf-8") as fo:
                      f"yalnız YEREL {np.mean(yw & ~ow):.3f}, yalnız açık {np.mean(~yw & ow):.3f}\n")
             ww = v[yw | ow]; fo.write(f"   yağışlı günlerde MAE {np.abs(ww.acik_mm - ww.yerel_mm).mean():.2f} mm "
                                       f"· |fark| ≤ 1 mm %{100 * (np.abs(ww.acik_mm - ww.yerel_mm) <= 1).mean():.0f}\n")
-            st_ = v.groupby("istasyon").apply(lambda g: pd.Series({"gun": len(g), "oran": g.acik_mm.sum() / max(g.yerel_mm.sum(), 1e-9)}))
+            gs = v.groupby("istasyon")[["acik_mm", "yerel_mm"]].sum(); st_ = pd.DataFrame({"oran": gs.acik_mm / gs.yerel_mm.clip(lower=1e-9)})
             fo.write(f"   istasyon toplam oranı ortanca {st_.oran.median():.2f} (%10–%90: {st_.oran.quantile(0.1):.2f}–{st_.oran.quantile(0.9):.2f})\n\n")
+    fo.write("2d. GHCNh yağış birikim süreleri, test yılı rapor sayısı (satır: süre sa, sütun: UTC saat):\n")
+    fo.write(pd.DataFrame(PDIAG).T.fillna(0).astype(int).to_string() + "\n\n")
     fo.write("3. Sıcaklık EMOS'u, YEREL'e karşı MAE (°C), açık kaynaklı istasyonlar:\n" + ER.to_string(index=False) + "\n")
+    fo.write(f"3b. Yalnız temiz eşleşen {len(TEMIZ & set(EI.istasyon))} istasyon (saatlik MAE ≤ 0,5 °C, |sapma| ≤ 0,3 °C):\n" + ER2.to_string() + "\n")
     if not EI.empty:
-        d = (EI.mae_acik_hedef - EI.mae_yerel_hedef) / EI.mae_yerel_hedef
+        e1 = EI[EI.oncu_gun == 1]; d = (e1.mae_acik_hedef - e1.mae_yerel_hedef) / e1.mae_yerel_hedef
         fo.write(f"   Öncü 1: açık kaynakla eğitmek istasyon başına MAE'yi ortanca %{100 * d.median():+.1f} değiştiriyor "
                  f"(%10–%90: %{100 * d.quantile(0.1):+.1f} … %{100 * d.quantile(0.9):+.1f})\n")
 print((OUT / "ozet.txt").read_text(encoding="utf-8"))
