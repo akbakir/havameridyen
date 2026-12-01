@@ -43,7 +43,9 @@ BASE = "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourl
 LIST_URLS = [f"{BASE}/doc/ghcnh-station-list.csv", f"{BASE}/doc/ghcnh-station-list.txt"]
 FILE_URLS = [("parquet", BASE + "/access/by-year/{y}/parquet/GHCNh_{id}_{y}.parquet"),
              ("psv", BASE + "/access/by-year/{y}/psv/GHCNh_{id}_{y}.psv"),
-             ("psv", BASE + "/access/by-year/{y}/GHCNh_{id}_{y}.psv")]
+             ("psv", BASE + "/access/by-year/{y}/GHCNh_{id}_{y}.psv"),
+             ("psv", "https://noaa-ghcnh-pds.s3.amazonaws.com/psv/by-year/{y}/GHCNh_{id}_{y}.psv"),       # AWS yansısı
+             ("parquet", "https://noaa-ghcnh-pds.s3.amazonaws.com/parquet/by-year/{y}/GHCNh_{id}_{y}.parquet")]
 UA = "havameridyen-ml-veri/1.0"
 stations = json.load(open(ROOT / "data/ml/stations.json", encoding="utf-8"))
 if "--test" in sys.argv: stations = stations[:4]
