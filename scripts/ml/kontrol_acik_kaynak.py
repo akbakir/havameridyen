@@ -223,6 +223,38 @@ if (OBS / "metar.parquet").exists():
 TE0 = int((np.datetime64("2025-11-01T00:00") - T0) / np.timedelta64(1, "h"))
 TE1 = int((np.datetime64("2026-11-01T00:00") - T0) / np.timedelta64(1, "h"))
 rows_t, rows_r = [], []
+OPR, NBT = {}, {}                                   # istasyon → açık kaynak saatlik yağış; blok kaynak sayacı
+HR = (np.arange(NH) % 24)
+def acik_saatlik(P):
+    """SYNOP (Türkiye): 00Z 6 sa (18–00), 06Z 12 sa (18–06), 12Z 6 sa (06–12), 18Z 12 sa (06–18); 06Z 7-grup 24 sa (06–06).
+    6 saatlik bloklar: 18–00 = R00; 00–06 = R06(12) − R00; 06–12 = R12; 12–18 = R18(12) − R12 (eksi → 0).
+    12 sa raporu 0 ise iki blok 0. Tek blok eksikse 24 sa (7-grup) − diğer üçü. Kalan 12 saatlik açık: 12'ye eşit bölünür.
+    Her 6 saatlik blok 6 eşit saate bölünür (saat h = h:00–h:59, YEREL ile aynı). Dönüş: saatlik dizi, blok kaynak sayacı."""
+    nan = np.full(NH, np.nan, np.float32)
+    p6, p12, p24 = P.get(6, nan), P.get(12, nan), P.get(24, nan)
+    B = np.full(NH, np.nan); how = np.zeros(NH, np.int8)    # B[e] = (e−6, e] bloğu; how: 1 doğrudan, 2 çıkarma, 3 24'ten, 4 12'den bölme
+    for e in range(6, NH):
+        h = HR[e]
+        if h % 6: continue
+        if h in (0, 12):
+            if not np.isnan(p6[e]): B[e], how[e] = p6[e], 1
+        else:                                               # 06, 18: 12 saatlik rapor
+            if not np.isnan(p12[e]) and p12[e] == 0: B[e] = 0; B[e - 6] = 0; how[e] = how[e - 6] = 1
+            elif not np.isnan(p12[e]) and not np.isnan(p6[e - 6]): B[e], how[e] = max(float(p12[e] - p6[e - 6]), 0.0), 2
+            elif not np.isnan(p6[e]): B[e], how[e] = p6[e], 1
+    for e in range(24, NH):                                 # 7-grup ile tek eksik blok
+        if HR[e] != 6 or np.isnan(p24[e]): continue
+        bl = [e, e - 6, e - 12, e - 18]; miss = [b for b in bl if np.isnan(B[b])]
+        if len(miss) == 1: B[miss[0]] = max(float(p24[e] - np.nansum(B[bl])), 0.0); how[miss[0]] = 3
+    for e in range(12, NH):                                 # 12 saatlik rapor var, iki blok da boş → 12'ye böl
+        if HR[e] in (6, 18) and not np.isnan(p12[e]) and np.isnan(B[e]) and np.isnan(B[e - 6]):
+            B[e] = B[e - 6] = float(p12[e]) / 2; how[e] = how[e - 6] = 4
+    A = np.full(NH, np.nan, np.float32)
+    for e in np.flatnonzero(~np.isnan(B)):
+        if e >= 6: A[e - 6:e] = B[e] / 6
+    cnt = {k: int((how[TE0:TE1] == k).sum()) for k in (1, 2, 3, 4)}
+    cnt[0] = int(sum(1 for e in range(TE0, TE1) if HR[e] % 6 == 0 and np.isnan(B[e])))
+    return A, cnt
 OPEN = {}                                           # istasyon → açık kaynak saatlik sıcaklık
 for s, (_, m) in zip(stations, M.iterrows()):
     no = int(s["yerel"]) if s.get("yerel") else None
@@ -237,26 +269,27 @@ for s, (_, m) in zip(stations, M.iterrows()):
                        round(float(np.mean(np.abs(d))), 3) if k.any() else np.nan,
                        round(float(np.mean(d)), 3) if k.any() else np.nan,
                        round(float(np.mean(np.abs(d) <= 0.5)), 3) if k.any() else np.nan))
-    # yağış: 06–06 UTC günü
+    # yağış: SYNOP 6RRRtR'den 6 saatlik bloklar → eşit bölünmüş saatlik seri (acik_saatlik) → pencereler
     yr = YR.get(no)
-    if yr is None or m.ghcnh_id not in GP: continue
-    P = GP[m.ghcnh_id]; Ls = sorted(P, reverse=True)
-    for d0 in range(6 + 24 * ((TE0 - 6) // 24 + 1), TE1 - 24, 24):     # d0 = günün 06 UTC'si; bitiş d0+24
-        e = d0 + 24
-        if np.isnan(yr[d0:e]).sum() > 2: continue
-        yo = float(np.nansum(yr[d0:e]))
-        # d0'dan e'ye ardışık birikimlerle örtme (uzun parçalar önce): best[t] = (toplam, parçalar)
-        best = {d0: (0.0, ())}
-        for t in range(d0 + 1, e + 1):
-            for L in Ls:
-                if t - L in best and not np.isnan(P[L][t]):
-                    best[t] = (best[t - L][0] + float(P[L][t]), best[t - L][1] + (L,)); break
-        if e in best: sv, how = best[e][0], "+".join(str(x) for x in best[e][1])
-        else: sv, how = np.nan, "yok"
-        rows_r.append((s["id"], d0, yo, sv, how))
+    if m.ghcnh_id not in GP: continue
+    A, NB = acik_saatlik(GP[m.ghcnh_id]); OPR[s["id"]] = A
+    for k_, v_ in NB.items(): NBT[k_] = NBT.get(k_, 0) + v_
+    if yr is None: continue
+    for pen, ofs, L in (("06-06", 6, 24), ("00-00", 0, 24), ("6sa", 0, 6)):
+        for d0 in range(TE0 + ofs, TE1 - L + 1, L if L == 6 else 24):
+            e = d0 + L
+            if np.isnan(yr[d0:e]).sum() > (2 if L == 24 else 0): continue
+            yo = float(np.nansum(yr[d0:e])); a = A[d0:e]
+            rows_r.append((s["id"], pen, d0, yo, float(a.sum()) if not np.isnan(a).any() else np.nan))
 KT = pd.DataFrame(rows_t, columns=["istasyon", "kaynak", "eslesme", "n_saat", "test_yili_doluluk", "mae", "sapma", "pay_05"])
 KT.to_csv(OUT / "kalite_sicaklik.csv", index=False)
-KR = pd.DataFrame(rows_r, columns=["istasyon", "gun", "yerel_mm", "acik_mm", "nasil"]); KR.to_csv(OUT / "kalite_yagis.csv", index=False)
+KR = pd.DataFrame(rows_r, columns=["istasyon", "pencere", "bas", "yerel_mm", "acik_mm"]); KR.to_csv(OUT / "kalite_yagis.csv", index=False)
+# açık kaynak saatlik yağış serisi (eşit bölünmüş) — sonraki eğitimler için
+_rows = []
+for sid, A in OPR.items():
+    k = np.flatnonzero(~np.isnan(A))
+    if len(k): _rows.append(pd.DataFrame({"istasyon": sid, "ts": T0 + k.astype("timedelta64[h]"), "rr": A[k].astype(np.float32)}))
+if _rows: pd.concat(_rows, ignore_index=True).to_parquet(OBS / "acik_yagis_saatlik.parquet", index=False)
 
 # günlük maks / min: Ogimet ↔ YEREL günlük
 ext = None
@@ -363,21 +396,26 @@ with open(OUT / "ozet.txt", "w", encoding="utf-8") as fo:
                      f"|fark| ≤ 0,5 °C %{100 * (d.abs() <= 0.5).mean():.0f}\n")
         fo.write("\n")
     if not KR.empty:
-        r = KR; v = r.dropna(subset=["acik_mm"])
-        fo.write(f"2c. 24 saatlik yağış (06–06 UTC), GHCNh ↔ YEREL, test yılı: {r.istasyon.nunique()} istasyon, {len(r)} gün\n")
-        fo.write(f"   rapor tamlığı %{100 * len(v) / max(len(r), 1):.0f} · en sık birleşimler: "
-                 + ", ".join(f"{k} %{100 * x:.0f}" for k, x in r.nasil.value_counts(normalize=True).head(6).items()) + "\n")
-        tam = v.groupby("istasyon").size() / r.groupby("istasyon").size()
-        fo.write(f"   istasyon tamlığı ortanca %{100 * tam.median():.0f} · ≥ %80 tam istasyon {int((tam >= 0.8).sum())}/{r.istasyon.nunique()}\n")
-        if len(v):
-            yw, ow = v.yerel_mm >= 0.2, v.acik_mm >= 0.2
-            fo.write(f"   toplam oranı (açık / YEREL) {v.acik_mm.sum() / max(v.yerel_mm.sum(), 1e-9):.2f} · korelasyon {v.yerel_mm.corr(v.acik_mm):.2f}\n")
-            fo.write(f"   yağışlı gün (≥ 0,2 mm) uyumu: ikisi de yağışlı {np.mean(yw & ow):.3f}, ikisi de kuru {np.mean(~yw & ~ow):.3f}, "
+        fo.write("2c. Yağış, açık kaynak (SYNOP 6RRRtR → 6 saatlik bloklar, eşit bölünmüş saatlik) ↔ YEREL, test yılı\n")
+        tb = sum(NBT.values()) or 1
+        fo.write(f"   6 saatlik blok kaynağı: doğrudan %{100*NBT.get(1,0)/tb:.0f} · çıkarma %{100*NBT.get(2,0)/tb:.0f} · 7-gruptan %{100*NBT.get(3,0)/tb:.0f} · "
+                 f"12 sa bölme %{100*NBT.get(4,0)/tb:.0f} · eksik %{100*NBT.get(0,0)/tb:.0f}\n")
+        for pen, esik in (("06-06", 0.2), ("00-00", 0.2), ("6sa", 0.2)):
+            r = KR[KR.pencere == pen]; v = r.dropna(subset=["acik_mm"])
+            if r.empty: continue
+            tam = v.groupby("istasyon").size() / r.groupby("istasyon").size()
+            fo.write(f"   [{pen}] {r.istasyon.nunique()} istasyon, {len(r)} pencere · tamlık %{100 * len(v) / len(r):.0f} "
+                     f"(istasyon ortancası %{100 * tam.median():.0f}, ≥ %80 tam {int((tam >= 0.8).sum())})\n")
+            if not len(v): continue
+            yw, ow = v.yerel_mm >= esik, v.acik_mm >= esik
+            ww = v[yw | ow]; d = (ww.acik_mm - ww.yerel_mm).abs()
+            gs = v.groupby("istasyon")[["acik_mm", "yerel_mm"]].sum(); orn = gs.acik_mm / gs.yerel_mm.clip(lower=1e-9)
+            fo.write(f"      toplam oranı {v.acik_mm.sum() / max(v.yerel_mm.sum(), 1e-9):.2f} (istasyon ortancası {orn.median():.2f}, %10–%90 {orn.quantile(.1):.2f}–{orn.quantile(.9):.2f}) · "
+                     f"korelasyon {v.yerel_mm.corr(v.acik_mm):.2f}\n")
+            fo.write(f"      yağışlı/kuru uyumu (≥ {esik} mm): ikisi yağışlı {np.mean(yw & ow):.3f}, ikisi kuru {np.mean(~yw & ~ow):.3f}, "
                      f"yalnız YEREL {np.mean(yw & ~ow):.3f}, yalnız açık {np.mean(~yw & ow):.3f}\n")
-            ww = v[yw | ow]; fo.write(f"   yağışlı günlerde MAE {np.abs(ww.acik_mm - ww.yerel_mm).mean():.2f} mm "
-                                      f"· |fark| ≤ 1 mm %{100 * (np.abs(ww.acik_mm - ww.yerel_mm) <= 1).mean():.0f}\n")
-            gs = v.groupby("istasyon")[["acik_mm", "yerel_mm"]].sum(); st_ = pd.DataFrame({"oran": gs.acik_mm / gs.yerel_mm.clip(lower=1e-9)})
-            fo.write(f"   istasyon toplam oranı ortanca {st_.oran.median():.2f} (%10–%90: {st_.oran.quantile(0.1):.2f}–{st_.oran.quantile(0.9):.2f})\n\n")
+            fo.write(f"      yağışlı pencerelerde MAE {d.mean():.2f} mm · |fark| ≤ 1 mm %{100 * (d <= 1).mean():.0f}\n")
+        fo.write("\n")
     fo.write("2d. GHCNh yağış birikim süreleri, test yılı rapor sayısı (satır: süre sa, sütun: UTC saat):\n")
     fo.write(pd.DataFrame(PDIAG).T.fillna(0).astype(int).to_string() + "\n\n")
     fo.write("3. Sıcaklık EMOS'u, YEREL'e karşı MAE (°C), açık kaynaklı istasyonlar:\n" + ER.to_string(index=False) + "\n")
