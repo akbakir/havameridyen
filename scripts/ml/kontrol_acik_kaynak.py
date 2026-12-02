@@ -133,6 +133,12 @@ def read_one(path, fmt):
         if q is not None:
             qq = df[q].fillna("").astype(str).str.strip().replace({"nan": "", "None": "", "<NA>": ""})
             v = v.where(qq.isin(GOOD_QC))
+        if k.startswith("precipitation"):
+            mc = cols.get(f"{k}_measurement_code")
+            if mc is not None:                                  # iz (990 / 9999) işaretliyse → 0
+                tr = df[mc].fillna("").astype(str).str.contains("trace|^T$|iz", case=False, regex=True)
+                v = v.mask(tr, 0.0)
+            v = v.mask(v < 0, 0.0)                              # bazı kaynaklar izi eksi kodlar
         o[k] = v.values
     return o
 
