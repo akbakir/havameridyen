@@ -386,17 +386,19 @@ for si, s in enumerate(cov_ids):
 print()
 ER = pd.DataFrame({"oncu_gun": range(NL), "ortanca5_site": E[0, :, 1] / np.maximum(E[0, :, 0], 1),
                    "emos_yerel_hedef": E[1, :, 1] / np.maximum(E[1, :, 0], 1), "emos_acik_hedef": E[2, :, 1] / np.maximum(E[2, :, 0], 1)}).round(3)
-ER.to_csv(OUT / "emos.csv", index=False)
-EI = pd.DataFrame(EI, columns=["istasyon", "oncu_gun", "mae_yerel_hedef", "mae_acik_hedef", "n"]); EI.to_csv(OUT / "emos_istasyon.csv", index=False)
+if cov_ids: ER.to_csv(OUT / "emos.csv", index=False)          # --yagis: önceki EMOS çıktıları korunur
+EI = pd.DataFrame(EI, columns=["istasyon", "oncu_gun", "mae_yerel_hedef", "mae_acik_hedef", "n"])
+if cov_ids: EI.to_csv(OUT / "emos_istasyon.csv", index=False)
 # kalite süzgeci: açık kaynak ↔ YEREL saatlik sıcaklık MAE ≤ 0,5 °C ve |sapma| ≤ 0,3 °C olan istasyonlar
 TEMIZ = set(KT[(KT.mae <= 0.5) & (KT.sapma.abs() <= 0.3)].istasyon)
 def ozet_emos(df):
     g = df.assign(a=df.mae_yerel_hedef * df.n, b=df.mae_acik_hedef * df.n).groupby("oncu_gun")[["a", "b", "n"]].sum()
     return pd.DataFrame({"emos_yerel_hedef": g.a / g.n, "emos_acik_hedef": g.b / g.n, "fark_%": 100 * (g.b / g.a - 1)}).round(3)
-ER2 = ozet_emos(EI[EI.istasyon.isin(TEMIZ)]); ER2.to_csv(OUT / "emos_temiz.csv")
+ER2 = ozet_emos(EI[EI.istasyon.isin(TEMIZ)])
+if cov_ids: ER2.to_csv(OUT / "emos_temiz.csv")
 
 # ---------------- 6. özet ----------------
-with open(OUT / "ozet.txt", "w", encoding="utf-8") as fo:
+with open(OUT / ("ozet_yagis.txt" if "--yagis" in sys.argv else "ozet.txt"), "w", encoding="utf-8") as fo:
     fo.write("YEREL kesilirse — açık kaynak (GHCNh SYNOP/METAR, IEM METAR, Ogimet) kapsama, kalite ve EMOS etkisi\n\n")
     fo.write(f"1. Kapsama: {len(M)} istasyondan {(M.ghcnh_id != '').sum()} istasyonun GHCNh karşılığı var "
              f"(kayıtlı {int((M.eslesme == 'kayitli').sum())}, WMO {int((M.eslesme == 'wmo').sum())}, ICAO {int((M.eslesme == 'icao').sum())}, ≤ 10 km {int((M.eslesme == 'yakin').sum())}); "
@@ -451,5 +453,5 @@ with open(OUT / "ozet.txt", "w", encoding="utf-8") as fo:
         e1 = EI[EI.oncu_gun == 1]; d = (e1.mae_acik_hedef - e1.mae_yerel_hedef) / e1.mae_yerel_hedef
         fo.write(f"   Öncü 1: açık kaynakla eğitmek istasyon başına MAE'yi ortanca %{100 * d.median():+.1f} değiştiriyor "
                  f"(%10–%90: %{100 * d.quantile(0.1):+.1f} … %{100 * d.quantile(0.9):+.1f})\n")
-print((OUT / "ozet.txt").read_text(encoding="utf-8"))
+print((OUT / ("ozet_yagis.txt" if "--yagis" in sys.argv else "ozet.txt")).read_text(encoding="utf-8"))
 print(f"Çıktılar: {OUT}")
