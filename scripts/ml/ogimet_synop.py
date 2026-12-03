@@ -63,7 +63,7 @@ def var(d): return (GUN / f"17_{d:%Y%m%d}.txt").exists() or (GUN / f"17_{d:%Y%m%
 def indir():
     gunler = [d for d in pd.date_range(BAS, SON, freq="D") if not var(d)]
     print(f"Ogimet blok 17: {len((pd.date_range(BAS, SON)))} gün, indirilecek {len(gunler)} (istek arası {BEKLE} sn)")
-    pen, ust, bos_ust, k = 8, 0, 0, 0
+    pen, ust, bos_ust, k, tekrar = 4, 0, 0, 0, False
     while k < len(gunler):
         b = gunler[k]; e = b
         while (e - b).days + 1 < pen and k + (e - b).days + 1 < len(gunler) and gunler[k + (e - b).days + 1] == e + pd.Timedelta(days=1):
@@ -72,6 +72,9 @@ def indir():
         if t is None:
             print(f"\n    {b:%Y-%m-%d}–{e:%Y-%m-%d} indirilemedi; sonra yeniden çalıştırın"); k += (e - b).days + 1; continue
         satir = [ln for ln in t.splitlines() if re.match(r"^\d{5},\d{4},", ln)]
+        if not satir and not tekrar:                         # boş yanıt çoğu zaman hız sınırı: bekle, aynı pencereyi bir kez daha dene
+            tekrar = True; print(f"\n    boş yanıt → {BEKLE * 4} sn bekleyip aynı pencere yeniden"); time.sleep(BEKLE * 4); continue
+        tekrar = False
         if not satir:
             if pen > 1:
                 pen = max(1, pen // 2); ust = 0; print(f"\n    boş yanıt → pencere {pen} gün"); continue
@@ -89,7 +92,7 @@ def indir():
             key = f"{d:%Y%m%d}"
             if key in df: (GUN / f"17_{key}.txt").write_text("\n".join(df[key]), encoding="utf-8")
         n_gun = (e - b).days + 1; k += n_gun; ust += 1
-        if ust >= 4 and pen < 16: pen *= 2; ust = 0
+        if ust >= 6 and pen < 8: pen *= 2; ust = 0
         print(f"\r  {k}/{len(gunler)} · {b:%Y-%m-%d}–{e:%Y-%m-%d} · {len(satir):,} mesaj · pencere {pen} gün   ", end="", flush=True)
     print()
 
