@@ -6,7 +6,8 @@ Ham mesajda hepsi var (bkz. docs: sinoptik-yagis-kodlari.md).
 Adımlar
   1. indir   ml-data/obs/ogimet_ham/gun/17_YYYYMMDD.txt  (getsynop?block=17, uyarlamalı 1–16 günlük pencere)
   2. çöz     ml-data/obs/synop.parquet  — istasyon, ts, iR, ix, t, td, tmax, tmin, rrr1/tr1 (KISIM 1), rrr3/tr3 (333),
-             r24 (333 7-grup), ww, w1, w2, k333 (333 kısmı var mı), ham
+             r24 (333 7-grup), ww, w1, w2, k333 (333 kısmı var mı), N, dd, ff_ms, gorus_km, h_bulut, p_ist, p_deniz,
+             egilim/ppp, Nh/CL/CM/CH, zemin, kar_cm, gunes_gun/gunes_saat, hamle10_ms/hamle_ms (910/911), ham (tam mesaj)
   3. bloklar 6 saatlik yağış (18–00, 00–06, 06–12, 12–18):
              a) 6RRRtR: 00Z/12Z 6 sa doğrudan; 06Z/18Z 12 sa − önceki 6 sa; iR = 3 → o raporun süresi 0
              b) 7R24 (06Z): 06–06; tek eksik blok = R24 − diğer üçü; 06Z mesajı var, 333 var ve 7-grup yok → 06–06 kuru
@@ -109,6 +110,15 @@ def rrr(s):
     if v == 990: return 0.0                                  # iz (< 0,1 mm)
     return (v - 990) / 10
 
+def gorus(vv):
+    if not vv.isdigit(): return np.nan
+    v = int(vv)
+    if v <= 50: return v / 10
+    if 56 <= v <= 80: return float(v - 50)
+    if 81 <= v <= 88: return float((v - 80) * 5 + 30)
+    if v == 89: return 75.0
+    return {90: 0.03, 91: 0.05, 92: 0.2, 93: 0.5, 94: 1.0, 95: 2.0, 96: 4.0, 97: 10.0, 98: 20.0, 99: 50.0}.get(v, np.nan)
+
 TR = {"1": 6, "2": 12, "3": 18, "4": 24, "5": 1, "6": 2, "7": 3, "8": 9, "9": 15}
 
 def coz(satir):
@@ -125,8 +135,17 @@ def coz(satir):
     s1 = g[i]; i += 1                                         # iRixhVV
     if len(s1) != 5: return None
     r["iR"] = s1[0]; r["ix"] = s1[1]
-    i += 1                                                    # Nddff
-    if i < len(g) and g[i].startswith("00") and len(g[i]) == 5 and g[i - 1][3:5] == "99": i += 1
+    iw = g[1][4] if len(g[1]) == 5 else "/"                   # rüzgâr birimi: 0/1 m/s, 3/4 knot
+    kt = 0.514444 if iw in "34" else 1.0
+    r["h_bulut"] = int(s1[2]) if s1[2].isdigit() else np.nan
+    r["gorus_km"] = gorus(s1[3:5])
+    nd = g[i] if i < len(g) else ""; i += 1                   # Nddff
+    if len(nd) == 5:
+        r["N"] = int(nd[0]) if nd[0].isdigit() else np.nan
+        r["dd"] = int(nd[1:3]) * 10 if nd[1:3].isdigit() and int(nd[1:3]) <= 36 else (np.nan if nd[1:3] != "99" else -1)
+        ff = int(nd[3:5]) if nd[3:5].isdigit() else np.nan
+        if ff == 99 and i < len(g) and g[i].startswith("00") and len(g[i]) == 5: ff = int(g[i][2:]); i += 1
+        r["ff_ms"] = round(ff * kt, 1) if ff == ff else np.nan
     son = 0
     while i < len(g) and g[i] not in ("222", "333", "444", "555") and not g[i].startswith("222"):
         k = g[i]
@@ -134,6 +153,11 @@ def coz(satir):
             son = int(k[0])
             if k[0] == "1": r["t"] = sicak(k[1:])
             elif k[0] == "2" and k[1] in "01": r["td"] = sicak(k[1:])
+            elif k[0] == "3" and k[1:].isdigit(): v = int(k[1:]) / 10; r["p_ist"] = v + 1000 if v < 100 else v
+            elif k[0] == "4" and k[1] in "09" and k[1:].isdigit(): v = int(k[1:]) / 10; r["p_deniz"] = v + 1000 if v < 100 else v
+            elif k[0] == "5" and k[1:].isdigit(): r["egilim"] = int(k[1]); r["ppp"] = int(k[2:]) / 10
+            elif k[0] == "8":
+                r["Nh"], r["CL"], r["CM"], r["CH"] = [int(c) if c.isdigit() else np.nan for c in k[1:]]
             elif k[0] == "6": r["rrr1"] = rrr(k[1:4]); r["tr1"] = TR.get(k[4], np.nan)
             elif k[0] == "7":
                 r["ww"] = int(k[1:3]) if k[1:3].isdigit() else np.nan
@@ -147,11 +171,18 @@ def coz(satir):
             k = g[i]
             if len(k) == 5 and k[0].isdigit():
                 n = int(k[0])
-                if n == 5 and k[1] in "5" and son <= 5:       # 55SSS (+ ek gruplar) → atla
+                if n == 5 and k[1] == "5" and son <= 5:       # 55SSS günlük / 553SS saatlik güneşlenme (+ ek gruplar)
+                    if k[2] in "01" and k[2:].isdigit(): r["gunes_gun"] = int(k[2:]) / 10
+                    elif k[2] == "3" and k[3:].isdigit(): r["gunes_saat"] = int(k[3:]) / 10
                     son = 5
+                elif n == 9 and k[1:3] in ("10", "11") and k[3:].isdigit():   # 910ff / 911ff hamle
+                    r["hamle10_ms" if k[1:3] == "10" else "hamle_ms"] = round(int(k[3:]) * kt, 1)
                 elif n >= son or n in (8, 9):
                     if n == 1 and son < 1: r["tmax"] = sicak(k[1:])
                     elif n == 2 and son < 2: r["tmin"] = sicak(k[1:])
+                    elif n == 3 and son < 3 and k[1].isdigit(): r["zemin"] = int(k[1])
+                    elif n == 4 and son < 4 and k[2:].isdigit():
+                        v = int(k[2:]); r["kar_cm"] = 0.0 if v == 997 else (np.nan if v >= 998 else float(v)); r["zemin_kar"] = int(k[1]) if k[1].isdigit() else np.nan
                     elif n == 6 and son < 6: r["rrr3"] = rrr(k[1:4]); r["tr3"] = TR.get(k[4], np.nan)
                     elif n == 7 and son < 7 and k[1:].isdigit():
                         v = int(k[1:]); r["r24"] = 0.0 if v == 9999 else (np.nan if v == 9998 else v / 10)
