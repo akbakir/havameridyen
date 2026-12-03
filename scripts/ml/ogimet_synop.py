@@ -1,0 +1,299 @@
+"""Ogimet ham SYNOP (Türkiye, blok 17): indir → çöz → 6 saatlik yağış blokları → YEREL ile karşılaştır (3 Ara 2026)
+
+Neden: NOAA GHCNh 6RRRtR'nin yalnız ~%33'ünü taşıyor, 000 / iR / W1W2 yok → "yağış yok" ile "veri yok" ayrılamıyor.
+Ham mesajda hepsi var (bkz. docs: sinoptik-yagis-kodlari.md).
+
+Adımlar
+  1. indir   ml-data/obs/ogimet_ham/17_YYYYMM.txt  (getsynop?block=17, ay ay; hata/sınırda gün aralığı bölünür)
+  2. çöz     ml-data/obs/synop.parquet  — istasyon, ts, iR, ix, t, td, tmax, tmin, rrr1/tr1 (KISIM 1), rrr3/tr3 (333),
+             r24 (333 7-grup), ww, w1, w2, k333 (333 kısmı var mı), ham
+  3. bloklar 6 saatlik yağış (18–00, 00–06, 06–12, 12–18):
+             a) 6RRRtR: 00Z/12Z 6 sa doğrudan; 06Z/18Z 12 sa − önceki 6 sa; iR = 3 → o raporun süresi 0
+             b) 7R24 (06Z): 06–06; tek eksik blok = R24 − diğer üçü; 06Z mesajı var, 333 var ve 7-grup yok → 06–06 kuru
+             c) W1W2 (ana saatler, son 6 sa) ve ww: 5–9 yok, ww 50–99 değil → blok kuru (ix 2/5 = hadise yok → kuru)
+             Her blok 6 eşit saate bölünür (h = h:00–h:59). → ml-data/obs/synop_yagis_saatlik.parquet
+  4. karşılaştırma: YEREL ile 06–06, 00–00, 6 sa (test yılı Kas 2025 – Eki 2026) + W1W2 doğrulaması
+Kullanım
+  python scripts/ml/ogimet_synop.py --indir      # yalnız indirme (sürdürülebilir; inen aylar atlanır)
+  python scripts/ml/ogimet_synop.py              # çöz + blok + karşılaştır (eksik ay varsa önce indirir)
+Çıktı: ml-data/acik_kaynak/synop_ozet.txt
+"""
+import sys, re, time, json, pathlib, ssl, urllib.request, warnings
+import numpy as np
+warnings.filterwarnings("ignore", category=RuntimeWarning)
+try:
+    import truststore; truststore.inject_into_ssl(); SSL_CTX = None
+except ImportError:
+    try:
+        import certifi; SSL_CTX = ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        SSL_CTX = None
+import pandas as pd
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+OBS = ROOT / "ml-data" / "obs"; HAM = OBS / "ogimet_ham"; OUT = ROOT / "ml-data" / "acik_kaynak"
+for d in (HAM, OUT): d.mkdir(parents=True, exist_ok=True)
+MONTHS = pd.period_range("2024-01", "2026-11", freq="M")
+URL = "https://www.ogimet.com/cgi-bin/getsynop?block=17&begin={b}&end={e}"
+UA = "havameridyen-ml-veri/1.0 (arastirma; yavas indirme)"
+BEKLE = 20                                                   # istekler arası saniye (Ogimet sınırı)
+
+# ---------------- 1. indir ----------------
+def get(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=180, context=SSL_CTX) as r:
+        return r.read().decode("latin-1", errors="replace")
+
+def iyi(txt):
+    return any(re.match(r"^\d{5},\d{4},", ln) for ln in txt.splitlines()[:50])
+
+def aralik(b, e, derinlik=0):
+    """[b, e] (Timestamp) aralığını indir; olmazsa ikiye böl (en çok 1 güne kadar)."""
+    url = URL.format(b=b.strftime("%Y%m%d%H%M"), e=e.strftime("%Y%m%d%H%M"))
+    for deneme in range(4):
+        try:
+            t = get(url); time.sleep(BEKLE)
+            if iyi(t): return t
+            msg = t.strip().splitlines()[:2]
+            if (e - b) > pd.Timedelta(days=1):
+                print(f"\n    yanıt veri değil ({' | '.join(msg)[:120]}); aralık bölünüyor")
+                m = b + (e - b) / 2; m = m.floor("D")
+                return aralik(b, m - pd.Timedelta(minutes=1), derinlik + 1) + "\n" + aralik(m, e, derinlik + 1)
+            print(f"\n    {b:%Y-%m-%d}: veri yok ({' | '.join(msg)[:120]})"); return ""
+        except Exception as ex:
+            w = BEKLE * (deneme + 2) * 2
+            print(f"\n    hata: {ex} → {w} sn bekleyip yeniden"); time.sleep(w)
+    print(f"\n    {b:%Y-%m-%d}–{e:%Y-%m-%d} indirilemedi"); return ""
+
+def indir():
+    eksik = [m for m in MONTHS if not (HAM / f"17_{m.strftime('%Y%m')}.txt").exists()]
+    son = pd.Timestamp.utcnow().tz_localize(None).to_period("M")
+    print(f"Ogimet: {len(MONTHS)} ay, indirilecek {len(eksik)} (istek arası {BEKLE} sn)")
+    for i, m in enumerate(eksik):
+        b = m.start_time; e = min(m.end_time.floor("min"), pd.Timestamp.utcnow().tz_localize(None).floor("h"))
+        t = aralik(b, e)
+        n = sum(1 for ln in t.splitlines() if re.match(r"^\d{5},", ln))
+        if n and m != son: (HAM / f"17_{m.strftime('%Y%m')}.txt").write_text(t, encoding="utf-8")
+        elif n: (HAM / f"17_{m.strftime('%Y%m')}_kismi.txt").write_text(t, encoding="utf-8")
+        print(f"\r  {i + 1}/{len(eksik)} {m} · {n:,} mesaj", end="", flush=True)
+    print()
+
+# ---------------- 2. çöz ----------------
+def sicak(g):                                                # snTTT
+    if not re.fullmatch(r"[01]\d{3}", g): return np.nan
+    v = int(g[1:]) / 10; return -v if g[0] == "1" else v
+
+def rrr(s):
+    if not re.fullmatch(r"\d{3}", s): return np.nan
+    v = int(s)
+    if v <= 988: return float(v)
+    if v == 989: return 989.0
+    if v == 990: return 0.0                                  # iz (< 0,1 mm)
+    return (v - 990) / 10
+
+TR = {"1": 6, "2": 12, "3": 18, "4": 24, "5": 1, "6": 2, "7": 3, "8": 9, "9": 15}
+
+def coz(satir):
+    p = satir.split(",", 6)
+    if len(p) < 7: return None
+    idx, y, mo, d, h, mi, msg = p
+    msg = msg.strip().rstrip("=").strip()
+    g = msg.split()
+    if len(g) < 4 or g[0] != "AAXX" or "NIL" in g: return None
+    r = dict(no=int(idx), ts=pd.Timestamp(int(y), int(mo), int(d), int(h), int(mi)), ham=msg)
+    i = 2
+    if g[i] != idx: return None
+    i += 1
+    s1 = g[i]; i += 1                                         # iRixhVV
+    if len(s1) != 5: return None
+    r["iR"] = s1[0]; r["ix"] = s1[1]
+    i += 1                                                    # Nddff
+    if i < len(g) and g[i].startswith("00") and len(g[i]) == 5 and g[i - 1][3:5] == "99": i += 1
+    son = 0
+    while i < len(g) and g[i] not in ("222", "333", "444", "555") and not g[i].startswith("222"):
+        k = g[i]
+        if len(k) == 5 and k[0].isdigit() and int(k[0]) > son:
+            son = int(k[0])
+            if k[0] == "1": r["t"] = sicak(k[1:])
+            elif k[0] == "2" and k[1] in "01": r["td"] = sicak(k[1:])
+            elif k[0] == "6": r["rrr1"] = rrr(k[1:4]); r["tr1"] = TR.get(k[4], np.nan)
+            elif k[0] == "7":
+                r["ww"] = int(k[1:3]) if k[1:3].isdigit() else np.nan
+                r["w1"] = int(k[3]) if k[3].isdigit() else np.nan
+                r["w2"] = int(k[4]) if k[4].isdigit() else np.nan
+        i += 1
+    while i < len(g) and g[i] != "333": i += 1
+    if i < len(g) and g[i] == "333":
+        r["k333"] = True; i += 1; son = 0
+        while i < len(g) and g[i] not in ("444", "555"):
+            k = g[i]
+            if len(k) == 5 and k[0].isdigit():
+                n = int(k[0])
+                if n == 5 and k[1] in "5" and son <= 5:       # 55SSS (+ ek gruplar) → atla
+                    son = 5
+                elif n >= son or n in (8, 9):
+                    if n == 1 and son < 1: r["tmax"] = sicak(k[1:])
+                    elif n == 2 and son < 2: r["tmin"] = sicak(k[1:])
+                    elif n == 6 and son < 6: r["rrr3"] = rrr(k[1:4]); r["tr3"] = TR.get(k[4], np.nan)
+                    elif n == 7 and son < 7 and k[1:].isdigit():
+                        v = int(k[1:]); r["r24"] = 0.0 if v == 9999 else (np.nan if v == 9998 else v / 10)
+                    son = max(son, n)
+            i += 1
+    else:
+        r["k333"] = False
+    return r
+
+def coz_hepsi():
+    rows = []
+    for f in sorted(HAM.glob("17_*.txt")):
+        for ln in f.read_text(encoding="utf-8").splitlines():
+            if not re.match(r"^\d{5},\d{4},", ln): continue
+            try:
+                r = coz(ln)
+            except Exception:
+                r = None
+            if r: rows.append(r)
+    S = pd.DataFrame(rows)
+    for c in ("t", "td", "tmax", "tmin", "rrr1", "tr1", "rrr3", "tr3", "r24", "ww", "w1", "w2"):
+        if c not in S: S[c] = np.nan
+    S = S.sort_values(["no", "ts"]).drop_duplicates(["no", "ts"], keep="last")
+    S.to_parquet(OBS / "synop.parquet", index=False)
+    return S
+
+if "--indir" in sys.argv:
+    indir(); sys.exit(0)
+if any(not (HAM / f"17_{m.strftime('%Y%m')}.txt").exists() for m in MONTHS[:-1]): indir()
+S = coz_hepsi()
+print(f"synop.parquet: {len(S):,} mesaj · {S.no.nunique()} istasyon · {S.ts.min()} – {S.ts.max()}")
+
+# ---------------- 3. 6 saatlik bloklar ----------------
+T0 = np.datetime64("2024-01-01T00:00"); NH = int((np.datetime64("2026-12-01T00:00") - T0) / np.timedelta64(1, "h"))
+TE0 = int((np.datetime64("2025-11-01") - T0) / np.timedelta64(1, "h")); TE1 = int((np.datetime64("2026-11-01") - T0) / np.timedelta64(1, "h"))
+HR = np.arange(NH) % 24
+def hi(ts): return ((pd.DatetimeIndex(ts).values.astype("datetime64[m]") - T0) / np.timedelta64(1, "h")).astype(np.int64)
+S["i"] = hi(S.ts.dt.round("h")); S = S[(S.i >= 0) & (S.i < NH)]
+S["ana"] = (S.ts.dt.minute.isin([0]) | (S.ts.dt.minute >= 50)) & (S.ts.dt.round("h").dt.hour % 6 == 0)
+
+def bloklar(g):
+    """İstasyonun saatlik yağış dizisi (6 eşit parça) ve blok kaynak sayacı."""
+    a = lambda: np.full(NH, np.nan)
+    p6, p12, p24, msg, k333, kuruW, yagW = a(), a(), a(), np.zeros(NH, bool), np.zeros(NH, bool), np.zeros(NH, bool), np.zeros(NH, bool)
+    m = g[g.ana]
+    ix = m.i.values; msg[ix] = True; k333[ix] = m.k333.fillna(False).values.astype(bool)
+    for rr, tr in (("rrr1", "tr1"), ("rrr3", "tr3")):
+        v = m[[rr, tr, "i"]].dropna()
+        for L, P in ((6, p6), (12, p12)):
+            q = v[v[tr] == L]; P[q.i.values] = q[rr].values
+    q = m[m.iR.astype(str) == "3"]                            # iR = 3: yağış yok, grup verilmedi
+    for i_ in q.i.values:
+        if HR[i_] in (0, 12) and np.isnan(p6[i_]): p6[i_] = 0.0
+        if HR[i_] in (6, 18) and np.isnan(p12[i_]): p12[i_] = 0.0
+    q = m[["r24", "i"]].dropna(); p24[q.i.values] = q.r24.values
+    # W1W2 / ww: son 6 saat
+    w = m[["i", "ix", "ww", "w1", "w2"]]
+    yok_hadise = w.ix.astype(str).isin(["2", "5"])
+    w12 = w[["w1", "w2"]].fillna(-1).values; wwv = w.ww.fillna(-1).values
+    yag = ((w12 >= 5).any(1)) | ((wwv >= 50) & (wwv <= 99)) | ((wwv >= 20) & (wwv <= 27))
+    kuru = (~yag & w.w1.notna().values & w.w2.notna().values) | yok_hadise.values
+    kuruW[w.i.values[kuru]] = True; yagW[w.i.values[yag]] = True
+    B = np.full(NH, np.nan); how = np.zeros(NH, np.int8)       # 1 doğrudan, 2 çıkarma, 3 R24, 4 06Z 7-grup yok → kuru, 5 W1W2 kuru, 6 12 sa bölme
+    for e in range(6, NH):
+        h = HR[e]
+        if h % 6: continue
+        if h in (0, 12):
+            if not np.isnan(p6[e]): B[e], how[e] = p6[e], 1
+        else:
+            if not np.isnan(p12[e]) and p12[e] == 0: B[e] = B[e - 6] = 0.0; how[e] = how[e - 6] = 1
+            elif not np.isnan(p12[e]) and not np.isnan(B[e - 6]): B[e], how[e] = max(p12[e] - B[e - 6], 0.0), 2
+    for e in range(24, NH):
+        if HR[e] != 6: continue
+        bl = [e, e - 6, e - 12, e - 18]
+        if not np.isnan(p24[e]):
+            miss = [b for b in bl if np.isnan(B[b])]
+            if len(miss) == 1: B[miss[0]] = max(p24[e] - np.nansum(B[bl]), 0.0); how[miss[0]] = 3
+        elif msg[e] and k333[e]:                               # 06Z mesajı ve 333 var, 7-grup yok → 06–06 kuru
+            for b in bl:
+                if np.isnan(B[b]): B[b] = 0.0; how[b] = 4
+    for e in range(6, NH):
+        if HR[e] % 6 == 0 and np.isnan(B[e]) and kuruW[e]: B[e] = 0.0; how[e] = 5
+    for e in range(12, NH):
+        if HR[e] in (6, 18) and not np.isnan(p12[e]) and np.isnan(B[e]) and np.isnan(B[e - 6]):
+            B[e] = B[e - 6] = p12[e] / 2; how[e] = how[e - 6] = 6
+    A = np.full(NH, np.nan, np.float32)
+    for e in np.flatnonzero(~np.isnan(B)):
+        if e >= 6: A[e - 6:e] = B[e] / 6
+    sec = slice(TE0, TE1); ana = HR[sec] % 6 == 0
+    cnt = {k: int(((how[sec] == k) & ana).sum()) for k in range(1, 7)}
+    cnt[0] = int((np.isnan(B[sec]) & ana).sum())
+    # W1W2 doğrulaması: RRR'den kurulan bloklarda (how 1–2) W1W2 kuru/yağışlı ile karşılaştırma
+    ver = [(B[e], kuruW[e], yagW[e]) for e in range(TE0, TE1) if HR[e] % 6 == 0 and how[e] in (1, 2)]
+    return A, B, cnt, ver, msg
+
+# ---------------- 4. YEREL ile karşılaştır ----------------
+obsf = next(p for p in [OBS / "yerel_saatlik_qc.parquet", OBS / "mgm_saatlik_qc.parquet"] if p.exists())
+Y = pd.read_parquet(obsf, columns=["no", "rr", "ts", "qc"]); Y = Y[Y.qc.fillna("") == ""]
+Y["i"] = hi(pd.to_datetime(Y.ts)); Y = Y[(Y.i >= 0) & (Y.i < NH)]
+YR = {}
+for no, g in Y.groupby("no"):
+    r = np.full(NH, np.nan, np.float32); k = g.rr.notna() & (g.rr >= 0) & (g.rr <= 120); r[g.i[k].values] = g.rr[k].values; YR[int(no)] = r
+del Y
+rows, CNT, VER, OUTA, MISS = [], {}, [], [], []
+for no, g in S.groupby("no"):
+    A, B, cnt, ver, msg = bloklar(g)
+    for k, v in cnt.items(): CNT[k] = CNT.get(k, 0) + v
+    VER += ver
+    k = np.flatnonzero(~np.isnan(A))
+    if len(k): OUTA.append(pd.DataFrame({"no": no, "ts": T0 + k.astype("timedelta64[h]"), "rr": A[k]}))
+    yr = YR.get(int(no))
+    if yr is None: continue
+    for e in range(TE0 + 6, TE1, 6):                         # kurulamayan bloklarda YEREL
+        if np.isnan(B[e]) and not np.isnan(yr[e - 6:e]).any(): MISS.append((no, float(yr[e - 6:e].sum()), bool(msg[e])))
+    for pen, ofs, L in (("06-06", 6, 24), ("00-00", 0, 24), ("6sa", 0, 6)):
+        for d0 in range(TE0 + ofs, TE1 - L + 1, L if L == 6 else 24):
+            e = d0 + L
+            if np.isnan(yr[d0:e]).sum() > (2 if L == 24 else 0): continue
+            a = A[d0:e]
+            rows.append((no, pen, d0, float(np.nansum(yr[d0:e])), float(a.sum()) if not np.isnan(a).any() else np.nan))
+if OUTA: pd.concat(OUTA, ignore_index=True).to_parquet(OBS / "synop_yagis_saatlik.parquet", index=False)
+KR = pd.DataFrame(rows, columns=["no", "pencere", "bas", "yerel_mm", "synop_mm"]); KR.to_csv(OUT / "synop_kalite_yagis.csv", index=False)
+MS = pd.DataFrame(MISS, columns=["no", "yerel_mm", "mesaj_var"])
+
+with open(OUT / "synop_ozet.txt", "w", encoding="utf-8") as fo:
+    fo.write("Ogimet ham SYNOP (blok 17) → 6 saatlik yağış blokları ↔ YEREL, test yılı Kas 2025 – Eki 2026\n\n")
+    te = S[(S.i >= TE0) & (S.i < TE1) & S.ana]
+    fo.write(f"Mesaj: {len(S):,} toplam · {S.no.nunique()} istasyon · YEREL ile ortak {len(set(S.no) & set(YR))}\n")
+    fo.write(f"Test yılı ana saat mesajı: {len(te):,}\n")
+    if len(te):
+        g6 = te.rrr1.notna() | te.rrr3.notna()
+        fo.write(f"   6RRRtR var %{100 * g6.mean():.1f} · iR dağılımı: " + ", ".join(f"{k}: %{100 * v:.1f}" for k, v in te.iR.astype(str).value_counts(normalize=True).head(6).items()) + "\n")
+        fo.write(f"   RRR = 000 olan %{100 * ((te.rrr1 == 0) | (te.rrr3 == 0)).mean():.1f} · 7wwW1W2 var %{100 * te.w1.notna().mean():.1f} · "
+                 f"ix dağılımı: " + ", ".join(f"{k}: %{100 * v:.1f}" for k, v in te.ix.astype(str).value_counts(normalize=True).head(6).items()) + "\n")
+        t06 = te[te.ts.dt.hour == 6]
+        fo.write(f"   06Z: 333 var %{100 * t06.k333.fillna(False).mean():.1f} · 7R24 var %{100 * t06.r24.notna().mean():.1f}\n")
+    tb = sum(CNT.values()) or 1
+    ad = {1: "doğrudan", 2: "çıkarma", 3: "R24'ten", 4: "06Z 7-grup yok → kuru", 5: "W1W2 kuru", 6: "12 sa bölme", 0: "eksik"}
+    fo.write("6 saatlik blok kaynağı: " + " · ".join(f"{ad[k]} %{100 * CNT.get(k, 0) / tb:.1f}" for k in (1, 2, 3, 4, 5, 6, 0)) + "\n")
+    if VER:
+        V = pd.DataFrame(VER, columns=["rr", "kuruW", "yagW"])
+        fo.write(f"W1W2 doğrulaması (RRR'den kurulan {len(V):,} blok): W1W2 kuru dediğinde RRR > 0 %{100 * (V[V.kuruW].rr > 0).mean():.1f} · "
+                 f"W1W2 yağışlı dediğinde RRR = 0 %{100 * (V[V.yagW].rr == 0).mean():.1f}\n")
+    if len(MS):
+        fo.write(f"Kurulamayan bloklar (YEREL tam): {len(MS):,} · mesaj var %{100 * MS.mesaj_var.mean():.0f} · "
+                 f"YEREL ≥ 0,2 mm %{100 * (MS.yerel_mm >= 0.2).mean():.1f} · ortalama {MS.yerel_mm.mean():.2f} mm\n")
+    fo.write("\n")
+    for pen in ("06-06", "00-00", "6sa"):
+        r = KR[KR.pencere == pen]; v = r.dropna(subset=["synop_mm"])
+        if r.empty: continue
+        tam = v.groupby("no").size().reindex(r.no.unique(), fill_value=0) / r.groupby("no").size()
+        fo.write(f"[{pen}] {r.no.nunique()} istasyon, {len(r):,} pencere · tamlık %{100 * len(v) / len(r):.0f} "
+                 f"(istasyon ortancası %{100 * tam.median():.0f}, ≥ %80 tam {int((tam >= 0.8).sum())})\n")
+        if not len(v): continue
+        yw, ow = v.yerel_mm >= 0.2, v.synop_mm >= 0.2; ww = v[yw | ow]; d = (ww.synop_mm - ww.yerel_mm).abs()
+        gs = v.groupby("no")[["synop_mm", "yerel_mm"]].sum(); orn = gs.synop_mm / gs.yerel_mm.clip(lower=1e-9)
+        fo.write(f"   toplam oranı {v.synop_mm.sum() / max(v.yerel_mm.sum(), 1e-9):.2f} (istasyon ortancası {orn.median():.2f}, %10–%90 {orn.quantile(.1):.2f}–{orn.quantile(.9):.2f}) · "
+                 f"korelasyon {v.yerel_mm.corr(v.synop_mm):.2f}\n")
+        fo.write(f"   yağışlı/kuru uyumu (≥ 0,2 mm): ikisi yağışlı {np.mean(yw & ow):.3f}, ikisi kuru {np.mean(~yw & ~ow):.3f}, "
+                 f"yalnız YEREL {np.mean(yw & ~ow):.3f}, yalnız SYNOP {np.mean(~yw & ow):.3f}\n")
+        fo.write(f"   yağışlı pencerelerde MAE {d.mean():.2f} mm · |fark| ≤ 1 mm %{100 * (d <= 1).mean():.0f}\n")
+print((OUT / "synop_ozet.txt").read_text(encoding="utf-8"))
+print("Çıktılar:", OUT)
