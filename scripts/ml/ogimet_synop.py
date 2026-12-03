@@ -4,7 +4,7 @@ Neden: NOAA GHCNh 6RRRtR'nin yalnız ~%33'ünü taşıyor, 000 / iR / W1W2 yok �
 Ham mesajda hepsi var (bkz. docs: sinoptik-yagis-kodlari.md).
 
 Adımlar
-  1. indir   ml-data/obs/ogimet_ham/17_YYYYMM.txt  (getsynop?block=17, ay ay; hata/sınırda gün aralığı bölünür)
+  1. indir   ml-data/obs/ogimet_ham/<no>_<yıl>.txt  (getsynop?block=<istasyon>, yıl yıl; blok sorgusu boş döndüğü için)
   2. çöz     ml-data/obs/synop.parquet  — istasyon, ts, iR, ix, t, td, tmax, tmin, rrr1/tr1 (KISIM 1), rrr3/tr3 (333),
              r24 (333 7-grup), ww, w1, w2, k333 (333 kısmı var mı), ham
   3. bloklar 6 saatlik yağış (18–00, 00–06, 06–12, 12–18):
@@ -33,12 +33,20 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OBS = ROOT / "ml-data" / "obs"; HAM = OBS / "ogimet_ham"; OUT = ROOT / "ml-data" / "acik_kaynak"
 for d in (HAM, OUT): d.mkdir(parents=True, exist_ok=True)
-MONTHS = pd.period_range("2024-01", "2026-11", freq="M")
-URL = "https://www.ogimet.com/cgi-bin/getsynop?block=17&begin={b}&end={e}"
 UA = "havameridyen-ml-veri/1.0 (arastirma; yavas indirme)"
 BEKLE = 20                                                   # istekler arası saniye (Ogimet sınırı)
 
 # ---------------- 1. indir ----------------
+# Ogimet blok sorgusu (block=17, 1 ay) boş döndü; istasyon sorgusu çalışıyor (3 Ara) → istasyon × yıl.
+URL = "https://www.ogimet.com/cgi-bin/getsynop?block={no}&begin={b}&end={e}"
+YILLAR = [2024, 2025, 2026]
+def istasyonlar():
+    st = json.load(open(ROOT / "data/ml/stations.json", encoding="utf-8"))
+    ids = {str(x.get(k) or "") for x in st for k in ("yerel", "wmo")}
+    og = OBS / "ogimet_synop.csv"
+    if og.exists(): ids |= {str(v) for v in pd.read_csv(og, header=None, usecols=[0])[0].unique()}
+    return sorted(i for i in ids if re.fullmatch(r"17\d{3}", i))
+
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=180, context=SSL_CTX) as r:
@@ -47,35 +55,41 @@ def get(url):
 def iyi(txt):
     return any(re.match(r"^\d{5},\d{4},", ln) for ln in txt.splitlines()[:50])
 
-def aralik(b, e, derinlik=0):
-    """[b, e] (Timestamp) aralığını indir; olmazsa ikiye böl (en çok 1 güne kadar)."""
-    url = URL.format(b=b.strftime("%Y%m%d%H%M"), e=e.strftime("%Y%m%d%H%M"))
+def aralik(no, b, e):
+    """İstasyonun [b, e] aralığı; boş/hatalıysa yarıya bölüp bir kez daha dener (Ogimet sınırı ihtimaline karşı)."""
+    url = URL.format(no=no, b=b.strftime("%Y%m%d%H%M"), e=e.strftime("%Y%m%d%H%M"))
     for deneme in range(4):
         try:
             t = get(url); time.sleep(BEKLE)
-            if iyi(t): return t
-            msg = t.strip().splitlines()[:2]
-            if (e - b) > pd.Timedelta(days=1):
-                print(f"\n    yanıt veri değil ({' | '.join(msg)[:120]}); aralık bölünüyor")
-                m = b + (e - b) / 2; m = m.floor("D")
-                return aralik(b, m - pd.Timedelta(minutes=1), derinlik + 1) + "\n" + aralik(m, e, derinlik + 1)
-            print(f"\n    {b:%Y-%m-%d}: veri yok ({' | '.join(msg)[:120]})"); return ""
+            return t if iyi(t) else ""
         except Exception as ex:
             w = BEKLE * (deneme + 2) * 2
-            print(f"\n    hata: {ex} → {w} sn bekleyip yeniden"); time.sleep(w)
-    print(f"\n    {b:%Y-%m-%d}–{e:%Y-%m-%d} indirilemedi"); return ""
+            print(f"\n    {no} hata: {ex} → {w} sn bekleyip yeniden"); time.sleep(w)
+    return None
 
 def indir():
-    eksik = [m for m in MONTHS if not (HAM / f"17_{m.strftime('%Y%m')}.txt").exists()]
-    son = pd.Timestamp.utcnow().tz_localize(None).to_period("M")
-    print(f"Ogimet: {len(MONTHS)} ay, indirilecek {len(eksik)} (istek arası {BEKLE} sn)")
-    for i, m in enumerate(eksik):
-        b = m.start_time; e = min(m.end_time.floor("min"), pd.Timestamp.utcnow().tz_localize(None).floor("h"))
-        t = aralik(b, e)
+    ids = istasyonlar(); simdi = pd.Timestamp.utcnow().tz_localize(None).floor("h")
+    isler = [(no, y) for no in ids for y in YILLAR
+             if not (HAM / f"{no}_{y}.txt").exists() and not (HAM / f"{no}_{y}.bos").exists()]
+    print(f"Ogimet: {len(ids)} istasyon × {len(YILLAR)} yıl, indirilecek {len(isler)} (istek arası {BEKLE} sn ≈ {len(isler) * BEKLE / 3600:.1f} sa)")
+    n_ok = n_bos = 0; bos_ust = 0
+    for k, (no, y) in enumerate(isler):
+        b = pd.Timestamp(y, 1, 1); e = min(pd.Timestamp(y, 12, 31, 23, 59), simdi)
+        t = aralik(no, b, e)
+        if t is None: print(f"\n    {no} {y} indirilemedi; sonra yeniden denenecek"); continue
+        if not t:                                            # 1 yıl boşsa ilk yarıyı ayrıca dene (aralık sınırı mı?)
+            t = aralik(no, b, b + pd.Timedelta(days=180)) or ""
+            if t: t += "\n" + (aralik(no, b + pd.Timedelta(days=181), e) or "")
         n = sum(1 for ln in t.splitlines() if re.match(r"^\d{5},", ln))
-        if n and m != son: (HAM / f"17_{m.strftime('%Y%m')}.txt").write_text(t, encoding="utf-8")
-        elif n: (HAM / f"17_{m.strftime('%Y%m')}_kismi.txt").write_text(t, encoding="utf-8")
-        print(f"\r  {i + 1}/{len(eksik)} {m} · {n:,} mesaj", end="", flush=True)
+        if n:
+            tam = y < simdi.year
+            (HAM / (f"{no}_{y}.txt" if tam else f"{no}_{y}_kismi.txt")).write_text(t, encoding="utf-8"); n_ok += 1; bos_ust = 0
+        else:
+            (HAM / f"{no}_{y}.bos").write_text("", encoding="utf-8"); n_bos += 1; bos_ust += 1
+            if n_ok == 0 and bos_ust >= 9:
+                sys.exit("\nİlk 9 istasyon-yıl boş döndü: Ogimet engellemiş olabilir. Bir süre sonra yeniden deneyin; "
+                         "ogimet_ham klasöründeki .bos dosyalarını silin.")
+        print(f"\r  {k + 1}/{len(isler)} {no} {y} · {n:,} mesaj · dolu {n_ok} · boş {n_bos}   ", end="", flush=True)
     print()
 
 # ---------------- 2. çöz ----------------
@@ -145,7 +159,7 @@ def coz(satir):
 
 def coz_hepsi():
     rows = []
-    for f in sorted(HAM.glob("17_*.txt")):
+    for f in sorted(HAM.glob("17*.txt")):
         for ln in f.read_text(encoding="utf-8").splitlines():
             if not re.match(r"^\d{5},\d{4},", ln): continue
             try:
@@ -162,7 +176,7 @@ def coz_hepsi():
 
 if "--indir" in sys.argv:
     indir(); sys.exit(0)
-if any(not (HAM / f"17_{m.strftime('%Y%m')}.txt").exists() for m in MONTHS[:-1]): indir()
+if not any(HAM.glob("17*.txt")): indir()
 S = coz_hepsi()
 print(f"synop.parquet: {len(S):,} mesaj · {S.no.nunique()} istasyon · {S.ts.min()} – {S.ts.max()}")
 
