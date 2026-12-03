@@ -222,38 +222,45 @@ def bloklar(g):
         else:
             if not np.isnan(p12[e]) and p12[e] == 0: B[e] = B[e - 6] = 0.0; how[e] = how[e - 6] = 1
             elif not np.isnan(p12[e]) and not np.isnan(B[e - 6]): B[e], how[e] = max(p12[e] - B[e - 6], 0.0), 2
+    # Ara saatler: bazı istasyonlar her saat 6RRRtR (tR = 5 → 1 sa, 7 → 3 sa) veriyor (ör. 17601 333 60005).
+    # Blok içinde saatlik ya da 3 saatlik değerler tamsa: blok boşsa onların toplamı, doluysa paylaştırma ağırlığı.
+    p1, p3 = a(), a()
+    for rr, tr in (("rrr1", "tr1"), ("rrr3", "tr3")):
+        v = g[[rr, tr, "i"]].dropna()
+        q = v[v[tr] == 1]; p1[q.i.values] = q[rr].values
+        q = v[v[tr] == 3]; p3[q.i.values] = q[rr].values
+    for e in range(6, NH):
+        if HR[e] % 6 or not np.isnan(B[e]): continue
+        h1 = p1[e - 5:e + 1]
+        if not np.isnan(h1).any(): B[e], how[e] = float(h1.sum()), 7
+        elif not np.isnan(p3[e - 3]) and not np.isnan(p3[e]): B[e], how[e] = float(p3[e - 3] + p3[e]), 8
+    # pozitif kanıt: penceresinde > 0 yağış raporu olan saatler (kuru kuralları bunları ezmez)
+    poz = np.zeros(NH, bool)
+    for P in (p1, p3, p6, p12, p24): poz |= np.nan_to_num(P, nan=0.0) > 0
     for e in range(24, NH):
         if HR[e] != 6: continue
         bl = [e, e - 6, e - 12, e - 18]
         if not np.isnan(p24[e]):
             miss = [b for b in bl if np.isnan(B[b])]
             if len(miss) == 1: B[miss[0]] = max(p24[e] - np.nansum(B[bl]), 0.0); how[miss[0]] = 3
-        elif msg[e] and k333[e]:                               # 06Z mesajı ve 333 var, 7-grup yok → 06–06 kuru
-            for b in bl:
+        elif msg[e] and k333[e] and not poz[e - 23:e + 1].any() and not poz[e + 1:e + 7].any():
+            for b in bl:                                       # 06Z mesajı ve 333 var, 7-grup yok, çelişen rapor yok → 06–06 kuru
                 if np.isnan(B[b]): B[b] = 0.0; how[b] = 4
     for e in range(6, NH):
-        if HR[e] % 6 == 0 and np.isnan(B[e]) and kuruW[e]: B[e] = 0.0; how[e] = 5
+        if HR[e] % 6 == 0 and np.isnan(B[e]) and kuruW[e] and not poz[e - 5:e + 1].any(): B[e] = 0.0; how[e] = 5
     for e in range(12, NH):
         if HR[e] in (6, 18) and not np.isnan(p12[e]) and np.isnan(B[e]) and np.isnan(B[e - 6]):
             B[e] = B[e - 6] = p12[e] / 2; how[e] = how[e - 6] = 6
-    # Ara saatler: bazı istasyonlar her saat 6RRRtR (tR = 5 → 1 sa, 7 → 3 sa) veriyor (ör. 17601 333 60005).
-    # Blok içinde saatlik ya da 3 saatlik değerler tamsa blok toplamı onlarla paylaştırılır (gerçek şiddet dağılımı).
-    p1, p3 = a(), a()
-    for rr, tr in (("rrr1", "tr1"), ("rrr3", "tr3")):
-        v = g[[rr, tr, "i"]].dropna()
-        q = v[v[tr] == 1]; p1[q.i.values] = q[rr].values
-        q = v[v[tr] == 3]; p3[q.i.values] = q[rr].values
     A = np.full(NH, np.nan, np.float32); dag = np.zeros(NH, np.int8)        # 0 eşit, 1 saatlik, 3 üç saatlik
     for e in range(6, NH):
         if HR[e] % 6: continue
         h1 = p1[e - 5:e + 1]; h3 = (p3[e - 3], p3[e])
+        if np.isnan(B[e]): continue
         if not np.isnan(h1).any():                           # saat t raporu (t−1, t] → indeks t−1
             tot = float(h1.sum())
-            if np.isnan(B[e]): B[e] = tot; how[e] = 7
             A[e - 6:e] = h1 * (B[e] / tot) if tot > 0 else (0.0 if B[e] == 0 else B[e] / 6); dag[e] = 1
         elif not np.isnan(h3[0]) and not np.isnan(h3[1]):
             tot = h3[0] + h3[1]
-            if np.isnan(B[e]): B[e] = tot; how[e] = 8
             w = (h3[0] / tot, h3[1] / tot) if tot > 0 else (0.5, 0.5)
             A[e - 6:e - 3] = B[e] * w[0] / 3; A[e - 3:e] = B[e] * w[1] / 3; dag[e] = 3
         elif not np.isnan(B[e]):
