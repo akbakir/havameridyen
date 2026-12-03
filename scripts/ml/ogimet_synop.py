@@ -236,11 +236,31 @@ def bloklar(g):
     for e in range(12, NH):
         if HR[e] in (6, 18) and not np.isnan(p12[e]) and np.isnan(B[e]) and np.isnan(B[e - 6]):
             B[e] = B[e - 6] = p12[e] / 2; how[e] = how[e - 6] = 6
-    A = np.full(NH, np.nan, np.float32)
-    for e in np.flatnonzero(~np.isnan(B)):
-        if e >= 6: A[e - 6:e] = B[e] / 6
+    # Ara saatler: bazı istasyonlar her saat 6RRRtR (tR = 5 → 1 sa, 7 → 3 sa) veriyor (ör. 17601 333 60005).
+    # Blok içinde saatlik ya da 3 saatlik değerler tamsa blok toplamı onlarla paylaştırılır (gerçek şiddet dağılımı).
+    p1, p3 = a(), a()
+    for rr, tr in (("rrr1", "tr1"), ("rrr3", "tr3")):
+        v = g[[rr, tr, "i"]].dropna()
+        q = v[v[tr] == 1]; p1[q.i.values] = q[rr].values
+        q = v[v[tr] == 3]; p3[q.i.values] = q[rr].values
+    A = np.full(NH, np.nan, np.float32); dag = np.zeros(NH, np.int8)        # 0 eşit, 1 saatlik, 3 üç saatlik
+    for e in range(6, NH):
+        if HR[e] % 6: continue
+        h1 = p1[e - 5:e + 1]; h3 = (p3[e - 3], p3[e])
+        if not np.isnan(h1).any():                           # saat t raporu (t−1, t] → indeks t−1
+            tot = float(h1.sum())
+            if np.isnan(B[e]): B[e] = tot; how[e] = 7
+            A[e - 6:e] = h1 * (B[e] / tot) if tot > 0 else (0.0 if B[e] == 0 else B[e] / 6); dag[e] = 1
+        elif not np.isnan(h3[0]) and not np.isnan(h3[1]):
+            tot = h3[0] + h3[1]
+            if np.isnan(B[e]): B[e] = tot; how[e] = 8
+            w = (h3[0] / tot, h3[1] / tot) if tot > 0 else (0.5, 0.5)
+            A[e - 6:e - 3] = B[e] * w[0] / 3; A[e - 3:e] = B[e] * w[1] / 3; dag[e] = 3
+        elif not np.isnan(B[e]):
+            A[e - 6:e] = B[e] / 6
     sec = slice(TE0, TE1); ana = HR[sec] % 6 == 0
-    cnt = {k: int(((how[sec] == k) & ana).sum()) for k in range(1, 7)}
+    cnt = {k: int(((how[sec] == k) & ana).sum()) for k in range(1, 9)}
+    cnt["d1"] = int(((dag[sec] == 1) & ana).sum()); cnt["d3"] = int(((dag[sec] == 3) & ana).sum())
     cnt[0] = int((np.isnan(B[sec]) & ana).sum())
     # W1W2 doğrulaması: RRR'den kurulan bloklarda (how 1–2) W1W2 kuru/yağışlı ile karşılaştırma
     ver = [(B[e], kuruW[e], yagW[e]) for e in range(TE0, TE1) if HR[e] % 6 == 0 and how[e] in (1, 2)]
@@ -287,9 +307,12 @@ with open(OUT / "synop_ozet.txt", "w", encoding="utf-8") as fo:
                  f"ix dağılımı: " + ", ".join(f"{k}: %{100 * v:.1f}" for k, v in te.ix.astype(str).value_counts(normalize=True).head(6).items()) + "\n")
         t06 = te[te.ts.dt.hour == 6]
         fo.write(f"   06Z: 333 var %{100 * t06.k333.fillna(False).mean():.1f} · 7R24 var %{100 * t06.r24.notna().mean():.1f}\n")
-    tb = sum(CNT.values()) or 1
-    ad = {1: "doğrudan", 2: "çıkarma", 3: "R24'ten", 4: "06Z 7-grup yok → kuru", 5: "W1W2 kuru", 6: "12 sa bölme", 0: "eksik"}
-    fo.write("6 saatlik blok kaynağı: " + " · ".join(f"{ad[k]} %{100 * CNT.get(k, 0) / tb:.1f}" for k in (1, 2, 3, 4, 5, 6, 0)) + "\n")
+    tb = sum(v for k, v in CNT.items() if isinstance(k, int)) or 1
+    ad = {1: "doğrudan", 2: "çıkarma", 3: "R24'ten", 4: "06Z 7-grup yok → kuru", 5: "W1W2 kuru", 6: "12 sa bölme",
+          7: "saatlik RRR toplamı", 8: "3 saatlik RRR toplamı", 0: "eksik"}
+    fo.write("6 saatlik blok kaynağı: " + " · ".join(f"{ad[k]} %{100 * CNT.get(k, 0) / tb:.1f}" for k in (1, 2, 3, 4, 5, 6, 7, 8, 0)) + "\n")
+    fo.write(f"Blok içi dağılım: saatlik RRR ile %{100 * CNT.get('d1', 0) / tb:.1f} · 3 saatlik ile %{100 * CNT.get('d3', 0) / tb:.1f} · kalanı eşit bölme\n")
+    fo.write(f"Tüm istasyonlar kullanıldı: {S.no.nunique()} SYNOP istasyonu (YEREL ile karşılaştırılabilen {len(set(S.no) & set(YR))}); seri synop_yagis_saatlik.parquet\n")
     if VER:
         V = pd.DataFrame(VER, columns=["rr", "kuruW", "yagW"])
         fo.write(f"W1W2 doğrulaması (RRR'den kurulan {len(V):,} blok): W1W2 kuru dediğinde RRR > 0 %{100 * (V[V.kuruW].rr > 0).mean():.1f} · "
