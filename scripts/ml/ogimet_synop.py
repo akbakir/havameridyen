@@ -209,11 +209,27 @@ def coz_hepsi():
     S.to_parquet(OBS / "synop.parquet", index=False)
     return S
 
+def eksik_gunler():
+    """Mesaj sayısı 15 günlük kayan ortancanın yarısından az olan günler (Ogimet yanıtı yarıda kesilmiş olabilir)."""
+    n = pd.Series({pd.Timestamp(f.stem[3:]): sum(1 for _ in open(f, encoding="utf-8")) for f in GUN.glob("17_*.txt")}).sort_index()
+    ref = n.rolling(15, center=True, min_periods=5).median()
+    return n[n < 0.5 * ref], n
+
+if "--eksik" in sys.argv:                                    # az mesajlı günleri silip yeniden indir
+    ek, _ = eksik_gunler()
+    print(f"Az mesajlı {len(ek)} gün: " + ", ".join(f"{d:%Y-%m-%d} ({v})" for d, v in ek.items()))
+    for d in ek.index: (GUN / f"17_{d:%Y%m%d}.txt").unlink()
+    indir()
+    ek2, _ = eksik_gunler()
+    print(f"Yeniden indirmeden sonra hâlâ az mesajlı {len(ek2)} gün: " + ", ".join(f"{d:%Y-%m-%d} ({v})" for d, v in ek2.items()))
+    sys.exit(0)
 if "--indir" in sys.argv:
     indir(); sys.exit(0)
 if not any(GUN.glob("17_*.txt")): indir()
 elif any(not var(d) for d in pd.date_range(BAS, SON)):
     print(f"Uyarı: {sum(not var(d) for d in pd.date_range(BAS, SON))} gün inmemiş; tamamlamak için önce --indir çalıştırın. Elde olanla devam.")
+EK, NGUN = eksik_gunler()
+if len(EK): print(f"Uyarı: {len(EK)} gün az mesajlı (yeniden indirmek için --eksik): " + ", ".join(f"{d:%Y-%m-%d}" for d in EK.index[:20]))
 S = coz_hepsi()
 print(f"synop.parquet: {len(S):,} mesaj · {S.no.nunique()} istasyon · {S.ts.min()} – {S.ts.max()}")
 
@@ -339,6 +355,7 @@ MS = pd.DataFrame(MISS, columns=["no", "yerel_mm", "mesaj_var"])
 with open(OUT / "synop_ozet.txt", "w", encoding="utf-8") as fo:
     fo.write("Ogimet ham SYNOP (blok 17) → 6 saatlik yağış blokları ↔ YEREL, test yılı Kas 2025 – Eki 2026\n\n")
     te = S[(S.i >= TE0) & (S.i < TE1) & S.ana]
+    fo.write(f"Günlük mesaj: ortanca {NGUN.median():.0f} · az mesajlı gün {len(EK)}" + (" (" + ", ".join(f"{d:%Y-%m-%d}" for d in EK.index[:15]) + ")" if len(EK) else "") + "\n")
     fo.write(f"Mesaj: {len(S):,} toplam · {S.no.nunique()} istasyon · YEREL ile ortak {len(set(S.no) & set(YR))}\n")
     fo.write(f"Test yılı ana saat mesajı: {len(te):,}\n")
     if len(te):
