@@ -173,7 +173,7 @@ if (flag("check-ifs")) {
 const ledger = loadLedger();
 if (KEY) console.log(`Anahtarlı erişim (customer- sunucuları). Anahtarla toplam harcanan: ${Math.round(keyUsage())} / ${TOTAL_CAP}`);
 else console.log(`Son 24 saatte harcanan: ${Math.round(spentSince(ledger, 864e5))} / ${DAILY}`);
-let done = 0, failed = 0, spentNow = 0;
+let done = 0, failed = 0, spentNow = 0, ardisik = 0;
 for (const j of todo) {
   if (!(await spend(ledger, j.w))) {
     console.log(KEY ? `\nAnahtar toplam sınırı doldu (${TOTAL_CAP}). Bu çalışmada ${done} istek, ~${Math.round(spentNow)} çağrı.`
@@ -182,7 +182,14 @@ for (const j of todo) {
   }
   spentNow += j.w;
   try {
-    const data = await getJSON(prevUrl(j.s, j.model, j.mo.start, j.mo.end, VARS));
+    // Ağ hatası (fetch failed, zaman aşımı, 429/5xx) → artan beklemeyle 4 deneme; 400 kalıcı sayılır.
+    let data, son;
+    for (let d = 0; d < 4; d++) {
+      try { data = await getJSON(prevUrl(j.s, j.model, j.mo.start, j.mo.end, VARS)); son = null; break; }
+      catch (e) { son = e; if (e.status === 400) break; await sleep(5000 * 2 ** d); }
+    }
+    if (son) throw son;
+    ardisik = 0;
     fs.mkdirSync(path.dirname(j.file), { recursive: true });
     const h = data.hourly || {};
     const nonNull = (h[GROUPS[GROUP][0]] || []).filter((v) => v != null).length;
@@ -196,6 +203,10 @@ for (const j of todo) {
     // 400 (model o tarihte yok vb.) kalıcı hata: işaretlenir, tekrar denenmez. Diğerleri sonraki çalıştırmada yeniden denenir.
     if (e.status === 400) fs.writeFileSync(j.file + ".err", String(e.message));
     console.log(`✗ ${j.model} ${j.s.id} ${j.mo.key}: ${e.message}`);
+    if (e.status !== 400 && ++ardisik >= 10) {                // art arda 10 ağ hatası: bağlantı ya da sunucu sorunu
+      console.log("Art arda 10 ağ hatası → 3 dk bekleniyor (Ctrl+C ile durdurup sonra aynı komutla devam edebilirsiniz)");
+      await sleep(180000); ardisik = 0;
+    }
   }
 }
 const left = jobs.filter((j) => !fs.existsSync(j.file) && !fs.existsSync(j.file + ".err"));
