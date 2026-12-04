@@ -1,0 +1,284 @@
+[
+ {
+  "id": "17064",
+  "yerel": "17064",
+  "wmo": "17064",
+  "name": "İstanbul Bölge",
+  "lat": null,
+  "lon": null,
+  "elev": null,
+  "src": [
+   "yerel",
+   "synop"
+  ],
+  "konum_kaynak": null
+ },
+ {
+  "id": "17066",
+  "yerel": "17066",
+  "wmo": "17066",
+  "name": "Kocaeli",
+  "lat": null,
+  "lon": null,
+  "elev": null,
+  "src": [
+   "yerel",
+   "synop"
+  ],
+  "konum_kaynak": null
+ },
+ {
+  "id": "17072",
+  "yerel": "17072",
+  "wmo": "17072",
+  "name": "Düzce",
+  "lat": null,
+  "lon": null,
+  "elev": null,
+  "src": [
+   "yerel",
+   "synop"
+  ],
+  "konum_kaynak": null
+ },
+ {
+  "id": "17094",
+  "yerel": "17094",
+  "wmo": "17094",
+  "name": "Erzincan",
+  "lat": null,
+  "lon": null,
+  "elev": null,
+  "src": [
+   "yerel",
+   "synop"
+  ],
+  "konum_kaynak": null
+ },
+ {
+  "id": "17099",
+  "yerel": "17099",
+  "wmo": "17099",
+  "name": "Ağrı",
+  "lat": 39.75,
+  "lon": 43.05,
+  "elev": 1632,
+  "src": [
+   "yerel",
+   "synop"
+  ],
+  "ghcnh": "TUUR10XXX00",
+  "konum_kaynak": "GHCNh istasyon listesi"
+ },
+ {
+  "id": "17115",
+  "yerel": "17115",
+  "wmo": "17115",
+  "name": "Bandırma Havalimanı",
+  "lat": 40.318,
+  "lon": 27.9777,
+  "elev": 51.8,
+  "src": [
+   "yerel",
+   "synop"
+  ],
+  "icao": "LTBG",
+  "ghcnh": "TUI0000LTBG",
+  "konum_kaynak": "GHCNh istasyon listesi"
+ },
+ {
+  "id": "17124",
+  "yerel": "17124",
+  "wmo": "17124",
+  "name": "Eskişehir Havalimanı",
+  "lat": 39.7841,
+  "lon": 30.5821,
+  "elev": 786.7,
+  "src": [
+   "yerel",
+   "synop"
+  ],
+  "icao": "LTBI",
+  "ghcnh": "TUI0000LTBI",
+  "konum_kaynak": "GHCNh istasyon listesi"
+ },
+ {
+  "id": "17127",
+  "yerel": "17127",
+  "wmo": "17127",
+  "name": "Ankara Mürted Havalimanı",
+  "lat": null,
+  "lon": null,
+  "elev": null,
+  "src": [
+   "yerel",
+   "synop"
+  ],
+  "konum_kaynak": null
+ },
+ {
+  "id": "17129",
+  "yerel": "17129",
+  "wmo": "17129",
+  "name": "Etimesgut Havalimanı",
+  "lat": 39.9498,
+  "lon": 32.6886,
+  "elev": 808.6,
+  "src": [
+   "yerel",
+   "synop"
+  ],
+  "icao": "LTAD",
+  "ghcnh": "TUI0000LTAD",
+  "konum_kaynak": "GHCNh istasyon listesi"
+ },
+ {
+  "id": "17131",
+  "yerel": "17131",
+  "wmo": "17131",
+  "name": "Ankara Güvercinlik Havalimanı",
+  "lat": 39.935,
+  "lon": 32.7408,
+  "elev": 821.1,
+  "src": [
+   "yerel",
+   "synop"
+  ],
+  "icao": "LTAB",
+  "ghcnh": "TUI0000LTAB",
+  "konum_kaynak": "GHCNh istasyon listesi"
+ },
+ {
+  "id": "17180",
+  "yerel": "17180",
+  "wmo": "17180",
+  "name": "Dikili",
+  "lat": null,
+  "lon": null,
+  "elev": null,
+  "src": [
+   "yerel",
+   "synop"
+  ],
+  "konum_kaynak": null
+ },
+ {
+  "id": "17184",
+  "yerel": "17184",
+  "wmo": "17184",
+  "name": "Akhisar",
+  "lat": 38.92,
+  "lon": 27.85,
+  "elev": 101,
+  "src": [
+   "yerel",
+   "synop"
+  ],
+  "ghcnh": "TUMU0017184",
+  "konum_kaynak": "GHCNh istasyon listesi"
+ },
+ {
+  "id": "17193",
+  "yerel": "17193",
+  "wmo": "17193",
+  "name": "Nevşehir",
+  "lat": null,
+  "lon": null,
+  "elev": null,
+  "src": [
+   "yerel",
+   "synop"
+  ],
+  "konum_kaynak": null
+ },
+ {
+  "id": "17197",
+  "yerel": "17197",
+  "wmo": "17197",
+  "name": "Malatya Tulga Havalimanı",
+  "lat": 38.3537,
+  "lon": 38.2539,
+  "elev": 919.3,
+  "src": [
+   "yerel",
+   "synop"
+  ],
+  "icao": "LTAO",
+  "ghcnh": "TUI0000LTAO",
+  "konum_kaynak": "GHCNh istasyon listesi"
+ },
+ {
+  "id": "17218",
+  "yerel": "17218",
+  "wmo": "17218",
+  "name": "Çiğli Havalimanı",
+  "lat": null,
+  "lon": null,
+  "elev": null,
+  "src": [
+   "yerel",
+   "synop"
+  ],
+  "konum_kaynak": null
+ },
+ {
+  "id": "17237",
+  "yerel": "17237",
+  "wmo": "17237",
+  "name": "Denizli",
+  "lat": null,
+  "lon": null,
+  "elev": null,
+  "src": [
+   "yerel",
+   "synop"
+  ],
+  "konum_kaynak": null
+ },
+ {
+  "id": "17302",
+  "yerel": "17302",
+  "wmo": "17302",
+  "name": "Antalya Bölge",
+  "lat": null,
+  "lon": null,
+  "elev": null,
+  "src": [
+   "yerel",
+   "synop"
+  ],
+  "konum_kaynak": null
+ },
+ {
+  "id": "17350",
+  "yerel": "17350",
+  "wmo": "17350",
+  "name": "İncirlik Havalimanı",
+  "lat": 37.0021,
+  "lon": 35.4259,
+  "elev": 72.5,
+  "src": [
+   "yerel",
+   "synop"
+  ],
+  "icao": "LTAG",
+  "ghcnh": "TUI0000LTAG",
+  "konum_kaynak": "GHCNh istasyon listesi"
+ },
+ {
+  "id": "17370",
+  "yerel": "17370",
+  "wmo": "17370",
+  "name": "İskenderun",
+  "lat": 36.5735,
+  "lon": 36.154,
+  "elev": 7.6,
+  "src": [
+   "yerel",
+   "synop"
+  ],
+  "icao": "LTAK",
+  "ghcnh": "TUI0000LTAK",
+  "konum_kaynak": "GHCNh istasyon listesi"
+ }
+]

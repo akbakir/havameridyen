@@ -10,8 +10,8 @@ Yapılanlar:
   2. Yeni satırlar yerel-to-parquet.py ile aynı dönüşümle (ts UTC, ts_model = ts + 1 sa, float32) mgm_saatlik.parquet'e eklenir.
      Aynı (no, ts) zaten varsa mevcut satır korunur, yenisi atlanır (sayısı yazılır).
   3. yerel-qc.py tüm veri üzerinde yeniden çalıştırılır → mgm_saatlik_qc.parquet (+ _rapor.csv).
-     Not: TSIVRI (tek saatlik sıcaklık sivrisi) komşu kontrolü stations.json konumlarıyla yapılır; listede olmayan
-     istasyonlarda aday sivri doğrudan bayraklanır (temkinli taraf).
+     Not: TSIVRI (tek saatlik sıcaklık sivrisi) komşu kontrolü stations.json + stations_gozlem.json konumlarıyla yapılır;
+     konumu olmayan istasyonlarda aday sivri doğrudan bayraklanır (temkinli taraf).
 Kullanım:
   python scripts/ml/yerel-ekle.py C:\\Users\\akbak\\Downloads\\yerek_saatlik_ek32.zip
 """
