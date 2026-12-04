@@ -34,6 +34,8 @@ import pandas as pd
 src, dst = sys.argv[1], sys.argv[2]
 root = Path(__file__).resolve().parents[2]
 df = pd.read_parquet(src).sort_values(["no", "ts"]).reset_index(drop=True)
+if "ts_model" not in df.columns:                             # model zaman damgası (yerel-to-parquet.py ile aynı: ts + 1 sa)
+    df["ts_model"] = df["ts"] + pd.Timedelta(hours=1)
 flags = pd.Series([""] * len(df), index=df.index, dtype=object)
 counts = {}
 
