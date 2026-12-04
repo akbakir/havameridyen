@@ -107,6 +107,10 @@ def predict(b, c, d, A, S2):
 
 # ---------- gözlem ----------
 stations = json.load(open(ROOT / "data/ml/stations.json", encoding="utf-8"))
+if "--gozlem" in sys.argv:                                   # yalnız stations_gozlem.json (19 YEREL gözlem istasyonu, 4 Ara)
+    stations = [x for x in json.load(open(ROOT / "data/ml/stations_gozlem.json", encoding="utf-8")) if x.get("lat") is not None]
+    OUT = ML / "faz1_gozlem"; OUT.mkdir(parents=True, exist_ok=True)
+    print(f"--gozlem: {len(stations)} istasyon · çıktılar {OUT}")
 if TEST: stations = stations[:4]
 NS = len(stations)
 obsf = next((p for p in [ML / "obs/yerel_saatlik_qc.parquet", ML / "obs/mgm_saatlik_qc.parquet"] if p.exists()), None)
