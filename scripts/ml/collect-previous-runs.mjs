@@ -7,6 +7,7 @@
 //   node scripts/ml/collect-previous-runs.mjs --check-ifs           # canlı IFS = arşiv IFS mi? (~10 çağrı)
 //   node scripts/ml/collect-previous-runs.mjs                       # 1. grup (sıcaklık + rüzgâr)
 //   node scripts/ml/collect-previous-runs.mjs --group hava          # 2. grup (yağış, kar, bulut, görüş, CAPE)
+//   node scripts/ml/collect-previous-runs.mjs --gozlem [--group hava] # stations_gozlem.json istasyonları
 //   Seçenekler: --daily 6000  --from 2024-01  --to 2026-10  --stations LTAC,LTCE  --models ecmwf_ifs
 //
 // Bütçe (15 Kas sayaç verisi): günlük sınır 10.000; sitenin en yüksek günü ~2.900 (13 Kas);
@@ -58,7 +59,10 @@ const today = new Date();
 const lastFull = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - 1, 1)); // geçen ay
 const FROM = opt("from", "2024-01");
 const TO = opt("to", `${lastFull.getUTCFullYear()}-${String(lastFull.getUTCMonth() + 1).padStart(2, "0")}`);
-const stations = JSON.parse(fs.readFileSync(path.join(ROOT, "data/ml/stations.json"), "utf8"))
+// --gozlem: model noktası olmayan YEREL gözlem istasyonları (data/ml/stations_gozlem.json; 4 Ara 2026, 19 istasyon)
+const STFILE = flag("gozlem") ? "data/ml/stations_gozlem.json" : "data/ml/stations.json";
+const stations = JSON.parse(fs.readFileSync(path.join(ROOT, STFILE), "utf8"))
+  .filter((s) => s.lat != null && s.lon != null)
   .filter((s) => !opt("stations") || opt("stations").split(",").includes(s.id));
 const models = opt("models") ? opt("models").split(",") : MODELS;
 if (!GROUPS[GROUP]) { console.error(`Bilinmeyen grup: ${GROUP} (${Object.keys(GROUPS).join(", ")})`); process.exit(1); }
