@@ -1,0 +1,6 @@
+{
+  "aciklama": "Kontrol (doğrulama) için eğitimden dışarıda bırakılan istasyonlar. En az sorgu alanlardan seçilir: node scripts/ml/kontrol-sec.mjs. Sitede bu istasyonlar /api/v1/istasyonlar sayfasında 'kontrolde' diye işaretlenir.",
+  "secim_tarihi": null,
+  "olcut": null,
+  "istasyonlar": []
+}

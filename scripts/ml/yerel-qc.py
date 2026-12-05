@@ -87,8 +87,6 @@ mark(runs(df.t.eq(g.t.shift()), 12, tnot), "TSABIT", ["t"])
 prev, nxt = g.t.shift(1), g.t.shift(-1)
 cand = ((df.t - prev).abs() > 8) & ((df.t - nxt).abs() > 8) & (np.sign(df.t - prev) == np.sign(df.t - nxt)) & contig & g.ts.diff(-1).dt.total_seconds().eq(-3600)
 st = json.load(open(root / "data/ml/stations.json", encoding="utf-8"))
-ek = root / "data/ml/stations_gozlem.json"                   # yalnız gözlem istasyonları (model noktası değil)
-if ek.exists(): st = st + json.load(open(ek, encoding="utf-8"))
 pos = {int(s["yerel"]): (s["lat"], s["lon"]) for s in st if s.get("yerel") and s.get("lat") is not None}
 jump = (df.t - prev)
 J = df.assign(j=jump).pivot_table(index="ts", columns="no", values="j")

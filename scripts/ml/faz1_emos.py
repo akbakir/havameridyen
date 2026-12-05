@@ -107,10 +107,18 @@ def predict(b, c, d, A, S2):
 
 # ---------- gözlem ----------
 stations = json.load(open(ROOT / "data/ml/stations.json", encoding="utf-8"))
-if "--gozlem" in sys.argv:                                   # yalnız stations_gozlem.json (19 YEREL gözlem istasyonu, 4 Ara)
-    stations = [x for x in json.load(open(ROOT / "data/ml/stations_gozlem.json", encoding="utf-8")) if x.get("lat") is not None]
+if "--gozlem" in sys.argv:                                   # yalnız grup = gozlem (19 YEREL istasyonu; 5 Ara'da stations.json'a katıldı)
+    stations = [x for x in stations if x.get("grup") == "gozlem" and x.get("lat") is not None]
     OUT = ML / "faz1_gozlem"; OUT.mkdir(parents=True, exist_ok=True)
     print(f"--gozlem: {len(stations)} istasyon · çıktılar {OUT}")
+KON = {x["id"] for x in json.load(open(ROOT / "data/ml/kontrol_istasyonlari.json", encoding="utf-8")).get("istasyonlar", [])}
+if "--kontrol" in sys.argv:                                  # yalnız kontrol listesi (data/ml/kontrol_istasyonlari.json; 5 Ara)
+    stations = [x for x in stations if x["id"] in KON]
+    OUT = ML / "faz1_kontrol"; OUT.mkdir(parents=True, exist_ok=True)
+    print(f"--kontrol: {len(stations)} istasyon · çıktılar {OUT}")
+elif "--kontrolsuz" in sys.argv:                             # kontrol listesi dışındakiler
+    stations = [x for x in stations if x["id"] not in KON]
+    print(f"--kontrolsuz: {len(stations)} istasyon ({len(KON)} kontrol istasyonu dışarıda)")
 if TEST: stations = stations[:4]
 NS = len(stations)
 obsf = next((p for p in [ML / "obs/yerel_saatlik_qc.parquet", ML / "obs/mgm_saatlik_qc.parquet"] if p.exists()), None)
