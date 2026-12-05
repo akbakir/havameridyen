@@ -62,7 +62,7 @@ obsf = next((p for p in [ML / "obs/yerel_saatlik_qc.parquet", ML / "obs/mgm_saat
 if obsf is None: sys.exit("Gözlem dosyası bulunamadı: ml-data/obs/yerel_saatlik_qc.parquet")
 print(f"Gözlem: {obsf.name}")
 ob = pd.read_parquet(obsf, columns=["no", "t", "ts", "qc"])
-ob = ob[ob.qc.fillna("") == ""]
+ob = ob[ob.t.notna()]                     # parametre bazlı QC (5 Ara): yerel-qc.py bayraklı değeri yalnız kendi sütununda NaN yapar; satırın tamamı atılmaz
 ob["ts"] = ob.ts.dt.tz_convert(None) if ob.ts.dt.tz is not None else ob.ts
 ob["i"] = ((ob.ts.values.astype("datetime64[m]") - T0) / np.timedelta64(1, "h")).astype(np.int64)
 ob = ob[(ob.i >= 0) & (ob.i < NH) & ob.t.notna()]

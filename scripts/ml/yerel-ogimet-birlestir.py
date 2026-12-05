@@ -48,7 +48,7 @@ for s in st:
     if dist[k] <= 10 and abs(G.yukseklik.values[k] - (s['elev'] or 0)) <= 100: M.append((y, int(G.index[k]), 'ogimet_yakin'))
 M = pd.DataFrame(M, columns=['no', 'og_no', 'okaynak'])
 # saatlik sınırlar
-h = pd.read_parquet(hourly, columns=['no', 't', 'ts', 'qc']); h = h[h.qc.fillna('') == '']
+h = pd.read_parquet(hourly, columns=['no', 't', 'ts', 'qc']); h = h[h.t.notna()]   # parametre bazlı QC (5 Ara): yerel-qc.py bayraklı değeri yalnız kendi sütununda NaN yapar; satırın tamamı atılmaz
 h['no'] = h.no.astype(int); h['ts'] = h.ts.dt.tz_convert(None); hr = h.ts.dt.hour
 hx = h[(hr >= 6) & (hr <= 18)].assign(date=lambda x: x.ts.dt.normalize()).groupby(['no', 'date']).t.agg(hmax='max', nx='count')
 hn = h[(hr >= 18) | (hr <= 6)].assign(date=lambda x: (x.ts + pd.Timedelta(hours=6)).dt.normalize()).groupby(['no', 'date']).t.agg(hmin='min', nn='count')

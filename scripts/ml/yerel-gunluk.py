@@ -17,7 +17,7 @@ conf = g.tmax.transform('nunique').gt(1) | g.tmin.transform('nunique').gt(1)
 d['qc'] = np.where(conf, 'YINELENEN', '')
 d = d.drop_duplicates(['no','date'])  # çelişkilide ilk satır kalır, bayraklı
 h = pd.read_parquet(hourly, columns=['no','t','ts','qc'])
-h = h[h.qc.fillna('') == '']; h['ts'] = h.ts.dt.tz_convert(None); hr = h.ts.dt.hour
+h = h[h.t.notna()]; h['ts'] = h.ts.dt.tz_convert(None); hr = h.ts.dt.hour
 mx = h[(hr>=6)&(hr<=18)].assign(date=lambda x: x.ts.dt.normalize()).groupby(['no','date']).t.agg(hmax='max', nmax='count')
 m = h[(hr>=18)|(hr<=6)].assign(date=lambda x: (x.ts+pd.Timedelta(hours=6)).dt.normalize())
 mn = m.groupby(['no','date']).t.agg(hmin='min', nmin='count')

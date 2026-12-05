@@ -195,7 +195,9 @@ def hi(ts):
     t = pd.DatetimeIndex(ts); t = t.tz_convert(None) if t.tz is not None else t
     return ((t.values.astype("datetime64[m]") - T0) / np.timedelta64(1, "h")).astype(np.int64)
 obsf = next(p for p in [OBS / "yerel_saatlik_qc.parquet", OBS / "mgm_saatlik_qc.parquet"] if p.exists())
-Y = pd.read_parquet(obsf, columns=["no", "t", "rr", "ts", "qc"]); Y = Y[Y.qc.fillna("") == ""]
+Y = pd.read_parquet(obsf, columns=["no", "t", "rr", "ts", "qc"])
+# parametre bazlı QC (5 Ara): yerel-qc.py bayraklı değeri yalnız kendi sütununda NaN yapar; satırın tamamı atılmaz; yağışta YSABIT (yalnız bayrak) dışarıda
+Y.loc[Y.qc.fillna("").str.contains("YSABIT"), "rr"] = np.nan
 Y["i"] = hi(Y.ts); Y = Y[(Y.i >= 0) & (Y.i < NH)]
 YT, YR = {}, {}
 for no, g in Y.groupby("no"):

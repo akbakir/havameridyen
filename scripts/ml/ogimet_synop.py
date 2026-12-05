@@ -325,7 +325,9 @@ def bloklar(g):
 
 # ---------------- 4. YEREL ile karşılaştır ----------------
 obsf = next(p for p in [OBS / "yerel_saatlik_qc.parquet", OBS / "mgm_saatlik_qc.parquet"] if p.exists())
-Y = pd.read_parquet(obsf, columns=["no", "rr", "ts", "qc"]); Y = Y[Y.qc.fillna("") == ""]
+Y = pd.read_parquet(obsf, columns=["no", "rr", "ts", "qc"])
+# parametre bazlı QC (5 Ara): yerel-qc.py bayraklı değeri yalnız kendi sütununda NaN yapar; satırın tamamı atılmaz; yağışta YSABIT (yalnız bayrak) dışarıda
+Y = Y[~Y.qc.fillna("").str.contains("YSABIT")]
 Y["i"] = hi(pd.to_datetime(Y.ts)); Y = Y[(Y.i >= 0) & (Y.i < NH)]
 YR = {}
 for no, g in Y.groupby("no"):

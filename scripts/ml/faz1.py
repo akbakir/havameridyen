@@ -109,7 +109,7 @@ def to_idx(col):
     return ((c.values.astype("datetime64[m]") - T0) / np.timedelta64(1, "h")).astype(np.int64)
 ob["it"] = to_idx(ob.ts); ob["ir"] = to_idx(ob.ts_model)
 OT, OR = {}, {}
-for no, g in ob[qc == ""].groupby("no"):
+for no, g in ob[ob.t.notna()].groupby("no"):     # parametre bazlı QC (5 Ara): yerel-qc.py bayraklı değeri yalnız kendi sütununda NaN yapar; satırın tamamı atılmaz
     k = (g.it >= 0) & (g.it < NH) & g.t.notna()
     a = np.full(NH, np.nan, np.float32); a[g.it[k].values] = g.t[k].values; OT[int(no)] = a
 okr = ob.rr.notna() & (ob.rr >= 0) & (ob.rr <= 120) & ~qc.str.contains("YSABIT")
