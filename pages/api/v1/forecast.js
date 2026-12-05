@@ -9,6 +9,11 @@
 //   part      (5 Kas, hız) yoksa temel yanıt: basınç seviyesi istenmez, LI yalnız modelin kendi değeri (GFS) — hızlı.
 //             part=li → yalnız hesaplanan LI: { v, part: "li", time, models: [{ id, calculated, hourly: { lifted_index } }] }
 //             (ICON, UKMO, ARPEGE, GEM, JMA; basınç seviyelerinden). Uygulama ikisini aynı anda ister, LI'yi sonradan ekler.
+//             part=ml → (5 Ara 2026, GÖLGE MOD) yalnız sıcaklık EMOS'u: { v, part: "ml", time, ml } (lib/emos.js).
+//             ml = { status: "golge", method: "emos", station: { id, name, km, elev_diff_m }, coefficients: { uretim,
+//             yas_gun }, hourly: { temp, temp_p10, temp_p90, lead } } — temp: EMOS ortalaması, p10–p90: %80 aralık,
+//             lead: öncü günü. Uygun istasyon yoksa ml = null ve reason. `models` parametresi bu yanıtı etkilemez
+//             (EMOS istasyonun kendi model setini kullanır). Ekranda gösterilmez; bir ay izlenecek.
 //
 // Yanıt (saatler TSİ, "YYYY-MM-DDTHH:mm"):
 //   { v: 1, location: {lat, lon}, days, timezone, generated_at, time: [...],
@@ -25,7 +30,8 @@
 // Uyum seviyeleri: ok (hemfikir) · partial (kısmen) · split (ayrışıyor) · na (karşılaştıracak model yok) ·
 // none (yağış / kar: hiçbir model eşiği aşmıyor — satır gösterilmez).
 
-import { LI_CALC_MODELS, MODELS, defaultActiveModelIds, getForecastDays, MAX_DAYS } from "../../../lib/forecast";
+import { LI_CALC_MODELS, MODELS, defaultActiveModelIds, getForecastDays, getTemperatures, MAX_DAYS } from "../../../lib/forecast";
+import { EMOS_META, coefficientAgeDays, emosSeries, matchStation, neededModels } from "../../../lib/emos";
 import { buildConsensus } from "../../../lib/consensus";
 import { cors } from "../../../lib/apiCors";
 
@@ -69,7 +75,7 @@ function canonical(query) {
       : defaultActiveModelIds();
   const ids = MODELS.map((m) => m.id).filter((id) => asked.includes(id));
   const models = ids.length ? ids : defaultActiveModelIds();
-  const part = query.part === "li" ? "li" : null;
+  const part = query.part === "li" || query.part === "ml" ? query.part : null;
   return { lat: round2(lat), lon: round2(lon), days, models, part };
 }
 
@@ -88,6 +94,32 @@ function isCanonical(query, c) {
 
 function canonicalSearch(c) {
   return `lat=${c.lat.toFixed(2)}&lon=${c.lon.toFixed(2)}&days=${c.days}&models=${c.models.join(",")}` + (c.part ? `&part=${c.part}` : "");
+}
+
+// Sıcaklık EMOS (gölge mod). Önce uzaklıkla istasyon (uzaksa Open-Meteo'ya hiç gidilmez), sonra yalnız sıcaklık çekilir
+// (istasyonun model seti), Open-Meteo'nun verdiği rakımla rakım kuralı denetlenir.
+async function mlPart(c) {
+  const base = { v: 1, part: "ml", time: [] };
+  if (!EMOS_META.istasyon) return { ...base, ml: null, reason: "katsayılar henüz üretilmedi" };
+  const yas = coefficientAgeDays();
+  if (yas > EMOS_META.kurallar.katsayi_en_cok_gun) return { ...base, ml: null, reason: `katsayılar ${yas} günlük` };
+  const m0 = matchStation(c.lat, c.lon, null);
+  if (!m0.station) return { ...base, ml: null, reason: m0.reason, nearest: m0.nearest || null };
+  const ids = neededModels(m0.station);
+  const t = await getTemperatures(c.lat, c.lon, c.days, ids);
+  const m = matchStation(c.lat, c.lon, t.elevation);
+  if (!m.station) return { ...base, time: t.time, ml: null, reason: m.reason, nearest: m.nearest || null };
+  return {
+    ...base,
+    time: t.time,
+    ml: {
+      status: EMOS_META.mod,
+      method: m.station.durum === "emos_mevsim" ? "emos_mevsim" : "emos",
+      station: m.info,
+      coefficients: { uretim: EMOS_META.uretim, yas_gun: yas },
+      hourly: emosSeries(m.station, t.utcMs, t.temps),
+    },
+  };
 }
 
 export default async function handler(req, res) {
@@ -123,6 +155,11 @@ export default async function handler(req, res) {
         time: g.models[0]?.series.map((s) => s.time) || [],
         models: g.models.map((m) => ({ id: m.id, calculated: m.calculated, hourly: { lifted_index: m.series.map((s) => s.lifted_index ?? null) } })),
       });
+    }
+    // part=ml (5 Ara, gölge mod): sıcaklık EMOS'u
+    if (c.part === "ml") {
+      res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=21600");
+      return res.status(200).json(await mlPart(c));
     }
     // Temel yanıt (5 Kas, hız): basınç seviyesi istenmez → hızlı; hesaplanan LI part=li ile ayrıca gelir
     const f = await getForecastDays(c.lat, c.lon, c.days, c.models, { levels: false });

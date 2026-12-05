@@ -5,3 +5,4 @@ ml-calistir.cmd
 ml-single.cmd
 yerel/
 mgm/
+__pycache__/

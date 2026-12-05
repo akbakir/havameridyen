@@ -1,0 +1,1 @@
+{"surum":1,"uretim":"1970-01-01","yontem":"yer tutucu — gerçek katsayılar: python scripts/ml/emos_katsayi.py (bilgisayarda)","modeller":["ecmwf_ifs","gfs_seamless","icon_seamless","ukmo_seamless","meteofrance_seamless","gem_seamless","jma_gsm","ecmwf_aifs025_single"],"aylar":[],"oncu_gun":7,"kurallar":{"yaricap_km":25,"rakim_farki_m":300,"katsayi_en_cok_gun":45},"istasyonlar":{}}
