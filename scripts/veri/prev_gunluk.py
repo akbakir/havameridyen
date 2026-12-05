@@ -7,6 +7,7 @@ kapanır. Bir gün dosyası yalnız yoksa ya da yeni çekim daha dolu ise yazıl
   python scripts/veri/prev_gunluk.py --grup cekirdek --cikis <veri deposu>          # her gün: sıcaklık + yağış
   python scripts/veri/prev_gunluk.py --grup ek --parca 0 --cikis <veri deposu>      # haftalık, 3 parça (0, 1, 2)
   seçenekler: --gun 14 (pencere) · --istasyon LTAC,17064 (deneme) · --bekle 2.5 (istek arası sn)
+              --sure 45 (dk; süre dolunca yeni istek atılmaz, toplanan yazılır; kalanlar ertesi gün tamamlanır)
 
 Çıktı: prev/<grup>/<YYYY>/<YYYY-MM-DD>.parquet (ek grupta ..._p<parça>.parquet)
   satır = istasyon × model × saat (UTC); sütunlar: istasyon, model, ts, <değişken>_l0 … _l7 (float32)
@@ -77,6 +78,7 @@ def main():
     parca = arg("parca")
     pencere = int(arg("gun", 14))
     bekle = float(arg("bekle", 2.5 if grup == "cekirdek" else 6))
+    sure = float(arg("sure", 45))
     cik = cikis()
     st = istasyonlar()
     if arg("istasyon"):
@@ -92,7 +94,12 @@ def main():
 
     tablolar, hata = [], []
     t0 = time.time()
+    kalan = []
     for i, s in enumerate(st, 1):
+        if (time.time() - t0) / 60 > sure:
+            kalan = [x["id"] for x in st[i - 1:]]
+            print(f"  Süre bütçesi ({sure:.0f} dk) doldu: {len(kalan)} istasyon ertesi çalıştırmaya kaldı.", flush=True)
+            break
         try:
             js = json.loads(getir(url(s, degler, bas, son)))
             df = cevir(s, js, degler)
@@ -130,12 +137,12 @@ def main():
         df.to_parquet(tmp, index=False, compression="zstd", compression_level=9)
         tmp.replace(yol)
         yazilan.append(f"{g}")
-    sure = (time.time() - t0) / 60
+    dk = (time.time() - t0) / 60
     print(f"Yazılan gün: {len(yazilan)} ({', '.join(yazilan[-5:])}{' …' if len(yazilan) > 5 else ''}), değişmeyen: {atlanan}, "
-          f"hatalı istasyon: {len(hata)} · {sure:.1f} dk", flush=True)
+          f"hatalı istasyon: {len(hata)}, süreye kalan: {len(kalan)} · {dk:.1f} dk", flush=True)
     durum_yaz(cik, f"prev_{grup}" + ("" if parca is None else f"_p{parca}"),
-              {"basarili": len(st) - len(hata), "hata": len(hata), "hatali": hata[:20], "yazilan_gun": len(yazilan),
-               "pencere": f"{bas}…{son}", "agirlik": round(w * (len(st) - len(hata)))})
+              {"basarili": len(st) - len(hata) - len(kalan), "hata": len(hata), "kalan": len(kalan), "dk": round(dk, 1), "hatali": hata[:20], "yazilan_gun": len(yazilan),
+               "pencere": f"{bas}…{son}", "agirlik": round(w * (len(st) - len(hata) - len(kalan)))})
     if len(hata) > 0.1 * len(st):
         sys.exit(f"Hatalı istasyon oranı yüksek: {len(hata)}/{len(st)}")
 

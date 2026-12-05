@@ -3,7 +3,7 @@
 Toplayıcılar özel veri deposunda (akbakir/havameridyen-veri) GitHub Actions ile her gün çalışır; bu açık depodaki kodu
 okur, veriyi --cikis klasörüne (veri deposunun kökü) yazar. Plan: proje notu canli-veri-akisi-plani.md.
 """
-import gzip, json, os, sys, time, urllib.error, urllib.request
+import gzip, json, os, sys, time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -36,25 +36,39 @@ def cikis():
     return c
 
 
+_OTURUM = None
+
+
+def _oturum():
+    """Tek HTTPS oturumu (keep-alive): her istekte yeni TLS el sıkışması olmasın. 5 Ara ilk tam çalıştırmada yeni
+    bağlantıların ~1/3'ü el sıkışmada 2 dk asılı kaldı; bağlantıyı yeniden kullanmak ve kurma süresini kısaltmak çözüm."""
+    global _OTURUM
+    if _OTURUM is None:
+        import requests
+        _OTURUM = requests.Session()
+        _OTURUM.headers["User-Agent"] = UA
+    return _OTURUM
+
+
 def getir(url, deneme=5, zaman=120, ilk_bekleme=10):
-    """GET; 429 ve 5xx / ağ hatalarında artan bekleme. 4xx (429 dışı) kalıcı hata sayılır."""
+    """GET; bağlantı kurma 15 sn ile sınırlı. 429 ve 5xx / ağ hatalarında artan bekleme. 4xx (429 dışı) kalıcı hata."""
+    import requests
     son = None
     for d in range(deneme):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=zaman) as r:
-                return r.read()
-        except urllib.error.HTTPError as e:
-            son = e
-            if e.code == 429:
+            r = _oturum().get(url, timeout=(15, zaman))
+            if r.status_code == 200:
+                return r.content
+            son = RuntimeError(f"HTTP {r.status_code}: {r.text[:150]}")
+            if r.status_code == 429:
                 w = 60 * (d + 1)
-            elif e.code >= 500:
+            elif r.status_code >= 500:
                 w = ilk_bekleme * 2 ** d
             else:
-                raise
-        except Exception as e:                                   # zaman aşımı, bağlantı
+                raise son
+        except requests.RequestException as e:                  # zaman aşımı, bağlantı
             son = e
-            w = ilk_bekleme * 2 ** d
+            w = 5 if isinstance(e, requests.ConnectTimeout) else ilk_bekleme * 2 ** d
         print(f"    {type(son).__name__}: {str(son)[:120]} → {w} sn bekleyip yeniden", flush=True)
         time.sleep(w)
     raise son
