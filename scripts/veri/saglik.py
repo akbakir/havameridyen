@@ -77,20 +77,22 @@ def main():
             uyarilar.append(f"Model {m}: son 3 günde doluluk %{100 * v:.0f}")
 
     # ---- gözlem: SYNOP (istasyon numarası → gün kümesi), METAR (ICAO → gün kümesi)
-    syn = defaultdict(set)
+    syn, syn_gun = defaultdict(set), set()            # *_gun: o kaynağın dosyası olan günler (tamlığın paydası)
     for g in gunler(bas, dun):
         p = cik / "obs" / "synop" / f"{g.year}" / f"17_{g:%Y%m%d}.txt.gz"
         if p.exists():
+            syn_gun.add(g)
             sayi = defaultdict(int)
             for ln in gzip.open(p, "rt", encoding="utf-8"):
                 sayi[ln[:5]] += 1
             for no, n in sayi.items():
                 if n >= 4:                                   # günde en az 4 rapor: o gün gözlemli
                     syn[no].add(g)
-    met = defaultdict(set)
+    met, met_gun = defaultdict(set), set()
     for g in gunler(bas, dun):
         p = cik / "obs" / "metar" / f"{g.year}" / f"{g}.csv.gz"
         if p.exists():
+            met_gun.add(g)
             sayi = defaultdict(int)
             for ln in list(gzip.open(p, "rt", encoding="utf-8"))[1:]:
                 sayi[ln.split(",", 1)[0]] += 1
@@ -101,8 +103,7 @@ def main():
         hatalar.append(f"SYNOP: dünün ({dun}) dosyası yok")
     if not (cik / "obs" / "metar" / f"{dun.year}" / f"{dun}.csv.gz").exists():
         hatalar.append(f"METAR: dünün ({dun}) dosyası yok")
-    ilk_gozlem = min([min(v) for v in list(syn.values()) + list(met.values()) if v], default=dun)
-    gozlem_gun = max(1, (dun - max(ilk_gozlem, bas)).days + 1)
+    gozlem_gun = len(syn_gun | met_gun)
 
     # ---- istasyon başına durum
     satirlar = []
@@ -115,7 +116,8 @@ def main():
         gm = met.get(icao, set()) if icao else set()
         g_all = gs | gm
         kaynak = "synop" if gs else ("metar" if gm else "yok")
-        tamlik = round(len(g_all) / gozlem_gun, 3)
+        # her kaynak kendi dosyası olan günlere göre; istasyonun tamlığı kaynaklarından en iyisi
+        tamlik = round(max(len(gs) / max(1, len(syn_gun)), len(gm) / max(1, len(met_gun))), 3)
         eksik = [m for m in MODELLER if m3[m] < ESIK_MODEL]
         if parca and max(m60.values()) < 0.3:
             durum = "ortanca"
