@@ -108,8 +108,8 @@ def main():
             if eo:                                                     # son açık kaynaklı μ
                 ms, b = eo["mu_modeller"], eo["mu_b"]
             egitim = 0
-            if ok.sum() and sid in X:
-                Xr = X[sid][:, n]
+            Xr = X[sid][:, n] if sid in X else None
+            if ok.sum() and Xr is not None:
                 Xc = np.full_like(Xr, np.nan)
                 for m in av:
                     Xc[m] = Xr[m] - sapma12[m][MONTH, HOUR]
@@ -120,8 +120,9 @@ def main():
                     ms, egitim = ms2, int(kw.sum()); yenilenen += 1
             kayit = oncu_kaydi(ms, b, to["sg_modeller"], to["sg_c"], to["sg_d"], sapma12, ay0, ay1, egitim)
             yeni_oncu.append(kayit)
-            if egitim and len(testv) < 120:
-                kk = np.where(ok & ~np.isnan(Xr[kayit["sapma_modeller"]]).any(0))[0]
+            # test vektörü: yenilenmiş ya da değil, her istasyondan (öncü başına) gerçek model değerleriyle — sınama boş geçmesin
+            if Xr is not None and rng.random() < 0.15:
+                kk = np.where(~np.isnan(Xr[kayit["sapma_modeller"]]).any(0))[0]
                 if kk.size:
                     i = rng.choice(kk)
                     testv.append(test_vektoru(sid, n, kayit, {m: Xr[m, i] for m in kayit["sapma_modeller"]},

@@ -26,6 +26,10 @@ for (const t of v) {
 }
 console.log(`Katsayılar ${EMOS_META.uretim} · ${EMOS_META.istasyon} istasyon · test vektörü ${v.length} · hesapsız ${bos} · ` +
   `en büyük fark μ ${maxMu.toExponential(2)} °C, σ ${maxSg.toExponential(2)} °C`);
+if (EMOS_META.istasyon && v.length < 20) {
+  console.error(`BAŞARISIZ: test vektörü çok az (${v.length}) — sınama yapılamadı`);
+  process.exit(1);
+}
 if (bos || maxMu > 1e-3 || maxSg > 1e-3) {
   console.error("BAŞARISIZ: sitedeki hesap Python ile uyuşmuyor");
   process.exit(1);
