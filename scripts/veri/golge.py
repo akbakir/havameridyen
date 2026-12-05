@@ -109,6 +109,16 @@ def gozlem(cik, g):
     return o
 
 
+def istasyon_gozlem(O, s):
+    """İstasyonun saatlik gözlemi {saat_utc: t}: SYNOP (0,1 °C) varsa o saat onunla, yoksa METAR (tam °C).
+    Bazı istasyonlarda SYNOP 3 saatte bir, METAR saatlik: ikisi birleşince saat sayısı artar. Dönüş (gözlem, kaynak)."""
+    no, icao = synop_no(s), s.get("icao")
+    syn = {h: t for (k, h), t in O.items() if k == no} if no else {}
+    met = {h: t for (k, h), t in O.items() if k == icao} if icao else {}
+    kay = "+".join(x for x, d in (("synop", syn), ("metar", met)) if d) or None
+    return {**met, **syn}, kay
+
+
 def sapma_tablosu(o):
     a = np.frombuffer(base64.b64decode(o["sapma"]), "<i2").astype(float) / 100
     return a.reshape(len(o["sapma_modeller"]), 2, 24)
@@ -149,10 +159,8 @@ def main():
             s = st.get(sid)
             if not s:
                 continue
-            kaynak = synop_no(s)
-            if not any((kaynak, h) in O for h in range(24)):
-                kaynak = s.get("icao")
-            if not kaynak:
+            G, kaynak = istasyon_gozlem(O, s)
+            if not G:
                 continue
             D = P[P.istasyon == sid]
             if D.empty:
@@ -169,7 +177,7 @@ def main():
                 B = sapma_tablosu(o)
                 pos = {m: k for k, m in enumerate(o["sapma_modeller"])}
                 for h in W.index:
-                    t_obs = O.get((kaynak, int(h)))
+                    t_obs = G.get(int(h))
                     if t_obs is None:
                         continue
                     row = W.loc[h]
