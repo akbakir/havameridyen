@@ -1,7 +1,10 @@
 // Kontrol (doğrulama) istasyonlarını seçer (5 Ara 2026, Ali Kemal): sitedeki istasyon sorgu listesinden
 // (/api/v1/istasyonlar, en çok sorgu alan üstte) en az sorgu alanlar, DENGELİ olarak:
-//   1. Havuz: listenin alt yarısı (--havuz 0.5); sınırdaki puanla eşit olanlar da girer. gozlem grubu (19 merkez
-//      istasyonu) ve --haric ile verilenler dışarıda.
+//   1. Havuz: listenin alt yarısı (--havuz 0.5); sınırdaki puanla eşit olanlar da girer. Dışarıda kalanlar:
+//      gozlem grubu (19 merkez müdürlük istasyonu), --haric ile verilenler ve İL MERKEZLERİ: il merkezine
+//      (data/ml/il_merkezleri.json, valilik / şehir merkezi) --il-yaricap km (varsayılan 20) içindekiler, il/ilçe alanı
+//      "Merkez" olanlar ve adı il adıyla başlayan havalimanları (40 km içinde; ör. Ankara Esenboğa, İstanbul Sabiha
+//      Gökçen). --il-dahil ile il merkezleri de havuza girer.
 //   2. Kotalar: 262 istasyonun yükseklik (0–200, 200–700, 700–1200, 1200–1700, ≥1700 m) ve bölge (batı < 31°D,
 //      orta 31–37°D, doğu ≥ 37°D) dağılımı korunur.
 //   3. Her adımda: önce sorgu puanı en düşük grup (0, 1, 2–3, 4–7, … log2 kovaları), sonra seçilenlere en uzak istasyon
@@ -13,6 +16,7 @@
 //   node scripts/ml/kontrol-sec.mjs --n 26 --yaz     # 26 istasyon seç ve dosyaya yaz
 //   node scripts/ml/kontrol-sec.mjs --haric M18929,M18922   # bunlar seçilmez
 //   node scripts/ml/kontrol-sec.mjs --havuz 0.3      # yalnız listenin alt %30'u
+//   node scripts/ml/kontrol-sec.mjs --il-listesi     # il merkezi sayılan istasyonları gerekçesiyle de yaz
 
 import fs from "node:fs";
 import path from "node:path";
@@ -47,6 +51,20 @@ async function main() {
   const N = Number(opt("n", 20));
   const HAVUZ = Number(opt("havuz", 0.5));
   const HARIC = new Set((opt("haric", "") || "").split(",").filter(Boolean));
+  const IL_R = Number(opt("il-yaricap", 20));
+  const iller = JSON.parse(fs.readFileSync(path.join(ROOT, "data/ml/il_merkezleri.json"), "utf8"));
+  const TR = (v) => String(v || "").toLocaleUpperCase("tr");
+  // İl merkezi mi? Gerekçesiyle döner (null = değil)
+  const ilMerkezi = (x) => {
+    if (x.ilce && TR(x.ilce) === "MERKEZ") return `${x.il} Merkez ilçe`;
+    const yakin = iller.map((p) => ({ p, d: km(x, p) })).sort((a, b) => a.d - b.d)[0];
+    if (yakin.d <= IL_R) return `${yakin.p.il} merkezine ${Math.round(yakin.d)} km`;
+    if (/^LT/.test(x.id)) {
+      const ad = iller.find((p) => TR(x.name).startsWith(p.il) && km(x, p) <= 40);
+      if (ad) return `${ad.il} havalimanı (${Math.round(km(x, ad))} km)`;
+    }
+    return null;
+  };
 
   const res = await fetch(`${SITE}/api/v1/istasyonlar?format=json&key=${encodeURIComponent(KEY)}`);
   if (!res.ok) {
@@ -75,6 +93,7 @@ async function main() {
   const havuz = liste
     .filter((x, k) => k >= sinirSira || x.puan <= sinirPuan)
     .filter((x) => !HARIC.has(x.id) && meta[x.id].yerel && meta[x.id].grup !== "gozlem")
+    .filter((x) => flag("il-dahil") || !ilMerkezi(meta[x.id]))
     .map((x) => ({ ...x, lat: meta[x.id].lat, lon: meta[x.id].lon, elev: meta[x.id].elev, bant: bandOf(meta[x.id].elev), bolge: bolgeOf(meta[x.id].lon) }));
 
   const secim = [];
@@ -95,7 +114,10 @@ async function main() {
   }
 
   console.log(`Liste: ${liste.length} istasyon · bu ay ${s.ay} · yarıçap ${s.yaricapKm} km`);
-  console.log(`Havuz: listenin alt %${Math.round(HAVUZ * 100)}'i, puan ≤ ${sinirPuan}; gozlem grubu ve hariçler çıkınca ${havuz.length} istasyon.`);
+  const ilSay = st.filter((x) => ilMerkezi(x)).length;
+  console.log(`İl merkezi sayılan: ${ilSay} / ${st.length} istasyon (${IL_R} km + Merkez ilçe + il havalimanları)${flag("il-dahil") ? " — --il-dahil: havuzda" : " — havuz dışında"}.`);
+  console.log(`Havuz: listenin alt %${Math.round(HAVUZ * 100)}'i, puan ≤ ${sinirPuan}; gozlem grubu, il merkezleri ve hariçler çıkınca ${havuz.length} istasyon.`);
+  if (flag("il-listesi")) for (const x of st) { const g = ilMerkezi(x); if (g) console.log(`  ${x.id.padEnd(7)} ${x.name.padEnd(32)} ${g}`); }
   const sifir = liste.filter((x) => x.puan === 0).length;
   if (sifir > liste.length * 0.3) console.log(`Not: ${sifir} istasyonun puanı 0 — sayım henüz az; sıralama birkaç hafta sonra daha anlamlı olur.`);
   console.log(`\nSeçilen ${secim.length} istasyon:`);
@@ -123,7 +145,7 @@ async function main() {
     aciklama:
       "Kontrol (doğrulama) için eğitimden dışarıda bırakılan istasyonlar. En az sorgu alanlardan, yükseklik dağılımı ve konum yayılımı gözetilerek seçilir: node scripts/ml/kontrol-sec.mjs. Sitede /api/v1/istasyonlar sayfasında 'kontrolde' diye işaretlenir.",
     secim_tarihi: new Date().toISOString().slice(0, 10),
-    olcut: `listenin alt %${Math.round(HAVUZ * 100)}'i (puan ≤ ${sinirPuan}); yükseklik kotası ${kota.join("/")} (${BANDS.map((b, k) => bandName(k)).join(", ")}); bölge kotası ${kotaB.join("/")} (batı/orta/doğu); seçilenlere en uzak; gozlem grubu hariç${HARIC.size ? `; hariç: ${[...HARIC].join(",")}` : ""}`,
+    olcut: `listenin alt %${Math.round(HAVUZ * 100)}'i (puan ≤ ${sinirPuan}); yükseklik kotası ${kota.join("/")} (${BANDS.map((b, k) => bandName(k)).join(", ")}); bölge kotası ${kotaB.join("/")} (batı/orta/doğu); seçilenlere en uzak; gozlem grubu ve il merkezleri (${IL_R} km, Merkez ilçe, il havalimanları) hariç${HARIC.size ? `; hariç: ${[...HARIC].join(",")}` : ""}`,
     istasyonlar: secim.map((x) => ({ id: x.id, name: x.name, sira: x.sira, puan: x.puan, elev: x.elev })),
   };
   fs.writeFileSync(path.join(ROOT, "data/ml/kontrol_istasyonlari.json"), JSON.stringify(out, null, 2) + "\n");
