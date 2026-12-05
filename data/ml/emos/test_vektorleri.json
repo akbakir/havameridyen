@@ -1,1 +1,1970 @@
-[]
+[
+ {
+  "istasyon": "LTAC",
+  "oncu": 0,
+  "saat_utc": 13,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 11.5,
+   "gfs_seamless": 10.3,
+   "icon_seamless": 11.1,
+   "ukmo_seamless": 9.9,
+   "meteofrance_seamless": 12.1,
+   "gem_seamless": 11.2,
+   "jma_gsm": 11.1,
+   "ecmwf_aifs025_single": 9.8
+  },
+  "mu": 11.6078,
+  "sg": 0.7766
+ },
+ {
+  "istasyon": "LTAC",
+  "oncu": 0,
+  "saat_utc": 11,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 17.7,
+   "gfs_seamless": 17.2,
+   "icon_seamless": 17.9,
+   "ukmo_seamless": 16.7,
+   "meteofrance_seamless": 17.0,
+   "gem_seamless": 18.9,
+   "jma_gsm": 16.3,
+   "ecmwf_aifs025_single": 15.0
+  },
+  "mu": 17.8587,
+  "sg": 0.9945
+ },
+ {
+  "istasyon": "LTAC",
+  "oncu": 1,
+  "saat_utc": 16,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 7.8,
+   "gfs_seamless": 9.0,
+   "icon_seamless": 7.8,
+   "ukmo_seamless": 6.9,
+   "meteofrance_seamless": 9.0,
+   "gem_seamless": 8.5,
+   "jma_gsm": 8.0,
+   "ecmwf_aifs025_single": 7.7
+  },
+  "mu": 9.3417,
+  "sg": 1.166
+ },
+ {
+  "istasyon": "LTAC",
+  "oncu": 1,
+  "saat_utc": 9,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 11.7,
+   "gfs_seamless": 10.5,
+   "icon_seamless": 10.1,
+   "ukmo_seamless": 10.1,
+   "meteofrance_seamless": 10.7,
+   "gem_seamless": 9.7,
+   "jma_gsm": 11.6,
+   "ecmwf_aifs025_single": 9.8
+  },
+  "mu": 9.8093,
+  "sg": 1.0997
+ },
+ {
+  "istasyon": "LTAC",
+  "oncu": 2,
+  "saat_utc": 0,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 9.5,
+   "gfs_seamless": 13.5,
+   "icon_seamless": 6.8,
+   "ukmo_seamless": 9.0,
+   "meteofrance_seamless": 8.8,
+   "gem_seamless": 5.3,
+   "jma_gsm": 12.0,
+   "ecmwf_aifs025_single": 9.2
+  },
+  "mu": 8.2465,
+  "sg": 1.4181
+ },
+ {
+  "istasyon": "LTAC",
+  "oncu": 2,
+  "saat_utc": 9,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 18.3,
+   "gfs_seamless": 17.3,
+   "icon_seamless": 16.5,
+   "ukmo_seamless": 16.2,
+   "meteofrance_seamless": 15.6,
+   "gem_seamless": 17.4,
+   "jma_gsm": 16.1,
+   "ecmwf_aifs025_single": 16.2
+  },
+  "mu": 16.7123,
+  "sg": 1.2219
+ },
+ {
+  "istasyon": "LTAC",
+  "oncu": 3,
+  "saat_utc": 22,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 8.4,
+   "gfs_seamless": 11.6,
+   "icon_seamless": 7.6,
+   "ukmo_seamless": 7.8,
+   "meteofrance_seamless": 9.7,
+   "gem_seamless": 3.5,
+   "jma_gsm": 13.0,
+   "ecmwf_aifs025_single": 7.8
+  },
+  "mu": 7.8065,
+  "sg": 1.4586
+ },
+ {
+  "istasyon": "LTAC",
+  "oncu": 3,
+  "saat_utc": 11,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 24.2,
+   "gfs_seamless": 24.3,
+   "icon_seamless": 22.6,
+   "ukmo_seamless": 21.3,
+   "meteofrance_seamless": 25.3,
+   "gem_seamless": 24.8,
+   "jma_gsm": 23.4,
+   "ecmwf_aifs025_single": 23.7
+  },
+  "mu": 24.6949,
+  "sg": 1.3406
+ },
+ {
+  "istasyon": "LTAC",
+  "oncu": 4,
+  "saat_utc": 18,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 15.7,
+   "gfs_seamless": 19.3,
+   "icon_seamless": 14.5,
+   "ukmo_seamless": 12.5,
+   "gem_seamless": 13.6,
+   "jma_gsm": 18.8,
+   "ecmwf_aifs025_single": 14.8
+  },
+  "mu": 15.666,
+  "sg": 1.6656
+ },
+ {
+  "istasyon": "LTAC",
+  "oncu": 4,
+  "saat_utc": 11,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 18.1,
+   "gfs_seamless": 17.3,
+   "icon_seamless": 15.8,
+   "ukmo_seamless": 15.6,
+   "gem_seamless": 17.2,
+   "jma_gsm": 17.5,
+   "ecmwf_aifs025_single": 17.5
+  },
+  "mu": 17.2318,
+  "sg": 1.3631
+ },
+ {
+  "istasyon": "LTAC",
+  "oncu": 5,
+  "saat_utc": 7,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 19.1,
+   "gfs_seamless": 16.3,
+   "icon_seamless": 17.4,
+   "ukmo_seamless": 19.9,
+   "gem_seamless": 17.1,
+   "jma_gsm": 16.6,
+   "ecmwf_aifs025_single": 17.4
+  },
+  "mu": 18.2686,
+  "sg": 1.7391
+ },
+ {
+  "istasyon": "LTAC",
+  "oncu": 5,
+  "saat_utc": 23,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 14.7,
+   "gfs_seamless": 17.6,
+   "icon_seamless": 15.3,
+   "ukmo_seamless": 13.0,
+   "gem_seamless": 9.8,
+   "jma_gsm": 18.6,
+   "ecmwf_aifs025_single": 12.9
+  },
+  "mu": 13.5317,
+  "sg": 1.6288
+ },
+ {
+  "istasyon": "LTAC",
+  "oncu": 6,
+  "saat_utc": 4,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 4.8,
+   "gfs_seamless": 9.2,
+   "icon_seamless": 3.7,
+   "ukmo_seamless": 3.2,
+   "gem_seamless": 2.6,
+   "jma_gsm": 5.7,
+   "ecmwf_aifs025_single": 6.3
+  },
+  "mu": 4.8998,
+  "sg": 2.0329
+ },
+ {
+  "istasyon": "LTAC",
+  "oncu": 6,
+  "saat_utc": 4,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 15.5,
+   "gfs_seamless": 18.1,
+   "icon_seamless": 10.0,
+   "ukmo_seamless": 15.4,
+   "gem_seamless": 9.0,
+   "jma_gsm": 18.9,
+   "ecmwf_aifs025_single": 13.6
+  },
+  "mu": 11.2411,
+  "sg": 2.1818
+ },
+ {
+  "istasyon": "LTAF",
+  "oncu": 0,
+  "saat_utc": 6,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 18.8,
+   "gfs_seamless": 19.4,
+   "icon_seamless": 18.7,
+   "ukmo_seamless": 18.5,
+   "meteofrance_seamless": 16.8,
+   "gem_seamless": 17.5,
+   "jma_gsm": 20.4,
+   "ecmwf_aifs025_single": 19.3
+  },
+  "mu": 18.8967,
+  "sg": 0.8436
+ },
+ {
+  "istasyon": "LTAF",
+  "oncu": 0,
+  "saat_utc": 8,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 24.3,
+   "gfs_seamless": 25.0,
+   "icon_seamless": 24.5,
+   "ukmo_seamless": 23.5,
+   "meteofrance_seamless": 19.9,
+   "gem_seamless": 22.3,
+   "jma_gsm": 23.3,
+   "ecmwf_aifs025_single": 21.9
+  },
+  "mu": 23.1307,
+  "sg": 1.2166
+ },
+ {
+  "istasyon": "LTAF",
+  "oncu": 1,
+  "saat_utc": 8,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 22.8,
+   "gfs_seamless": 22.6,
+   "icon_seamless": 24.3,
+   "ukmo_seamless": 25.6,
+   "meteofrance_seamless": 20.6,
+   "gem_seamless": 20.4,
+   "jma_gsm": 24.3,
+   "ecmwf_aifs025_single": 24.3
+  },
+  "mu": 25.371,
+  "sg": 1.7642
+ },
+ {
+  "istasyon": "LTAF",
+  "oncu": 1,
+  "saat_utc": 4,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 16.4,
+   "gfs_seamless": 18.6,
+   "icon_seamless": 16.2,
+   "ukmo_seamless": 19.7,
+   "meteofrance_seamless": 16.3,
+   "gem_seamless": 13.7,
+   "jma_gsm": 20.8,
+   "ecmwf_aifs025_single": 19.7
+  },
+  "mu": 17.4356,
+  "sg": 1.2931
+ },
+ {
+  "istasyon": "LTAF",
+  "oncu": 2,
+  "saat_utc": 15,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 19.1,
+   "gfs_seamless": 19.1,
+   "icon_seamless": 20.8,
+   "ukmo_seamless": 20.4,
+   "meteofrance_seamless": 17.9,
+   "gem_seamless": 19.8,
+   "jma_gsm": 21.3,
+   "ecmwf_aifs025_single": 21.7
+  },
+  "mu": 20.6306,
+  "sg": 1.0575
+ },
+ {
+  "istasyon": "LTAF",
+  "oncu": 2,
+  "saat_utc": 21,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 18.4,
+   "gfs_seamless": 21.7,
+   "icon_seamless": 20.4,
+   "ukmo_seamless": 20.6,
+   "meteofrance_seamless": 20.7,
+   "gem_seamless": 18.5,
+   "jma_gsm": 22.0,
+   "ecmwf_aifs025_single": 19.2
+  },
+  "mu": 20.2948,
+  "sg": 1.3464
+ },
+ {
+  "istasyon": "LTAF",
+  "oncu": 3,
+  "saat_utc": 21,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 14.9,
+   "gfs_seamless": 12.5,
+   "icon_seamless": 14.8,
+   "ukmo_seamless": 16.1,
+   "meteofrance_seamless": 14.5,
+   "gem_seamless": 9.4,
+   "jma_gsm": 15.0,
+   "ecmwf_aifs025_single": 14.6
+  },
+  "mu": 15.0036,
+  "sg": 1.2228
+ },
+ {
+  "istasyon": "LTAF",
+  "oncu": 3,
+  "saat_utc": 1,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 15.3,
+   "gfs_seamless": 16.2,
+   "icon_seamless": 17.0,
+   "ukmo_seamless": 16.7,
+   "meteofrance_seamless": 15.8,
+   "gem_seamless": 14.9,
+   "jma_gsm": 17.8,
+   "ecmwf_aifs025_single": 16.4
+  },
+  "mu": 16.4439,
+  "sg": 1.1509
+ },
+ {
+  "istasyon": "LTAF",
+  "oncu": 4,
+  "saat_utc": 22,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 17.5,
+   "gfs_seamless": 21.1,
+   "icon_seamless": 16.6,
+   "ukmo_seamless": 22.1,
+   "gem_seamless": 14.7,
+   "jma_gsm": 19.2,
+   "ecmwf_aifs025_single": 18.4
+  },
+  "mu": 17.9873,
+  "sg": 1.4867
+ },
+ {
+  "istasyon": "LTAF",
+  "oncu": 4,
+  "saat_utc": 18,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 22.3,
+   "gfs_seamless": 23.6,
+   "icon_seamless": 23.3,
+   "ukmo_seamless": 25.1,
+   "gem_seamless": 22.4,
+   "jma_gsm": 26.0,
+   "ecmwf_aifs025_single": 25.1
+  },
+  "mu": 24.2129,
+  "sg": 1.2762
+ },
+ {
+  "istasyon": "LTAF",
+  "oncu": 5,
+  "saat_utc": 4,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 19.4,
+   "gfs_seamless": 22.1,
+   "icon_seamless": 18.5,
+   "ukmo_seamless": 21.7,
+   "gem_seamless": 17.9,
+   "jma_gsm": 20.6,
+   "ecmwf_aifs025_single": 19.1
+  },
+  "mu": 18.4872,
+  "sg": 1.3634
+ },
+ {
+  "istasyon": "LTAF",
+  "oncu": 5,
+  "saat_utc": 20,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 16.8,
+   "gfs_seamless": 18.9,
+   "icon_seamless": 18.2,
+   "ukmo_seamless": 22.5,
+   "gem_seamless": 18.2,
+   "jma_gsm": 20.6,
+   "ecmwf_aifs025_single": 17.8
+  },
+  "mu": 18.5177,
+  "sg": 1.4922
+ },
+ {
+  "istasyon": "LTAF",
+  "oncu": 6,
+  "saat_utc": 21,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 22.9,
+   "gfs_seamless": 23.9,
+   "icon_seamless": 23.7,
+   "ukmo_seamless": 25.3,
+   "gem_seamless": 19.2,
+   "jma_gsm": 26.1,
+   "ecmwf_aifs025_single": 23.5
+  },
+  "mu": 24.3314,
+  "sg": 1.4306
+ },
+ {
+  "istasyon": "LTAF",
+  "oncu": 6,
+  "saat_utc": 19,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 14.9,
+   "gfs_seamless": 16.0,
+   "icon_seamless": 14.7,
+   "ukmo_seamless": 17.0,
+   "gem_seamless": 11.1,
+   "jma_gsm": 16.5,
+   "ecmwf_aifs025_single": 16.4
+  },
+  "mu": 15.9866,
+  "sg": 1.3504
+ },
+ {
+  "istasyon": "LTAI",
+  "oncu": 0,
+  "saat_utc": 12,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 26.2,
+   "gfs_seamless": 21.4,
+   "icon_seamless": 24.6,
+   "ukmo_seamless": 23.7,
+   "meteofrance_seamless": 24.5,
+   "gem_seamless": 24.8,
+   "jma_gsm": 25.2,
+   "ecmwf_aifs025_single": 23.5
+  },
+  "mu": 24.018,
+  "sg": 1.2175
+ },
+ {
+  "istasyon": "LTAI",
+  "oncu": 0,
+  "saat_utc": 10,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 18.9,
+   "gfs_seamless": 17.1,
+   "icon_seamless": 18.6,
+   "ukmo_seamless": 18.2,
+   "meteofrance_seamless": 17.0,
+   "gem_seamless": 18.3,
+   "jma_gsm": 17.4,
+   "ecmwf_aifs025_single": 17.1
+  },
+  "mu": 18.3054,
+  "sg": 0.8857
+ },
+ {
+  "istasyon": "LTAI",
+  "oncu": 1,
+  "saat_utc": 10,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 29.2,
+   "gfs_seamless": 27.1,
+   "icon_seamless": 28.9,
+   "ukmo_seamless": 28.1,
+   "meteofrance_seamless": 27.2,
+   "gem_seamless": 27.6,
+   "jma_gsm": 26.5,
+   "ecmwf_aifs025_single": 27.4
+  },
+  "mu": 28.6942,
+  "sg": 0.9162
+ },
+ {
+  "istasyon": "LTAI",
+  "oncu": 1,
+  "saat_utc": 23,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 10.4,
+   "gfs_seamless": 13.3,
+   "icon_seamless": 7.7,
+   "ukmo_seamless": 8.4,
+   "meteofrance_seamless": 8.5,
+   "gem_seamless": 8.6,
+   "jma_gsm": 8.3,
+   "ecmwf_aifs025_single": 7.7
+  },
+  "mu": 9.8545,
+  "sg": 1.3455
+ },
+ {
+  "istasyon": "LTAI",
+  "oncu": 2,
+  "saat_utc": 23,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 15.0,
+   "gfs_seamless": 17.2,
+   "icon_seamless": 17.0,
+   "ukmo_seamless": 17.1,
+   "meteofrance_seamless": 16.8,
+   "gem_seamless": 17.5,
+   "jma_gsm": 17.1,
+   "ecmwf_aifs025_single": 15.3
+  },
+  "mu": 16.3044,
+  "sg": 1.1836
+ },
+ {
+  "istasyon": "LTAI",
+  "oncu": 2,
+  "saat_utc": 15,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 24.8,
+   "gfs_seamless": 25.2,
+   "icon_seamless": 25.3,
+   "ukmo_seamless": 23.5,
+   "meteofrance_seamless": 25.7,
+   "gem_seamless": 25.6,
+   "jma_gsm": 25.7,
+   "ecmwf_aifs025_single": 27.0
+  },
+  "mu": 26.0775,
+  "sg": 0.9069
+ },
+ {
+  "istasyon": "LTAI",
+  "oncu": 3,
+  "saat_utc": 16,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 23.2,
+   "gfs_seamless": 23.4,
+   "icon_seamless": 22.8,
+   "ukmo_seamless": 21.9,
+   "meteofrance_seamless": 22.0,
+   "gem_seamless": 22.7,
+   "jma_gsm": 22.1,
+   "ecmwf_aifs025_single": 23.1
+  },
+  "mu": 23.5742,
+  "sg": 0.8883
+ },
+ {
+  "istasyon": "LTAI",
+  "oncu": 3,
+  "saat_utc": 10,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 17.5,
+   "gfs_seamless": 17.5,
+   "icon_seamless": 17.6,
+   "ukmo_seamless": 16.6,
+   "meteofrance_seamless": 17.6,
+   "gem_seamless": 16.6,
+   "jma_gsm": 15.8,
+   "ecmwf_aifs025_single": 15.6
+  },
+  "mu": 17.3099,
+  "sg": 1.2577
+ },
+ {
+  "istasyon": "LTAI",
+  "oncu": 4,
+  "saat_utc": 20,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 16.0,
+   "gfs_seamless": 20.3,
+   "icon_seamless": 16.1,
+   "ukmo_seamless": 15.1,
+   "gem_seamless": 14.1,
+   "jma_gsm": 15.0,
+   "ecmwf_aifs025_single": 14.3
+  },
+  "mu": 16.5384,
+  "sg": 1.3584
+ },
+ {
+  "istasyon": "LTAI",
+  "oncu": 4,
+  "saat_utc": 23,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 10.0,
+   "gfs_seamless": 14.5,
+   "icon_seamless": 12.1,
+   "ukmo_seamless": 8.5,
+   "gem_seamless": 10.1,
+   "jma_gsm": 10.9,
+   "ecmwf_aifs025_single": 10.0
+  },
+  "mu": 11.4953,
+  "sg": 1.1934
+ },
+ {
+  "istasyon": "LTAI",
+  "oncu": 5,
+  "saat_utc": 15,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 23.0,
+   "gfs_seamless": 25.3,
+   "icon_seamless": 24.5,
+   "ukmo_seamless": 22.1,
+   "gem_seamless": 24.3,
+   "jma_gsm": 24.7,
+   "ecmwf_aifs025_single": 23.9
+  },
+  "mu": 24.6136,
+  "sg": 1.1101
+ },
+ {
+  "istasyon": "LTAI",
+  "oncu": 5,
+  "saat_utc": 13,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 17.0,
+   "gfs_seamless": 18.1,
+   "icon_seamless": 18.8,
+   "ukmo_seamless": 16.3,
+   "gem_seamless": 18.2,
+   "jma_gsm": 18.8,
+   "ecmwf_aifs025_single": 17.5
+  },
+  "mu": 17.5262,
+  "sg": 1.3594
+ },
+ {
+  "istasyon": "LTAI",
+  "oncu": 6,
+  "saat_utc": 21,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 16.1,
+   "gfs_seamless": 17.7,
+   "icon_seamless": 16.8,
+   "ukmo_seamless": 17.0,
+   "gem_seamless": 17.3,
+   "jma_gsm": 17.5,
+   "ecmwf_aifs025_single": 16.3
+  },
+  "mu": 17.5243,
+  "sg": 1.4682
+ },
+ {
+  "istasyon": "LTAI",
+  "oncu": 6,
+  "saat_utc": 17,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 16.8,
+   "gfs_seamless": 21.6,
+   "icon_seamless": 16.3,
+   "ukmo_seamless": 13.5,
+   "gem_seamless": 16.3,
+   "jma_gsm": 18.5,
+   "ecmwf_aifs025_single": 18.6
+  },
+  "mu": 18.7882,
+  "sg": 1.5513
+ },
+ {
+  "istasyon": "LTAJ",
+  "oncu": 0,
+  "saat_utc": 7,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 29.0,
+   "gfs_seamless": 28.3,
+   "icon_seamless": 27.3,
+   "ukmo_seamless": 29.5,
+   "meteofrance_seamless": 28.2,
+   "gem_seamless": 28.2,
+   "jma_gsm": 27.7,
+   "ecmwf_aifs025_single": 27.7
+  },
+  "mu": 28.0124,
+  "sg": 0.8994
+ },
+ {
+  "istasyon": "LTAJ",
+  "oncu": 0,
+  "saat_utc": 12,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 32.1,
+   "gfs_seamless": 30.7,
+   "icon_seamless": 31.3,
+   "ukmo_seamless": 30.7,
+   "meteofrance_seamless": 32.1,
+   "gem_seamless": 31.5,
+   "jma_gsm": 31.1,
+   "ecmwf_aifs025_single": 32.6
+  },
+  "mu": 31.0162,
+  "sg": 0.8169
+ },
+ {
+  "istasyon": "LTAJ",
+  "oncu": 1,
+  "saat_utc": 8,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 22.6,
+   "gfs_seamless": 22.1,
+   "icon_seamless": 21.8,
+   "ukmo_seamless": 20.7,
+   "meteofrance_seamless": 22.3,
+   "gem_seamless": 19.6,
+   "jma_gsm": 20.8,
+   "ecmwf_aifs025_single": 21.2
+  },
+  "mu": 21.2967,
+  "sg": 1.2166
+ },
+ {
+  "istasyon": "LTAJ",
+  "oncu": 1,
+  "saat_utc": 11,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 24.2,
+   "gfs_seamless": 23.2,
+   "icon_seamless": 21.8,
+   "ukmo_seamless": 23.0,
+   "meteofrance_seamless": 21.6,
+   "gem_seamless": 20.0,
+   "jma_gsm": 20.7,
+   "ecmwf_aifs025_single": 24.1
+  },
+  "mu": 21.8027,
+  "sg": 1.5282
+ },
+ {
+  "istasyon": "LTAJ",
+  "oncu": 2,
+  "saat_utc": 23,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 12.9,
+   "gfs_seamless": 15.5,
+   "icon_seamless": 11.3,
+   "ukmo_seamless": 12.8,
+   "meteofrance_seamless": 13.4,
+   "gem_seamless": 9.1,
+   "jma_gsm": 14.4,
+   "ecmwf_aifs025_single": 11.9
+  },
+  "mu": 10.6352,
+  "sg": 1.3863
+ },
+ {
+  "istasyon": "LTAJ",
+  "oncu": 2,
+  "saat_utc": 10,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 27.7,
+   "gfs_seamless": 25.5,
+   "icon_seamless": 25.0,
+   "ukmo_seamless": 25.4,
+   "meteofrance_seamless": 25.7,
+   "gem_seamless": 25.3,
+   "jma_gsm": 25.0,
+   "ecmwf_aifs025_single": 26.1
+  },
+  "mu": 24.9974,
+  "sg": 1.1121
+ },
+ {
+  "istasyon": "LTAJ",
+  "oncu": 3,
+  "saat_utc": 15,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 14.1,
+   "gfs_seamless": 16.2,
+   "icon_seamless": 15.4,
+   "ukmo_seamless": 15.7,
+   "meteofrance_seamless": 15.3,
+   "gem_seamless": 12.5,
+   "jma_gsm": 17.5,
+   "ecmwf_aifs025_single": 16.1
+  },
+  "mu": 15.4686,
+  "sg": 1.2945
+ },
+ {
+  "istasyon": "LTAJ",
+  "oncu": 3,
+  "saat_utc": 22,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 16.7,
+   "gfs_seamless": 20.8,
+   "icon_seamless": 14.8,
+   "ukmo_seamless": 14.6,
+   "meteofrance_seamless": 14.4,
+   "gem_seamless": 12.2,
+   "jma_gsm": 17.2,
+   "ecmwf_aifs025_single": 16.6
+  },
+  "mu": 14.5167,
+  "sg": 1.8799
+ },
+ {
+  "istasyon": "LTAJ",
+  "oncu": 4,
+  "saat_utc": 8,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 27.8,
+   "gfs_seamless": 26.1,
+   "icon_seamless": 26.2,
+   "ukmo_seamless": 26.9,
+   "gem_seamless": 25.8,
+   "jma_gsm": 26.0,
+   "ecmwf_aifs025_single": 25.6
+  },
+  "mu": 26.5183,
+  "sg": 1.2984
+ },
+ {
+  "istasyon": "LTAJ",
+  "oncu": 4,
+  "saat_utc": 5,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 17.1,
+   "gfs_seamless": 16.6,
+   "icon_seamless": 14.9,
+   "ukmo_seamless": 15.8,
+   "gem_seamless": 13.4,
+   "jma_gsm": 17.4,
+   "ecmwf_aifs025_single": 16.1
+  },
+  "mu": 14.1824,
+  "sg": 1.4202
+ },
+ {
+  "istasyon": "LTAJ",
+  "oncu": 5,
+  "saat_utc": 2,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 13.7,
+   "gfs_seamless": 17.8,
+   "icon_seamless": 15.1,
+   "ukmo_seamless": 12.6,
+   "gem_seamless": 10.2,
+   "jma_gsm": 18.9,
+   "ecmwf_aifs025_single": 16.4
+  },
+  "mu": 14.0556,
+  "sg": 2.0231
+ },
+ {
+  "istasyon": "LTAJ",
+  "oncu": 5,
+  "saat_utc": 4,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 13.2,
+   "gfs_seamless": 13.5,
+   "icon_seamless": 13.4,
+   "ukmo_seamless": 13.8,
+   "gem_seamless": 12.7,
+   "jma_gsm": 14.9,
+   "ecmwf_aifs025_single": 13.3
+  },
+  "mu": 12.0112,
+  "sg": 1.7438
+ },
+ {
+  "istasyon": "LTAJ",
+  "oncu": 6,
+  "saat_utc": 4,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 16.6,
+   "gfs_seamless": 16.5,
+   "icon_seamless": 18.4,
+   "ukmo_seamless": 16.4,
+   "gem_seamless": 15.8,
+   "jma_gsm": 21.1,
+   "ecmwf_aifs025_single": 15.0
+  },
+  "mu": 15.7125,
+  "sg": 2.2053
+ },
+ {
+  "istasyon": "LTAJ",
+  "oncu": 6,
+  "saat_utc": 9,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 24.4,
+   "gfs_seamless": 24.0,
+   "icon_seamless": 30.5,
+   "ukmo_seamless": 28.0,
+   "gem_seamless": 26.3,
+   "jma_gsm": 25.6,
+   "ecmwf_aifs025_single": 27.3
+  },
+  "mu": 26.3847,
+  "sg": 2.1197
+ },
+ {
+  "istasyon": "LTAL",
+  "oncu": 0,
+  "saat_utc": 13,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 12.7,
+   "gfs_seamless": 11.9,
+   "icon_seamless": 12.6,
+   "ukmo_seamless": 12.4,
+   "meteofrance_seamless": 13.4,
+   "gem_seamless": 11.1,
+   "jma_gsm": 13.0,
+   "ecmwf_aifs025_single": 9.7
+  },
+  "mu": 11.4333,
+  "sg": 1.0362
+ },
+ {
+  "istasyon": "LTAL",
+  "oncu": 0,
+  "saat_utc": 21,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 4.4,
+   "gfs_seamless": 4.1,
+   "icon_seamless": 3.3,
+   "ukmo_seamless": 2.4,
+   "meteofrance_seamless": 3.3,
+   "gem_seamless": 1.6,
+   "jma_gsm": 2.6,
+   "ecmwf_aifs025_single": -0.1
+  },
+  "mu": 3.3348,
+  "sg": 1.0932
+ },
+ {
+  "istasyon": "LTAL",
+  "oncu": 1,
+  "saat_utc": 7,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 10.6,
+   "gfs_seamless": 11.0,
+   "icon_seamless": 10.1,
+   "ukmo_seamless": 9.3,
+   "meteofrance_seamless": 8.7,
+   "gem_seamless": 10.8,
+   "jma_gsm": 11.9,
+   "ecmwf_aifs025_single": 8.6
+  },
+  "mu": 10.0235,
+  "sg": 1.2902
+ },
+ {
+  "istasyon": "LTAL",
+  "oncu": 1,
+  "saat_utc": 11,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 19.1,
+   "gfs_seamless": 19.4,
+   "icon_seamless": 17.9,
+   "ukmo_seamless": 18.1,
+   "meteofrance_seamless": 16.2,
+   "gem_seamless": 18.5,
+   "jma_gsm": 18.9,
+   "ecmwf_aifs025_single": 16.6
+  },
+  "mu": 17.8018,
+  "sg": 1.2834
+ },
+ {
+  "istasyon": "LTAL",
+  "oncu": 2,
+  "saat_utc": 8,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 8.0,
+   "gfs_seamless": 7.1,
+   "icon_seamless": 8.6,
+   "ukmo_seamless": 8.0,
+   "meteofrance_seamless": 8.6,
+   "gem_seamless": 8.4,
+   "jma_gsm": 8.4,
+   "ecmwf_aifs025_single": 5.3
+  },
+  "mu": 6.5949,
+  "sg": 1.4331
+ },
+ {
+  "istasyon": "LTAL",
+  "oncu": 2,
+  "saat_utc": 0,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 2.7,
+   "gfs_seamless": 3.0,
+   "icon_seamless": -0.7,
+   "ukmo_seamless": 3.0,
+   "meteofrance_seamless": 1.9,
+   "gem_seamless": 2.1,
+   "jma_gsm": 2.8,
+   "ecmwf_aifs025_single": 0.7
+  },
+  "mu": 3.1891,
+  "sg": 1.389
+ },
+ {
+  "istasyon": "LTAL",
+  "oncu": 3,
+  "saat_utc": 9,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 9.7,
+   "gfs_seamless": 5.2,
+   "icon_seamless": 6.5,
+   "ukmo_seamless": 7.8,
+   "meteofrance_seamless": 6.9,
+   "gem_seamless": 6.3,
+   "jma_gsm": 7.8,
+   "ecmwf_aifs025_single": 6.5
+  },
+  "mu": 6.9116,
+  "sg": 1.7741
+ },
+ {
+  "istasyon": "LTAL",
+  "oncu": 3,
+  "saat_utc": 7,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 7.7,
+   "gfs_seamless": 7.8,
+   "icon_seamless": 9.0,
+   "ukmo_seamless": 7.2,
+   "meteofrance_seamless": 8.7,
+   "gem_seamless": 7.4,
+   "jma_gsm": 8.3,
+   "ecmwf_aifs025_single": 5.0
+  },
+  "mu": 6.8231,
+  "sg": 1.5266
+ },
+ {
+  "istasyon": "LTAL",
+  "oncu": 4,
+  "saat_utc": 1,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 14.0,
+   "gfs_seamless": 11.6,
+   "icon_seamless": 10.9,
+   "ukmo_seamless": 9.6,
+   "gem_seamless": 10.2,
+   "jma_gsm": 8.5,
+   "ecmwf_aifs025_single": 10.6
+  },
+  "mu": 12.6518,
+  "sg": 1.6183
+ },
+ {
+  "istasyon": "LTAL",
+  "oncu": 4,
+  "saat_utc": 2,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 8.2,
+   "gfs_seamless": 9.5,
+   "icon_seamless": 6.8,
+   "ukmo_seamless": 7.0,
+   "gem_seamless": 9.2,
+   "jma_gsm": 7.7,
+   "ecmwf_aifs025_single": 7.7
+  },
+  "mu": 8.9553,
+  "sg": 1.2633
+ },
+ {
+  "istasyon": "LTAL",
+  "oncu": 5,
+  "saat_utc": 23,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": -4.2,
+   "gfs_seamless": 0.2,
+   "icon_seamless": -2.3,
+   "ukmo_seamless": -2.3,
+   "gem_seamless": -3.2,
+   "jma_gsm": -2.7,
+   "ecmwf_aifs025_single": -4.6
+  },
+  "mu": -1.8652,
+  "sg": 1.6541
+ },
+ {
+  "istasyon": "LTAL",
+  "oncu": 5,
+  "saat_utc": 10,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 17.4,
+   "gfs_seamless": 15.5,
+   "icon_seamless": 15.8,
+   "ukmo_seamless": 14.8,
+   "gem_seamless": 16.2,
+   "jma_gsm": 13.0,
+   "ecmwf_aifs025_single": 11.0
+  },
+  "mu": 13.6445,
+  "sg": 1.6318
+ },
+ {
+  "istasyon": "LTAL",
+  "oncu": 6,
+  "saat_utc": 11,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 6.4,
+   "gfs_seamless": 5.0,
+   "icon_seamless": 4.2,
+   "ukmo_seamless": 1.7,
+   "gem_seamless": 4.8,
+   "jma_gsm": 5.3,
+   "ecmwf_aifs025_single": 2.7
+  },
+  "mu": 3.6745,
+  "sg": 1.6892
+ },
+ {
+  "istasyon": "LTAL",
+  "oncu": 6,
+  "saat_utc": 8,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 4.3,
+   "gfs_seamless": 2.5,
+   "icon_seamless": 1.7,
+   "ukmo_seamless": 0.3,
+   "gem_seamless": 2.4,
+   "jma_gsm": 2.7,
+   "ecmwf_aifs025_single": -0.3
+  },
+  "mu": 1.6228,
+  "sg": 1.6961
+ },
+ {
+  "istasyon": "LTAN",
+  "oncu": 0,
+  "saat_utc": 7,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 16.6,
+   "gfs_seamless": 18.3,
+   "icon_seamless": 16.1,
+   "ukmo_seamless": 13.7,
+   "meteofrance_seamless": 15.9,
+   "gem_seamless": 15.5,
+   "jma_gsm": 17.4,
+   "ecmwf_aifs025_single": 16.9
+  },
+  "mu": 16.7142,
+  "sg": 1.1011
+ },
+ {
+  "istasyon": "LTAN",
+  "oncu": 0,
+  "saat_utc": 1,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 6.1,
+   "gfs_seamless": 8.9,
+   "icon_seamless": 7.9,
+   "ukmo_seamless": 6.0,
+   "meteofrance_seamless": 6.1,
+   "gem_seamless": 6.7,
+   "jma_gsm": 10.2,
+   "ecmwf_aifs025_single": 6.3
+  },
+  "mu": 6.333,
+  "sg": 0.7843
+ },
+ {
+  "istasyon": "LTAN",
+  "oncu": 1,
+  "saat_utc": 4,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 10.4,
+   "gfs_seamless": 13.9,
+   "icon_seamless": 11.6,
+   "ukmo_seamless": 9.1,
+   "meteofrance_seamless": 12.6,
+   "gem_seamless": 8.6,
+   "jma_gsm": 15.6,
+   "ecmwf_aifs025_single": 14.5
+  },
+  "mu": 11.7811,
+  "sg": 1.3413
+ },
+ {
+  "istasyon": "LTAN",
+  "oncu": 1,
+  "saat_utc": 19,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 10.3,
+   "gfs_seamless": 11.5,
+   "icon_seamless": 10.7,
+   "ukmo_seamless": 9.7,
+   "meteofrance_seamless": 11.4,
+   "gem_seamless": 9.5,
+   "jma_gsm": 13.9,
+   "ecmwf_aifs025_single": 11.3
+  },
+  "mu": 10.9777,
+  "sg": 0.9479
+ },
+ {
+  "istasyon": "LTAN",
+  "oncu": 2,
+  "saat_utc": 9,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 14.8,
+   "gfs_seamless": 15.9,
+   "icon_seamless": 14.5,
+   "ukmo_seamless": 11.5,
+   "meteofrance_seamless": 7.2,
+   "gem_seamless": 11.5,
+   "jma_gsm": 14.3,
+   "ecmwf_aifs025_single": 14.8
+  },
+  "mu": 13.9533,
+  "sg": 2.2237
+ },
+ {
+  "istasyon": "LTAN",
+  "oncu": 2,
+  "saat_utc": 8,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 13.2,
+   "gfs_seamless": 13.2,
+   "icon_seamless": 11.6,
+   "ukmo_seamless": 11.2,
+   "meteofrance_seamless": 13.3,
+   "gem_seamless": 13.5,
+   "jma_gsm": 13.1,
+   "ecmwf_aifs025_single": 11.4
+  },
+  "mu": 12.6999,
+  "sg": 1.2601
+ },
+ {
+  "istasyon": "LTAN",
+  "oncu": 3,
+  "saat_utc": 15,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 14.3,
+   "gfs_seamless": 14.7,
+   "icon_seamless": 15.4,
+   "ukmo_seamless": 13.8,
+   "meteofrance_seamless": 14.3,
+   "gem_seamless": 12.7,
+   "jma_gsm": 14.5,
+   "ecmwf_aifs025_single": 12.8
+  },
+  "mu": 13.6946,
+  "sg": 1.2229
+ },
+ {
+  "istasyon": "LTAN",
+  "oncu": 3,
+  "saat_utc": 16,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 13.2,
+   "gfs_seamless": 13.6,
+   "icon_seamless": 14.4,
+   "ukmo_seamless": 13.9,
+   "meteofrance_seamless": 16.5,
+   "gem_seamless": 15.0,
+   "jma_gsm": 15.2,
+   "ecmwf_aifs025_single": 13.0
+  },
+  "mu": 14.3024,
+  "sg": 1.1617
+ },
+ {
+  "istasyon": "LTAN",
+  "oncu": 4,
+  "saat_utc": 17,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 10.2,
+   "gfs_seamless": 13.5,
+   "icon_seamless": 12.9,
+   "ukmo_seamless": 11.2,
+   "gem_seamless": 10.4,
+   "jma_gsm": 14.4,
+   "ecmwf_aifs025_single": 13.0
+  },
+  "mu": 12.6037,
+  "sg": 1.2992
+ },
+ {
+  "istasyon": "LTAN",
+  "oncu": 4,
+  "saat_utc": 2,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 10.9,
+   "gfs_seamless": 13.5,
+   "icon_seamless": 12.3,
+   "ukmo_seamless": 9.7,
+   "gem_seamless": 11.7,
+   "jma_gsm": 13.7,
+   "ecmwf_aifs025_single": 12.2
+  },
+  "mu": 11.4729,
+  "sg": 1.4318
+ },
+ {
+  "istasyon": "LTAN",
+  "oncu": 5,
+  "saat_utc": 21,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 8.8,
+   "gfs_seamless": 11.3,
+   "icon_seamless": 9.7,
+   "ukmo_seamless": 8.6,
+   "gem_seamless": 6.2,
+   "jma_gsm": 11.0,
+   "ecmwf_aifs025_single": 11.9
+  },
+  "mu": 11.1325,
+  "sg": 1.4223
+ },
+ {
+  "istasyon": "LTAN",
+  "oncu": 5,
+  "saat_utc": 6,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 8.9,
+   "gfs_seamless": 14.2,
+   "icon_seamless": 10.4,
+   "ukmo_seamless": 9.1,
+   "gem_seamless": 12.7,
+   "jma_gsm": 13.0,
+   "ecmwf_aifs025_single": 10.7
+  },
+  "mu": 10.4091,
+  "sg": 1.8015
+ },
+ {
+  "istasyon": "LTAN",
+  "oncu": 6,
+  "saat_utc": 7,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 10.2,
+   "gfs_seamless": 12.4,
+   "icon_seamless": 10.0,
+   "ukmo_seamless": 7.7,
+   "gem_seamless": 8.3,
+   "jma_gsm": 12.1,
+   "ecmwf_aifs025_single": 11.1
+  },
+  "mu": 11.4183,
+  "sg": 1.534
+ },
+ {
+  "istasyon": "LTAN",
+  "oncu": 6,
+  "saat_utc": 0,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 7.8,
+   "gfs_seamless": 10.6,
+   "icon_seamless": 7.6,
+   "ukmo_seamless": 7.5,
+   "gem_seamless": 6.0,
+   "jma_gsm": 9.6,
+   "ecmwf_aifs025_single": 8.6
+  },
+  "mu": 8.4538,
+  "sg": 1.385
+ },
+ {
+  "istasyon": "LTAP",
+  "oncu": 0,
+  "saat_utc": 14,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 23.7,
+   "gfs_seamless": 24.5,
+   "icon_seamless": 23.3,
+   "ukmo_seamless": 21.5,
+   "meteofrance_seamless": 23.6,
+   "gem_seamless": 24.7,
+   "jma_gsm": 22.7,
+   "ecmwf_aifs025_single": 21.1
+  },
+  "mu": 22.6967,
+  "sg": 1.2091
+ },
+ {
+  "istasyon": "LTAP",
+  "oncu": 0,
+  "saat_utc": 16,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 16.7,
+   "gfs_seamless": 19.2,
+   "icon_seamless": 15.1,
+   "ukmo_seamless": 13.3,
+   "meteofrance_seamless": 17.0,
+   "gem_seamless": 15.2,
+   "jma_gsm": 18.8,
+   "ecmwf_aifs025_single": 17.2
+  },
+  "mu": 14.4499,
+  "sg": 1.4451
+ },
+ {
+  "istasyon": "LTAP",
+  "oncu": 1,
+  "saat_utc": 16,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 13.2,
+   "gfs_seamless": 13.7,
+   "icon_seamless": 14.9,
+   "ukmo_seamless": 13.1,
+   "meteofrance_seamless": 14.4,
+   "gem_seamless": 12.7,
+   "jma_gsm": 14.2,
+   "ecmwf_aifs025_single": 13.7
+  },
+  "mu": 14.3371,
+  "sg": 1.0946
+ },
+ {
+  "istasyon": "LTAP",
+  "oncu": 1,
+  "saat_utc": 23,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 14.1,
+   "gfs_seamless": 16.0,
+   "icon_seamless": 16.0,
+   "ukmo_seamless": 13.7,
+   "meteofrance_seamless": 14.9,
+   "gem_seamless": 13.6,
+   "jma_gsm": 15.6,
+   "ecmwf_aifs025_single": 14.7
+  },
+  "mu": 14.8974,
+  "sg": 1.2345
+ },
+ {
+  "istasyon": "LTAP",
+  "oncu": 2,
+  "saat_utc": 15,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 5.5,
+   "gfs_seamless": 7.1,
+   "icon_seamless": 7.9,
+   "ukmo_seamless": 6.0,
+   "meteofrance_seamless": 7.5,
+   "gem_seamless": 5.7,
+   "jma_gsm": 7.8,
+   "ecmwf_aifs025_single": 7.0
+  },
+  "mu": 7.1458,
+  "sg": 1.1238
+ },
+ {
+  "istasyon": "LTAP",
+  "oncu": 2,
+  "saat_utc": 8,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 18.4,
+   "gfs_seamless": 19.0,
+   "icon_seamless": 14.9,
+   "ukmo_seamless": 17.7,
+   "meteofrance_seamless": 15.7,
+   "gem_seamless": 13.9,
+   "jma_gsm": 18.6,
+   "ecmwf_aifs025_single": 15.3
+  },
+  "mu": 15.547,
+  "sg": 1.3941
+ },
+ {
+  "istasyon": "LTAP",
+  "oncu": 3,
+  "saat_utc": 19,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 13.8,
+   "gfs_seamless": 17.2,
+   "icon_seamless": 12.6,
+   "ukmo_seamless": 13.7,
+   "meteofrance_seamless": 15.8,
+   "gem_seamless": 11.4,
+   "jma_gsm": 16.4,
+   "ecmwf_aifs025_single": 13.7
+  },
+  "mu": 12.682,
+  "sg": 1.5089
+ },
+ {
+  "istasyon": "LTAP",
+  "oncu": 3,
+  "saat_utc": 0,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 10.3,
+   "gfs_seamless": 12.7,
+   "icon_seamless": 8.8,
+   "ukmo_seamless": 8.8,
+   "meteofrance_seamless": 9.4,
+   "gem_seamless": 5.7,
+   "jma_gsm": 11.1,
+   "ecmwf_aifs025_single": 9.6
+  },
+  "mu": 8.3811,
+  "sg": 1.3202
+ },
+ {
+  "istasyon": "LTAP",
+  "oncu": 4,
+  "saat_utc": 21,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 14.6,
+   "gfs_seamless": 15.1,
+   "icon_seamless": 11.8,
+   "ukmo_seamless": 12.6,
+   "gem_seamless": 15.2,
+   "jma_gsm": 16.9,
+   "ecmwf_aifs025_single": 14.1
+  },
+  "mu": 14.1353,
+  "sg": 1.9142
+ },
+ {
+  "istasyon": "LTAP",
+  "oncu": 4,
+  "saat_utc": 17,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 19.0,
+   "gfs_seamless": 18.5,
+   "icon_seamless": 19.3,
+   "ukmo_seamless": 18.0,
+   "gem_seamless": 17.7,
+   "jma_gsm": 18.4,
+   "ecmwf_aifs025_single": 18.1
+  },
+  "mu": 18.6079,
+  "sg": 1.4922
+ },
+ {
+  "istasyon": "LTAP",
+  "oncu": 5,
+  "saat_utc": 15,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 21.0,
+   "gfs_seamless": 22.4,
+   "icon_seamless": 22.7,
+   "ukmo_seamless": 18.3,
+   "gem_seamless": 20.6,
+   "jma_gsm": 23.4,
+   "ecmwf_aifs025_single": 22.1
+  },
+  "mu": 21.2861,
+  "sg": 1.6461
+ },
+ {
+  "istasyon": "LTAP",
+  "oncu": 5,
+  "saat_utc": 15,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 20.0,
+   "gfs_seamless": 23.6,
+   "icon_seamless": 21.3,
+   "ukmo_seamless": 17.7,
+   "gem_seamless": 19.6,
+   "jma_gsm": 18.0,
+   "ecmwf_aifs025_single": 19.6
+  },
+  "mu": 19.946,
+  "sg": 1.9281
+ },
+ {
+  "istasyon": "LTAP",
+  "oncu": 6,
+  "saat_utc": 1,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 12.5,
+   "gfs_seamless": 13.9,
+   "icon_seamless": 9.7,
+   "ukmo_seamless": 10.2,
+   "gem_seamless": 7.8,
+   "jma_gsm": 14.3,
+   "ecmwf_aifs025_single": 10.9
+  },
+  "mu": 10.5616,
+  "sg": 1.7889
+ },
+ {
+  "istasyon": "LTAP",
+  "oncu": 6,
+  "saat_utc": 0,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 5.2,
+   "gfs_seamless": 3.9,
+   "icon_seamless": 0.7,
+   "ukmo_seamless": 1.4,
+   "gem_seamless": 2.1,
+   "jma_gsm": 4.3,
+   "ecmwf_aifs025_single": 1.6
+  },
+  "mu": 2.1215,
+  "sg": 2.1319
+ },
+ {
+  "istasyon": "LTAR",
+  "oncu": 0,
+  "saat_utc": 0,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 7.3,
+   "gfs_seamless": 7.9,
+   "icon_seamless": 7.1,
+   "ukmo_seamless": 3.0,
+   "meteofrance_seamless": 6.1,
+   "gem_seamless": 6.2,
+   "jma_gsm": 8.0,
+   "ecmwf_aifs025_single": 8.2
+  },
+  "mu": 6.2256,
+  "sg": 1.3225
+ },
+ {
+  "istasyon": "LTAR",
+  "oncu": 0,
+  "saat_utc": 17,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 10.9,
+   "gfs_seamless": 11.2,
+   "icon_seamless": 11.0,
+   "ukmo_seamless": 10.7,
+   "meteofrance_seamless": 11.4,
+   "gem_seamless": 9.2,
+   "jma_gsm": 11.4,
+   "ecmwf_aifs025_single": 10.5
+  },
+  "mu": 10.657,
+  "sg": 1.05
+ },
+ {
+  "istasyon": "LTAR",
+  "oncu": 1,
+  "saat_utc": 12,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 16.4,
+   "gfs_seamless": 17.1,
+   "icon_seamless": 14.2,
+   "ukmo_seamless": 15.5,
+   "meteofrance_seamless": 15.0,
+   "gem_seamless": 16.5,
+   "jma_gsm": 15.9,
+   "ecmwf_aifs025_single": 15.4
+  },
+  "mu": 15.1451,
+  "sg": 1.0904
+ },
+ {
+  "istasyon": "LTAR",
+  "oncu": 1,
+  "saat_utc": 17,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 6.6,
+   "gfs_seamless": 7.1,
+   "icon_seamless": 8.9,
+   "ukmo_seamless": 7.3,
+   "meteofrance_seamless": 3.7,
+   "gem_seamless": 4.6,
+   "jma_gsm": 10.0,
+   "ecmwf_aifs025_single": 8.8
+  },
+  "mu": 7.2976,
+  "sg": 1.0483
+ },
+ {
+  "istasyon": "LTAR",
+  "oncu": 2,
+  "saat_utc": 17,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 3.8,
+   "gfs_seamless": 6.0,
+   "icon_seamless": 5.4,
+   "ukmo_seamless": 1.7,
+   "meteofrance_seamless": 2.8,
+   "gem_seamless": -0.9,
+   "jma_gsm": 4.5,
+   "ecmwf_aifs025_single": 4.2
+  },
+  "mu": 3.0852,
+  "sg": 1.275
+ },
+ {
+  "istasyon": "LTAR",
+  "oncu": 2,
+  "saat_utc": 6,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 10.2,
+   "gfs_seamless": 11.2,
+   "icon_seamless": 9.7,
+   "ukmo_seamless": 9.0,
+   "meteofrance_seamless": 7.6,
+   "gem_seamless": 1.3,
+   "jma_gsm": 11.3,
+   "ecmwf_aifs025_single": 7.0
+  },
+  "mu": 8.5739,
+  "sg": 1.3365
+ },
+ {
+  "istasyon": "LTAR",
+  "oncu": 3,
+  "saat_utc": 18,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 3.2,
+   "gfs_seamless": 4.9,
+   "icon_seamless": 3.1,
+   "ukmo_seamless": 2.8,
+   "meteofrance_seamless": 2.8,
+   "gem_seamless": 3.0,
+   "jma_gsm": 3.7,
+   "ecmwf_aifs025_single": 4.0
+  },
+  "mu": 3.1215,
+  "sg": 1.3343
+ },
+ {
+  "istasyon": "LTAR",
+  "oncu": 3,
+  "saat_utc": 19,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 9.0,
+   "gfs_seamless": 12.8,
+   "icon_seamless": 9.8,
+   "ukmo_seamless": 8.4,
+   "meteofrance_seamless": 8.1,
+   "gem_seamless": 2.6,
+   "jma_gsm": 12.8,
+   "ecmwf_aifs025_single": 7.8
+  },
+  "mu": 8.2584,
+  "sg": 1.4796
+ },
+ {
+  "istasyon": "LTAR",
+  "oncu": 4,
+  "saat_utc": 9,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 21.4,
+   "gfs_seamless": 21.7,
+   "icon_seamless": 20.5,
+   "ukmo_seamless": 19.3,
+   "gem_seamless": 19.9,
+   "jma_gsm": 21.9,
+   "ecmwf_aifs025_single": 20.3
+  },
+  "mu": 20.4488,
+  "sg": 1.3943
+ },
+ {
+  "istasyon": "LTAR",
+  "oncu": 4,
+  "saat_utc": 20,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 8.4,
+   "gfs_seamless": 11.9,
+   "icon_seamless": 9.0,
+   "ukmo_seamless": 6.8,
+   "gem_seamless": 2.7,
+   "jma_gsm": 10.9,
+   "ecmwf_aifs025_single": 7.0
+  },
+  "mu": 7.2062,
+  "sg": 1.6145
+ },
+ {
+  "istasyon": "LTAR",
+  "oncu": 5,
+  "saat_utc": 8,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 14.7,
+   "gfs_seamless": 14.1,
+   "icon_seamless": 13.4,
+   "ukmo_seamless": 12.5,
+   "gem_seamless": 14.4,
+   "jma_gsm": 13.0,
+   "ecmwf_aifs025_single": 13.6
+  },
+  "mu": 14.2375,
+  "sg": 1.7139
+ },
+ {
+  "istasyon": "LTAR",
+  "oncu": 5,
+  "saat_utc": 2,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": -4.8,
+   "gfs_seamless": -2.4,
+   "icon_seamless": -2.4,
+   "ukmo_seamless": -4.3,
+   "gem_seamless": -5.9,
+   "jma_gsm": -2.6,
+   "ecmwf_aifs025_single": -2.5
+  },
+  "mu": -4.6058,
+  "sg": 1.532
+ },
+ {
+  "istasyon": "LTAR",
+  "oncu": 6,
+  "saat_utc": 7,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 13.0,
+   "gfs_seamless": 14.5,
+   "icon_seamless": 14.5,
+   "ukmo_seamless": 11.7,
+   "gem_seamless": 8.6,
+   "jma_gsm": 15.4,
+   "ecmwf_aifs025_single": 12.7
+  },
+  "mu": 12.9342,
+  "sg": 1.7575
+ },
+ {
+  "istasyon": "LTAR",
+  "oncu": 6,
+  "saat_utc": 16,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 15.6,
+   "gfs_seamless": 15.8,
+   "icon_seamless": 15.9,
+   "ukmo_seamless": 14.5,
+   "gem_seamless": 14.8,
+   "jma_gsm": 15.6,
+   "ecmwf_aifs025_single": 14.0
+  },
+  "mu": 13.2583,
+  "sg": 1.7099
+ }
+]
