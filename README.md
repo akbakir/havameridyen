@@ -1,4 +1,4 @@
-# Meridyen — çoklu model hava tahmin platformu
+# HavaMeridyen — çoklu model hava tahmin platformu
 
 Türkiye odaklı, birden fazla sayısal hava tahmin modelini (ECMWF, GFS, ICON, GEM)
 tek ekranda karşılaştıran web uygulaması. Veri kaynağı: [Open-Meteo](https://open-meteo.com).
