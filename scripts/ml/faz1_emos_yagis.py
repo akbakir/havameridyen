@@ -17,7 +17,7 @@ Yöntemler:
   kantil8     ortanca8'e istasyon başına kantil eşleme (o aydan önceki bütün veri) — deterministik
   topluluk8   8 model ham topluluk: olasılık = eşiği geçen model oranı, CRPS topluluk formülüyle
   csg_genis   CSG, istasyon × öncü, o aydan önceki bütün veri
-  csg_mevsim  CSG, istasyon × öncü, geçmiş yılların ve son günlerin ay ortası ± 60 günü
+  csg_mevsim  CSG, istasyon × öncü, geçmiş yılların ve son günlerin ay ortası ± 60 günü (< 120 gün → o ay genis katsayıları)
   csg_model   CSG genis + model başına ağırlık (eksik model = mevcutların ortalaması; ağırlıklar eşite hafif çekilir)
   csg_havuz   CSG, bütün istasyonlar tek havuz (öncü × ay; ay ortası ± 60 gün, ≤ 40 bin satır)
 Deterministik yöntemlerde CRPS = MAE, olasılık 0/1.
@@ -242,7 +242,6 @@ def is_istasyon(arg):
             if te.sum() == 0: continue
             trm = tr & MEVSIM[ay_i]
             if tr.sum() < MIN_GENIS: atla[n, 0] += int(te.sum()); continue
-            if trm.sum() < MIN_MEVSIM: atla[n, 1] += int(te.sum()); continue
             if HAV.get((n, ay_i)) is None: atla[n, 2] += int(te.sum()); continue
             o = O[te]; ot = O[tr]
             # iklim olasılığı (aynı takvim ayı, geçmiş)
@@ -266,9 +265,14 @@ def is_istasyon(arg):
                                   P=np.stack([np.sum((Xt >= t) & ok_t, 0) / ct for t in THR]),
                                   tut=tutma(np.sum((Xt < o) & ok_t, 0) / ct, np.sum((Xt <= o) & ok_t, 0) / ct))
             # CSG
+            yedek = trm.sum() < MIN_MEVSIM                       # mevsim penceresi kısa → genis katsayıları (gün testte kalır)
+            if yedek: atla[n, 1] += int(te.sum())
             for key, msk, model in (("csg_genis", tr, False), ("csg_mevsim", trm, False), ("csg_model", tr, True)):
-                p = csg_fit(oy[msk], ort[msk], md[msk], O[msk], pg[key], Xi[:, msk] if model else None)
-                pg[key] = p
+                if key == "csg_mevsim" and yedek:
+                    p = pg["csg_genis"]
+                else:
+                    p = csg_fit(oy[msk], ort[msk], md[msk], O[msk], pg[key], Xi[:, msk] if model else None)
+                    pg[key] = p
                 mu, sg, dl = csg_param(p, oy[te], ort[te], md[te], Xi[:, te] if model else None)
                 P, q5, tut, ev = csg_ozet(mu, sg, dl, o)
                 F[key] = dict(crps=csg_crps(mu, sg, dl, o), med=q5, ev=ev, P=P, tut=tut)
@@ -426,8 +430,8 @@ def ana():
     with open(OUT / "emos_yagis_ozet.txt", "w", encoding="utf-8") as fo:
         fo.write(f"Yağış EMOS (CSG) testi — {NS} istasyon, {time.strftime('%Y-%m-%d %H:%M')}, test Kas 2025 – Eki 2026, TSİ günleri\n")
         fo.write(f"Model gün toplamı kuralı: {'≥ 12 saat ya da 1/3/6 saatlik damgalarla kapsanan gün (--adimli)' if ADIMLI else '≥ 12 saat dolu'}\n")
-        fo.write("Ortak test kümesi: her yöntemin tahmini olan günler. Test yılında gözlemi olup dışarıda kalan istasyon-gün, öncü başına:\n")
-        fo.write(pd.DataFrame(ATLA.astype(int), columns=["egitim_genis<200", "egitim_mevsim<120", "havuz_yok", "model<3 (8'den ya da 5'ten)"],
+        fo.write("Ortak test kümesi: her yöntemin tahmini olan günler. Öncü başına istasyon-gün: dışarıda kalan (genis<200, havuz yok, model<3) ve testte kalıp mevsim yerine genis kullanılan:\n")
+        fo.write(pd.DataFrame(ATLA.astype(int), columns=["egitim_genis<200", "mevsim_yedek_genis (testte)", "havuz_yok", "model<3 (8'den ya da 5'ten)"],
                               index=pd.Index(range(NL), name="oncu_gun")).assign(test_gunu=df[df.yontem == "site5"].set_index("oncu_gun").gun).to_string() + "\n\n")
         fo.write("CRPS (mm; deterministikte = MAE):\n" + tab("crps") + "\n\n")
         fo.write("CRPS kazancı, site5'e göre:\n" + tab("crps_kazanc_site5", "{:+.1%}") + "\n\n")
