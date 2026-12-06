@@ -114,7 +114,7 @@ async function mlPart(c) {
     time: t.time,
     ml: {
       status: EMOS_META.mod,
-      method: m.station.durum === "emos_mevsim" ? "emos_mevsim" : "emos",
+      method: m.station.mu_kaynak === "yerel_genis" ? "emos_genis" : "emos",
       station: m.info,
       coefficients: { uretim: EMOS_META.uretim, yas_gun: yas },
       hourly: emosSeries(m.station, t.utcMs, t.temps),

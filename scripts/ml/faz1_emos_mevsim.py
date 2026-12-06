@@ -84,7 +84,7 @@ stations = json.load(open(ROOT / "data/ml/stations.json", encoding="utf-8"))
 kp = ROOT / "data/ml/emos/sicaklik.json"
 GOZSUZ = set()
 if kp.exists():
-    GOZSUZ = {k for k, v in json.load(open(kp, encoding="utf-8"))["istasyonlar"].items() if v.get("durum") == "emos_mevsim"}
+    GOZSUZ = {k for k, v in json.load(open(kp, encoding="utf-8"))["istasyonlar"].items() if v.get("durum") in ("emos_mevsim", "emos_genis")}
 if TEST: stations = stations[:4]
 NS = len(stations)
 obsf = next((p for p in [ML / "obs/yerel_saatlik_qc.parquet", ML / "obs/mgm_saatlik_qc.parquet"] if p.exists()), None)

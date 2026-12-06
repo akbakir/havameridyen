@@ -5,6 +5,8 @@ ortak hesaplar emos_ortak.py):
   1. Sapma düzeltmesi, her model × öncü günü: istasyon × saat (UTC) + istasyon × saat × ay kalıntısı, n + 20 büzülme,
      eldeki bütün geçmişle. Site yalnız bu ay ile gelecek ayın tablosunu alır.
   2. μ = a + Σ bᵢ·(düzeltilmiş modelᵢ): son 60 gün (gözlemli saatler), CRPS en küçükleme + hafif ridge.
+     Tabana ayrıca genişleyen μ (bütün gözlemli geçmiş) yazılır: açık kaynakta gözlemi olmayan istasyonlarda (durum
+     emos_genis) haftalık yenileme bunu kullanır (R2b testi, emos-karsilastirma.md).
   3. σ = √(c + d·S²), S² = modeller arası varyans: genişleyen pencerede ridge EMOS'un kendi model setiyle.
 
 Girdi (bilgisayarda): ml-data/prev/sicaklik-ruzgar/<model>/<istasyon>/<YYYY-MM>.json.gz, ml-data/obs/yerel_saatlik_qc.parquet
@@ -137,10 +139,18 @@ def main():
             b = fit_crps(np.c_[np.ones(kw.sum()), Zm[:, kw].T], np.var(Zm[:, kw], 0), obs[kw], np.r_[0, np.ones(len(ms))])
             kayit = oncu_kaydi(ms, b, ae, c, d, sapma12, ay0, ay1, kw.sum())
             ist["oncu"].append(kayit)
+            # genişleyen μ (bütün gözlemli geçmiş): açık kaynakta gözlemi olmayan istasyonlarda kullanılır (R2b, 6 Ara:
+            # canlı 60 güne göre ~%2 kayıp; donuk 60 gün 90 günde +%18)
+            msg, kwg = mu_seti(Xc, okO, av)
+            bg = (fit_crps(np.c_[np.ones(kwg.sum()), Xc[msg][:, kwg].T], np.var(Xc[msg][:, kwg], 0), obs[kwg],
+                           np.r_[0, np.ones(len(msg))]) if msg is not None else None)
             tist["oncu"].append({"av": [int(m) for m in av],
                                  "sapma12": b64_int16(np.stack([sapma12[m] for m in av]).reshape(-1)),   # [av][12][24]
                                  "sg_modeller": kayit["sg_modeller"], "sg_c": kayit["sg_c"], "sg_d": kayit["sg_d"],
-                                 "mu_modeller": kayit["mu_modeller"], "mu_b": kayit["mu_b"]})
+                                 "mu_modeller": kayit["mu_modeller"], "mu_b": kayit["mu_b"],
+                                 "mu_genis_modeller": [int(m) for m in msg] if msg is not None else None,
+                                 "mu_genis_b": [round(float(x), 6) for x in bg] if bg is not None else None,
+                                 "mu_genis_saat": int(kwg.sum()) if msg is not None else 0})
             if si <= 16:
                 kk = np.where(win & ~np.isnan(X[kayit["sapma_modeller"]]).any(0))[0]
                 for t_, i in enumerate(rng.choice(kk, size=min(2, kk.size), replace=False) if kk.size else []):

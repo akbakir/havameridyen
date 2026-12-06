@@ -5,7 +5,8 @@ Yöntem emos_katsayi.py ile aynı (ortak kod scripts/ml/emos_ortak.py); fark yal
   - μ: son 60 gün (kesin günler, bugün − 2'ye kadar), model girdisi prev/cekirdek, gözlem SYNOP 1sTTT ya da METAR T
     (golge.py ile aynı çözme; SYNOP yoksa o saat METAR). Tam satır < 400 saat ise istasyonun μ'sü yenilenmez: sitedeki
     son açık kaynaklı μ, o da yoksa taban μ'sü (YEREL) kalır.
-  - istasyon durumu: saglik/saglik.json (emos / emos_mevsim / agirlikli / ortanca) dosyaya yazılır; site
+  - açık kaynakta gözlemi olmayan istasyon (durum emos_genis): taban dosyasındaki genişleyen μ (YEREL'in bütün geçmişi)
+  - istasyon durumu: saglik/saglik.json (emos / emos_genis / agirlikli / ortanca) dosyaya yazılır; site
     agirlikli ve ortancada EMOS vermez.
 Çıktı: --yaz klasörüne sicaklik.json + test_vektorleri.json (site biçimi; bu ay ve gelecek ayın sapma tabloları).
 
@@ -26,6 +27,11 @@ from golge import gozlem, istasyon_gozlem  # noqa: E402
 from emos_ortak import MODELS, NL, WIN_D, fit_crps, mu_seti, oncu_kaydi, test_vektoru, unb64_int16  # noqa: E402
 
 MIN_SATIR = 400                 # 3 saatlik SYNOP istasyonları da yenilenebilsin (60 gün × 8 = 480)
+
+
+def acik(kaynak):
+    """μ açık kaynak gözlemle (SYNOP / METAR) mi eğitilmiş? ("yerel", "yerel_genis" değil)"""
+    return bool(kaynak) and ("synop" in kaynak or "metar" in kaynak)
 
 
 def main():
@@ -95,6 +101,7 @@ def main():
         es = ESKI["istasyonlar"].get(sid, {})
         obs = OB.get(sid)
         ok = np.isfinite(obs) if obs is not None else np.zeros(NH, bool)
+        durum_s = saglik.get(sid, {}).get("durum")
         yeni_oncu, yenilenen = [], 0
         for n in range(NL):
             to = ts_["oncu"][n]
@@ -103,8 +110,11 @@ def main():
             av = to["av"]
             S12 = unb64_int16(to["sapma12"], (len(av), 12, 24))
             sapma12 = {m: S12[k] for k, m in enumerate(av)}
-            ms, b = to["mu_modeller"], to["mu_b"]                      # taban μ (YEREL)
-            eo = (es.get("oncu") or [None] * NL)[n] if es.get("mu_kaynak") not in (None, "yerel") else None
+            ms, b = to["mu_modeller"], to["mu_b"]                      # taban μ (YEREL, son 60 gün)
+            genis = durum_s in ("emos_genis", "emos_mevsim") and to.get("mu_genis_b")
+            if genis:                                                  # gözlemsiz istasyon: genişleyen μ
+                ms, b = to["mu_genis_modeller"], to["mu_genis_b"]
+            eo = (es.get("oncu") or [None] * NL)[n] if acik(es.get("mu_kaynak")) else None
             if eo:                                                     # son açık kaynaklı μ
                 ms, b = eo["mu_modeller"], eo["mu_b"]
             egitim = 0
@@ -130,9 +140,12 @@ def main():
         if yenilenen:
             mu_kaynak, mu_bitis = "+".join(sorted(KAY[sid], reverse=True)), str(son)
             say["yenilenen"] += 1
-        elif es.get("mu_kaynak") not in (None, "yerel"):
+        elif acik(es.get("mu_kaynak")):
             mu_kaynak, mu_bitis = es["mu_kaynak"], es.get("mu_bitis")
             say["onceki_acik"] += 1
+        elif durum_s in ("emos_genis", "emos_mevsim") and any(o and o.get("mu_genis_b") for o in ts_["oncu"]):
+            mu_kaynak, mu_bitis = "yerel_genis", ts_.get("son_gozlem")
+            say["genis"] += 1
         else:
             mu_kaynak, mu_bitis = "yerel", ts_.get("son_gozlem")
             say["taban"] += 1
@@ -143,8 +156,9 @@ def main():
     (yaz / "sicaklik.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     (yaz / "test_vektorleri.json").write_text(json.dumps(testv, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"μ yenilenen istasyon: {say['yenilenen']} · önceki açık kaynaklı μ: {say['onceki_acik']} · taban (YEREL) μ: "
-          f"{say['taban']} · test vektörü {len(testv)} · aylar {aylar} → {yaz / 'sicaklik.json'}", flush=True)
+          f"{say['taban']} · genişleyen (gözlemsiz) μ: {say['genis']} · test vektörü {len(testv)} · aylar {aylar} → {yaz / 'sicaklik.json'}", flush=True)
     durum_yaz(cik, "emos_yenile", {"yenilenen": say["yenilenen"], "onceki_acik": say["onceki_acik"], "taban": say["taban"],
+                                    "genis": say["genis"],
                                     "pencere": f"{bas}…{son}", "model_gun": gun_say})
 
 

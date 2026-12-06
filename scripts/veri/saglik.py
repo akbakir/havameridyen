@@ -7,7 +7,8 @@ Her gün toplayıcılardan sonra çalışır; veri deposundaki son 60 günden is
       ortanca      model arşivi neredeyse hiç yok (yeni istasyon ya da toplama kesik)
       agirlikli    bir ya da daha çok model son 3 günde eksik (< %80) — EMOS o modelsiz çalışamaz
                    ya da gözlem var ama son 60 günün %70'inden azı gözlemli
-      emos_mevsim  açık kaynakta gözlem yok (130 YEREL istasyonu): geçen yılın aynı mevsim penceresi (R2b; test bekliyor)
+      emos_genis   açık kaynakta gözlem yok (YEREL'den başka gözlemi olmayan ~117 istasyon): μ genişleyen pencere,
+                   YEREL'in bütün geçmişi (R2b testi 6 Ara: canlı 60 güne göre ~%2 kayıp)
       emos         her şey yerinde
 Genel denetimler başarısız olursa çıkış kodu 1 → GitHub iş akışı başarısız → e-posta:
   - çekirdek model arşivinin son kesin günü (bugün − 2) yok
@@ -124,7 +125,7 @@ def main():
         elif eksik:
             durum = "agirlikli"
         elif kaynak == "yok":
-            durum = "emos_mevsim"
+            durum = "emos_genis"
         elif tamlik < ESIK_GOZLEM:
             durum = "agirlikli"
         else:
