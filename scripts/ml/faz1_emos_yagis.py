@@ -28,7 +28,7 @@ ayındaki geçmiş sıklığı) 0,2 / 1 / 5 / 10 / 20 mm; ortancanın ETS'si ve 
 
 Çıktı: ml-data/faz1/emos_yagis.csv, emos_yagis_ay.csv, emos_yagis_istasyon.csv, emos_yagis_guven.csv, emos_yagis_ozet.txt
   python scripts/ml/faz1_emos_yagis.py [--test] [--is N] [--adimli] [--kontrol | --kontrolsuz]
-  --adimli: model gün toplamında düzenli 3 / 6 saatlik adımları da say (çıktılar ml-data/faz1_adimli/)
+  --adimli: model gün toplamında 3 / 6 saatlik adımları ve geçiş günlerini de say (çıktılar ml-data/faz1_adimli/)
   (gerekir: pandas pyarrow scipy; çekirdek sayısı kadar paralel — --is ile sınırlanır)
 """
 import os, sys, json, gzip, time, pathlib, warnings
@@ -78,16 +78,24 @@ def gun_toplam(x, min_saat):
     return s
 
 
+def gun_kapsar(m):
+    """(…, 24) dolu-damga maskesi → gün kapsanıyor mu: ilk damga ≤ 06.00 TSİ, son damga ≥ 18.00 TSİ ve ardışık damgalar
+    arası ≤ 6 saat. Damga birikimi önceki damgadan bu yana toplar (IFS: 90. saate dek 1, 144'e dek 3, sonra 6 saatlik;
+    UKMO: 54'e dek 1, 144'e dek 3, 168'e dek 6 saatlik) — 1→3 ve 3→6 geçiş günleri de kapsanır."""
+    c = m.sum(-1); ix = np.arange(24)
+    ilk = np.where(c > 0, m.argmax(-1), 99)
+    son = np.where(c > 0, 23 - m[..., ::-1].argmax(-1), -1)
+    sira = np.where(m, ix, -1)
+    onceki = np.maximum.accumulate(sira, axis=-1)                 # her saatte o ana dek son dolu damga
+    bosluk = np.where(m[..., 1:], ix[1:] - onceki[..., :-1], 0)    # dolu damga ile bir önceki dolu damga arası
+    return (c >= 4) & (ilk <= 5) & (son >= 17) & (bosluk.max(-1) <= 6)
+
+
 def gun_toplam_adimli(x):
-    """Model gün toplamı: ≥ 12 saat dolu YA DA düzenli 3 saatlik (8 değer) / 6 saatlik (4 değer) adım (--adimli)."""
+    """Model gün toplamı: ≥ 12 saat dolu YA DA gün 1 / 3 / 6 saatlik damgalarla kapsanıyor (--adimli)."""
     y = x[..., OFF:OFF + ND * 24].reshape(*x.shape[:-1], ND, 24)
-    m = ~np.isnan(y); c = m.sum(-1); s = np.nansum(y, -1)
-    ok = c >= 12
-    f = m.argmax(-1)
-    for st in (3, 6):
-        pat = (np.arange(24) - f[..., None]) % st == 0
-        ok |= (c == 24 // st) & (m == pat).all(-1)
-    s[~ok] = np.nan
+    m = ~np.isnan(y); s = np.nansum(y, -1)
+    s[~((m.sum(-1) >= 12) | gun_kapsar(m))] = np.nan
     return s
 
 
@@ -417,7 +425,7 @@ def ana():
     PROB = [m for m in METH if m not in DETERM]
     with open(OUT / "emos_yagis_ozet.txt", "w", encoding="utf-8") as fo:
         fo.write(f"Yağış EMOS (CSG) testi — {NS} istasyon, {time.strftime('%Y-%m-%d %H:%M')}, test Kas 2025 – Eki 2026, TSİ günleri\n")
-        fo.write(f"Model gün toplamı kuralı: {'≥ 12 saat ya da düzenli 3/6 saatlik adım (--adimli)' if ADIMLI else '≥ 12 saat dolu'}\n")
+        fo.write(f"Model gün toplamı kuralı: {'≥ 12 saat ya da 1/3/6 saatlik damgalarla kapsanan gün (--adimli)' if ADIMLI else '≥ 12 saat dolu'}\n")
         fo.write("Ortak test kümesi: her yöntemin tahmini olan günler. Test yılında gözlemi olup dışarıda kalan istasyon-gün, öncü başına:\n")
         fo.write(pd.DataFrame(ATLA.astype(int), columns=["egitim_genis<200", "egitim_mevsim<120", "havuz_yok", "model<3 (8'den ya da 5'ten)"],
                               index=pd.Index(range(NL), name="oncu_gun")).assign(test_gunu=df[df.yontem == "site5"].set_index("oncu_gun").gun).to_string() + "\n\n")

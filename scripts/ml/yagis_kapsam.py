@@ -2,7 +2,7 @@
 
 Her model ve öncü günü için TSİ günlerinin (00.00–24.00; damgalar 01 … 24) kaç saatinin dolu olduğunu sayar:
   0 saat (veri yok) · 1–11 · 12–23 · 24 saat;
-  ayrıca düzenli 3 saatlik (8 değer) ve 6 saatlik (4 değer) adımla gelen günler ve en sık görülen dolu-saat deseni (UTC).
+  12 saat kuralını ve adımlı kuralı (--adimli) geçen gün payı; ayrıca düzenli 3 saatlik (8 değer) ve 6 saatlik (4 değer) adımla gelen günler ve en sık görülen dolu-saat deseni (UTC).
 Bugünkü kural (sitede DAY_MIN_HOURS = 12, betiklerde gun_toplam(…, 12)) 12 saatten azını boş sayar.
 
 Çıktı: ekrana tablo + ml-data/faz1/yagis_kapsam.csv
@@ -12,6 +12,8 @@ import sys, json, gzip, pathlib
 from collections import Counter
 import numpy as np
 import pandas as pd
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from faz1_emos_yagis import gun_kapsar  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ML = ROOT / "ml-data"
@@ -52,7 +54,7 @@ def duzenli(mask, s):
 
 stations = [s for s in json.load(open(ROOT / "data/ml/stations.json", encoding="utf-8")) if s.get("yerel")]
 if N: stations = stations[:N]
-A = np.zeros((len(MODELS), NL, 7)); DESEN = {}
+A = np.zeros((len(MODELS), NL, 8)); DESEN = {}
 for si, s in enumerate(stations):
     for mi, m in enumerate(MODELS):
         g = yukle(m, s["id"])
@@ -60,7 +62,7 @@ for si, s in enumerate(stations):
             y = ~np.isnan(g[n, OFF:OFF + ND * 24].reshape(ND, 24))
             c = y.sum(1); var = c > 0
             A[mi, n] += [var.sum(), np.sum(c == 0), np.sum((c >= 1) & (c < 12)), np.sum((c >= 12) & (c < 24)), np.sum(c == 24),
-                         np.sum(duzenli(y, 3)), np.sum(duzenli(y, 6))]
+                         np.sum(duzenli(y, 3)), np.sum(duzenli(y, 6)), np.sum((c >= 12) | gun_kapsar(y))]
             cnt = DESEN.setdefault((m, n), Counter())
             for row in y[var & (c < 24)][:400]:
                 cnt[",".join(str((h + 1 - 3) % 24) for h in np.where(row)[0])] += 1   # UTC saat (damga)
@@ -69,16 +71,16 @@ for si, s in enumerate(stations):
 rows = []
 for mi, m in enumerate(MODELS):
     for n in range(NL):
-        v, z, a, b, t, d3, d6 = A[mi, n]; tot = v + z
+        v, z, a, b, t, d3, d6, ad = A[mi, n]; tot = v + z
         top = DESEN[(m, n)].most_common(1)
         rows.append(dict(model=m, oncu=n, gun_veri_var=int(v), bos=z / tot, saat_1_11=a / tot, saat_12_23=b / tot, saat_24=t / tot,
-                         adim3=d3 / tot, adim6=d6 / tot, kural12_gecer=(b + t) / tot,
+                         adim3=d3 / tot, adim6=d6 / tot, kural12_gecer=(b + t) / tot, adimli_gecer=ad / tot,
                          sik_desen_utc=top[0][0] if top else "", sik_desen_pay=top[0][1] / max(sum(DESEN[(m, n)].values()), 1) if top else 0))
 df = pd.DataFrame(rows)
 (ML / "faz1").mkdir(parents=True, exist_ok=True); df.round(3).to_csv(ML / "faz1" / "yagis_kapsam.csv", index=False)
 pd.set_option("display.width", 200)
 print(f"\n{len(stations)} istasyon · gün payları (veri yok + dolu)\n")
-for col, ad in (("kural12_gecer", "12 saat kuralını geçen gün payı"), ("adim3", "Düzenli 3 saatlik gün payı"),
+for col, ad in (("kural12_gecer", "12 saat kuralını geçen gün payı"), ("adimli_gecer", "Adımlı kuralı (--adimli) geçen gün payı"), ("adim3", "Düzenli 3 saatlik gün payı"),
                 ("adim6", "Düzenli 6 saatlik gün payı"), ("bos", "Hiç veri olmayan gün payı")):
     print(ad + ":\n" + df.pivot(index="model", columns="oncu", values=col).reindex(MODELS).round(2).to_string() + "\n")
 print("En sık eksik-saat deseni (dolu UTC saatleri), 24 saatten az dolu günlerde:")
