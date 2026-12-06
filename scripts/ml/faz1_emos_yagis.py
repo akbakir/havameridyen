@@ -27,7 +27,8 @@ ayındaki geçmiş sıklığı) 0,2 / 1 / 5 / 10 / 20 mm; ortancanın ETS'si ve 
 %80 aralık tutma oranı (rastgeleleştirilmiş PIT 0,1–0,9: sıfırdaki yığılma adil sayılır); güvenilirlik eğrisi (≥ 1 ve ≥ 10 mm); ay ay ve istasyon istasyon CRPS (öncü 1).
 
 Çıktı: ml-data/faz1/emos_yagis.csv, emos_yagis_ay.csv, emos_yagis_istasyon.csv, emos_yagis_guven.csv, emos_yagis_ozet.txt
-  python scripts/ml/faz1_emos_yagis.py [--test] [--is N] [--kontrol | --kontrolsuz]
+  python scripts/ml/faz1_emos_yagis.py [--test] [--is N] [--adimli] [--kontrol | --kontrolsuz]
+  --adimli: model gün toplamında düzenli 3 / 6 saatlik adımları da say (çıktılar ml-data/faz1_adimli/)
   (gerekir: pandas pyarrow scipy; çekirdek sayısı kadar paralel — --is ile sınırlanır)
 """
 import os, sys, json, gzip, time, pathlib, warnings
@@ -63,6 +64,7 @@ NM = len(METH); DETERM = {"site5", "ortanca8", "kantil8"}
 MEVSIM_G = 60; MIN_GENIS = 200; MIN_MEVSIM = 120; HAVUZ_MAX = 40000; LAM = 0.2
 K = 7 + 6 * NT                             # n, Σcrps, Σ|ort−o|, Σo, Σbeklenen, Σortanca, %80 tutma, (Brier, Brier iklim, h, m, fa, cn) × eşik
 REL_THR = [1.0, 10.0]; NB = 10
+ADIMLI = False
 
 
 def hidx(t):
@@ -73,6 +75,19 @@ def gun_toplam(x, min_saat):
     y = x[..., OFF:OFF + ND * 24].reshape(*x.shape[:-1], ND, 24)
     c = np.sum(~np.isnan(y), -1); s = np.nansum(y, -1)
     s[c < min_saat] = np.nan
+    return s
+
+
+def gun_toplam_adimli(x):
+    """Model gün toplamı: ≥ 12 saat dolu YA DA düzenli 3 saatlik (8 değer) / 6 saatlik (4 değer) adım (--adimli)."""
+    y = x[..., OFF:OFF + ND * 24].reshape(*x.shape[:-1], ND, 24)
+    m = ~np.isnan(y); c = m.sum(-1); s = np.nansum(y, -1)
+    ok = c >= 12
+    f = m.argmax(-1)
+    for st in (3, 6):
+        pat = (np.arange(24) - f[..., None]) % st == 0
+        ok |= (c == 24 // st) & (m == pat).all(-1)
+    s[~ok] = np.nan
     return s
 
 
@@ -183,9 +198,10 @@ MEVSIM = [mevsim_maske(i) for i in range(NAY)]
 
 # ---------------- işçi 1: istasyonu oku ----------------
 def is_oku(arg):
-    sid, rr = arg
+    sid, rr, adimli = arg
     O = gun_toplam(rr[None, :], 24)[0]
-    X = gun_toplam(np.stack([yukle(m, sid) for m in MODELS]), 12)    # (8, NL, ND)
+    G = np.stack([yukle(m, sid) for m in MODELS])
+    X = gun_toplam_adimli(G) if adimli else gun_toplam(G, 12)          # (8, NL, ND)
     return sid, O.astype(np.float32), np.transpose(X, (1, 0, 2)).astype(np.float32)   # (NL, 8, ND)
 
 
@@ -200,7 +216,7 @@ def is_havuz(arg):
 def is_istasyon(arg):
     si, O, XL, HAV = arg
     A = np.zeros((NM, NL, K)); AY = np.zeros((NM, NL, NAY, 3)); REL = np.zeros((NM, NL, len(REL_THR), NB, 3))
-    IST = np.zeros((NM, NL, 2)); atla = 0
+    IST = np.zeros((NM, NL, 2)); atla = np.zeros((NL, 4))   # sebep: genis < 200 · mevsim < 120 · havuz yok · (bilgi) model < 3
     for n in range(NL):
         X = XL[n].astype(np.float64)
         c, ort, oy, md, Xi = ozellik(X)
@@ -208,6 +224,8 @@ def is_istasyon(arg):
         site5 = np.where(c5 >= 3, site_kurali(X[DEF5]), np.nan)
         med8 = np.where(c >= 3, np.nanmedian(X, 0), np.nan)
         ok = (c >= 3) & (c5 >= 3) & ~np.isnan(O)
+        tey = (DATES >= TEST_AYLAR[0]) & (DATES < "2026-11-01") & ~np.isnan(O)
+        atla[n, 3] += int(np.sum(tey & ~((c >= 3) & (c5 >= 3))))
         pg = {"csg_genis": p0_varsayilan(), "csg_mevsim": p0_varsayilan(), "csg_model": p0_varsayilan(True)}
         for ay_i in range(NAY):
             a0, a1 = AY_BAS[ay_i], AY_SON[ay_i]
@@ -215,8 +233,9 @@ def is_istasyon(arg):
             te = ok.copy(); te[:a0] = False; te[a1:] = False
             if te.sum() == 0: continue
             trm = tr & MEVSIM[ay_i]
-            if tr.sum() < MIN_GENIS or trm.sum() < MIN_MEVSIM or HAV.get((n, ay_i)) is None:
-                atla += int(te.sum()); continue
+            if tr.sum() < MIN_GENIS: atla[n, 0] += int(te.sum()); continue
+            if trm.sum() < MIN_MEVSIM: atla[n, 1] += int(te.sum()); continue
+            if HAV.get((n, ay_i)) is None: atla[n, 2] += int(te.sum()); continue
             o = O[te]; ot = O[tr]
             # iklim olasılığı (aynı takvim ayı, geçmiş)
             ayk = tr & (DMONTH == DMONTH[a0])
@@ -276,8 +295,10 @@ def ets(h, m, fa, cn):
 def ana():
     from concurrent.futures import ProcessPoolExecutor, as_completed
     TEST = "--test" in sys.argv
+    global ADIMLI
+    ADIMLI = "--adimli" in sys.argv
     ncpu = int(sys.argv[sys.argv.index("--is") + 1]) if "--is" in sys.argv else max(1, (os.cpu_count() or 2) - 1)
-    OUT = ML / "faz1"
+    OUT = ML / ("faz1_adimli" if ADIMLI else "faz1")
     stations = json.load(open(ROOT / "data/ml/stations.json", encoding="utf-8"))
     KON = {x["id"] for x in json.load(open(ROOT / "data/ml/kontrol_istasyonlari.json", encoding="utf-8")).get("istasyonlar", [])}
     if "--kontrol" in sys.argv:
@@ -312,7 +333,7 @@ def ana():
     t0 = time.time()
     DATA = {}
     with ProcessPoolExecutor(ncpu) as ex:
-        fs = [ex.submit(is_oku, (s["id"], OR[int(s["yerel"])])) for s in stations]
+        fs = [ex.submit(is_oku, (s["id"], OR[int(s["yerel"])], ADIMLI)) for s in stations]
         for k_, f in enumerate(as_completed(fs)):
             sid, O, XL = f.result(); DATA[sid] = (O, XL)
             if (k_ + 1) % 20 == 0 or k_ + 1 == NS:
@@ -343,7 +364,7 @@ def ana():
     print(f"  havuz CSG {len(gorev)} kurulum · {(time.time()-t0)/60:.1f} dk", flush=True)
 
     A = np.zeros((NM, NL, K)); AY = np.zeros((NM, NL, NAY, 3)); REL = np.zeros((NM, NL, len(REL_THR), NB, 3))
-    IST = np.zeros((NS, NM, NL, 2)); ATLA = 0; t1 = time.time()
+    IST = np.zeros((NS, NM, NL, 2)); ATLA = np.zeros((NL, 4)); t1 = time.time()
     sira = {s["id"]: i for i, s in enumerate(stations)}
     with ProcessPoolExecutor(ncpu) as ex:
         fs = [ex.submit(is_istasyon, (sira[sid], O, XL, HAV)) for sid, (O, XL) in DATA.items()]
@@ -396,7 +417,10 @@ def ana():
     PROB = [m for m in METH if m not in DETERM]
     with open(OUT / "emos_yagis_ozet.txt", "w", encoding="utf-8") as fo:
         fo.write(f"Yağış EMOS (CSG) testi — {NS} istasyon, {time.strftime('%Y-%m-%d %H:%M')}, test Kas 2025 – Eki 2026, TSİ günleri\n")
-        fo.write(f"Ortak test kümesi: her yöntemin tahmini olan günler; eğitimi yetersiz olduğu için atlanan istasyon-gün: {ATLA}\n\n")
+        fo.write(f"Model gün toplamı kuralı: {'≥ 12 saat ya da düzenli 3/6 saatlik adım (--adimli)' if ADIMLI else '≥ 12 saat dolu'}\n")
+        fo.write("Ortak test kümesi: her yöntemin tahmini olan günler. Test yılında gözlemi olup dışarıda kalan istasyon-gün, öncü başına:\n")
+        fo.write(pd.DataFrame(ATLA.astype(int), columns=["egitim_genis<200", "egitim_mevsim<120", "havuz_yok", "model<3 (8'den ya da 5'ten)"],
+                              index=pd.Index(range(NL), name="oncu_gun")).assign(test_gunu=df[df.yontem == "site5"].set_index("oncu_gun").gun).to_string() + "\n\n")
         fo.write("CRPS (mm; deterministikte = MAE):\n" + tab("crps") + "\n\n")
         fo.write("CRPS kazancı, site5'e göre:\n" + tab("crps_kazanc_site5", "{:+.1%}") + "\n\n")
         fo.write("Ortanca tahminin MAE'si (mm):\n" + tab("mae_ortanca") + "\n\n")
