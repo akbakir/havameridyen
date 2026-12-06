@@ -19,7 +19,7 @@ Yöntemler:
   csg_genis   CSG, istasyon × öncü, o aydan önceki bütün veri
   csg_mevsim  CSG, istasyon × öncü, geçmiş yılların ve son günlerin ay ortası ± 60 günü (< 120 gün → o ay genis katsayıları)
   csg_model   CSG genis + model başına ağırlık (eksik model = mevcutların ortalaması; ağırlıklar eşite hafif çekilir)
-  csg_havuz   CSG, bütün istasyonlar tek havuz (öncü × ay; ay ortası ± 60 gün, ≤ 40 bin satır)
+  csg_havuz   CSG, bütün istasyonlar tek havuz (öncü × ay; ay ortası ± 60 gün, < 500 satırsa bütün geçmiş; ≤ 40 bin satır)
 Deterministik yöntemlerde CRPS = MAE, olasılık 0/1.
 
 Ölçütler: CRPS (mm) ve site5'e göre kazanç; ortanca tahminin MAE'si; Brier beceri skoru (iklime göre: istasyonun aynı takvim
@@ -356,16 +356,21 @@ def ana():
     rng = np.random.default_rng(42)
     FE = {sid: [ozellik(XL[n].astype(np.float64))[:4] + (np.sum(~np.isnan(XL[n][DEF5]), 0),) for n in range(NL)]
           for sid, (O, XL) in DATA.items()}
-    gorev = []
+    gorev = []; HAV_YEDEK = []
     for n in range(NL):
         for ay_i in range(NAY):
-            parca = []
-            for sid, (O, XL) in DATA.items():
-                c, ort, oy, md, c5 = FE[sid][n]
-                tr = (c >= 3) & (c5 >= 3) & ~np.isnan(O) & MEVSIM[ay_i]; tr[AY_BAS[ay_i]:] = False
-                if tr.any(): parca.append(np.stack([oy[tr], ort[tr], md[tr], O[tr]]))
-            if not parca: continue
-            Z = np.concatenate(parca, 1)
+            Z = None
+            for pen in (MEVSIM[ay_i], np.ones(ND, bool)):          # ay ortası ± 60 gün; < 500 satırsa bütün geçmiş
+                parca = []
+                for sid, (O, XL) in DATA.items():
+                    c, ort, oy, md, c5 = FE[sid][n]
+                    tr = (c >= 3) & (c5 >= 3) & ~np.isnan(O) & pen; tr[AY_BAS[ay_i]:] = False
+                    if tr.any(): parca.append(np.stack([oy[tr], ort[tr], md[tr], O[tr]]))
+                if parca:
+                    Z = np.concatenate(parca, 1)
+                    if Z.shape[1] >= 500: break
+                    if pen is MEVSIM[ay_i]: HAV_YEDEK.append((n, ay_i))
+            if Z is None: continue
             if Z.shape[1] > HAVUZ_MAX: Z = Z[:, rng.choice(Z.shape[1], HAVUZ_MAX, replace=False)]
             gorev.append((n, ay_i, Z[0], Z[1], Z[2], Z[3]))
     del FE
@@ -373,7 +378,7 @@ def ana():
     with ProcessPoolExecutor(ncpu) as ex:
         for k_, f in enumerate(as_completed([ex.submit(is_havuz, g) for g in gorev])):
             n, ay_i, p = f.result(); HAV[(n, ay_i)] = p
-    print(f"  havuz CSG {len(gorev)} kurulum · {(time.time()-t0)/60:.1f} dk", flush=True)
+    print(f"  havuz CSG {len(gorev)} kurulum (mevsim penceresi kısa → bütün geçmiş: {len(HAV_YEDEK)}) · {(time.time()-t0)/60:.1f} dk", flush=True)
 
     A = np.zeros((NM, NL, K)); AY = np.zeros((NM, NL, NAY, 3)); REL = np.zeros((NM, NL, len(REL_THR), NB, 3))
     IST = np.zeros((NS, NM, NL, 2)); ATLA = np.zeros((NL, 4)); t1 = time.time()
@@ -429,6 +434,7 @@ def ana():
     PROB = [m for m in METH if m not in DETERM]
     with open(OUT / "emos_yagis_ozet.txt", "w", encoding="utf-8") as fo:
         fo.write(f"Yağış EMOS (CSG) testi — {NS} istasyon, {time.strftime('%Y-%m-%d %H:%M')}, test Kas 2025 – Eki 2026, TSİ günleri\n")
+        fo.write(f"Havuz CSG: {len(HAV_YEDEK)} / {NL * NAY} öncü × ay kurulumunda mevsim penceresi < 500 satır → bütün geçmiş\n")
         fo.write(f"Model gün toplamı kuralı: {'≥ 12 saat ya da 1/3/6 saatlik damgalarla kapsanan gün (--adimli)' if ADIMLI else '≥ 12 saat dolu'}\n")
         fo.write("Ortak test kümesi: her yöntemin tahmini olan günler. Öncü başına istasyon-gün: dışarıda kalan (genis<200, havuz yok, model<3) ve testte kalıp mevsim yerine genis kullanılan:\n")
         fo.write(pd.DataFrame(ATLA.astype(int), columns=["egitim_genis<200", "mevsim_yedek_genis (testte)", "havuz_yok", "model<3 (8'den ya da 5'ten)"],
