@@ -14,6 +14,11 @@
 //             yas_gun }, hourly: { temp, temp_p10, temp_p90, lead } } — temp: EMOS ortalaması, p10–p90: %80 aralık,
 //             lead: öncü günü. Uygun istasyon yoksa ml = null ve reason. `models` parametresi bu yanıtı etkilemez
 //             (EMOS istasyonun kendi model setini kullanır). Ekranda gösterilmez; bir ay izlenecek.
+//             (7 Ara 2026) yağış EMOS'u da aynı yanıtta: yagis = { status: "golge", method: "csg_havuz", source, coefficients,
+//             daily: { date, lead, model_sayisi, p_0_2, p_1, p_10, p_20, beklenen, q10, q50, q90 } } — TSİ günleri, öncü 0–6;
+//             p_e: günlük toplamın ≥ e mm olma olasılığı, beklenen: beklenen değer (mm), q10–q90: %80 aralık, q50: ortanca.
+//             İstasyon gerekmez (lib/emos-yagis.js, havuz katsayıları); katsayı yoksa yagis = null ve yagis_reason.
+//             Sıcaklık için uygun istasyon yoksa ml = null ve reason, yağış yine verilir.
 //
 // Yanıt (saatler TSİ, "YYYY-MM-DDTHH:mm"):
 //   { v: 1, location: {lat, lon}, days, timezone, generated_at, time: [...],
@@ -30,8 +35,9 @@
 // Uyum seviyeleri: ok (hemfikir) · partial (kısmen) · split (ayrışıyor) · na (karşılaştıracak model yok) ·
 // none (yağış / kar: hiçbir model eşiği aşmıyor — satır gösterilmez).
 
-import { LI_CALC_MODELS, MODELS, defaultActiveModelIds, getForecastDays, getTemperatures, MAX_DAYS } from "../../../lib/forecast";
+import { LI_CALC_MODELS, MODELS, defaultActiveModelIds, getForecastDays, getMlInputs, MAX_DAYS } from "../../../lib/forecast";
 import { EMOS_META, coefficientAgeDays, emosSeries, matchStation, neededModels } from "../../../lib/emos";
+import { YAGIS_META, YAGIS_MODELS, yagisGunluk, yagisKatsayiYasGun } from "../../../lib/emos-yagis";
 import { buildConsensus } from "../../../lib/consensus";
 import { cors } from "../../../lib/apiCors";
 
@@ -100,25 +106,52 @@ function canonicalSearch(c) {
 // (istasyonun model seti), Open-Meteo'nun verdiği rakımla rakım kuralı denetlenir.
 async function mlPart(c) {
   const base = { v: 1, part: "ml", time: [] };
-  if (!EMOS_META.istasyon) return { ...base, ml: null, reason: "katsayılar henüz üretilmedi" };
+  // Sıcaklık: istasyon eşleşmesi gerekir (lib/emos.js)
+  let sicakNeden = null, m0 = null;
   const yas = coefficientAgeDays();
-  if (yas > EMOS_META.kurallar.katsayi_en_cok_gun) return { ...base, ml: null, reason: `katsayılar ${yas} günlük` };
-  const m0 = matchStation(c.lat, c.lon, null);
-  if (!m0.station) return { ...base, ml: null, reason: m0.reason, nearest: m0.nearest || null };
-  const ids = neededModels(m0.station);
-  const t = await getTemperatures(c.lat, c.lon, c.days, ids);
-  const m = matchStation(c.lat, c.lon, t.elevation);
-  if (!m.station) return { ...base, time: t.time, ml: null, reason: m.reason, nearest: m.nearest || null };
-  return {
-    ...base,
-    time: t.time,
-    ml: {
+  if (!EMOS_META.istasyon) sicakNeden = "katsayılar henüz üretilmedi";
+  else if (yas > EMOS_META.kurallar.katsayi_en_cok_gun) sicakNeden = `katsayılar ${yas} günlük`;
+  else {
+    m0 = matchStation(c.lat, c.lon, null);
+    if (!m0.station) sicakNeden = m0.reason;
+  }
+  // Yağış (7 Ara 2026): havuz katsayıları, her noktada (lib/emos-yagis.js)
+  let yagisNeden = null;
+  const yyas = yagisKatsayiYasGun();
+  if (!YAGIS_META.hazir) yagisNeden = "yağış katsayıları henüz üretilmedi";
+  else if (yyas > YAGIS_META.kurallar.katsayi_en_cok_gun) yagisNeden = `yağış katsayıları ${yyas} günlük`;
+  const tempIds = m0?.station ? neededModels(m0.station) : [];
+  const precipIds = yagisNeden ? [] : YAGIS_MODELS;
+  if (!tempIds.length && !precipIds.length) {
+    return { ...base, ml: null, reason: sicakNeden, nearest: m0?.nearest || null, yagis: null, yagis_reason: yagisNeden };
+  }
+  const t = await getMlInputs(c.lat, c.lon, c.days, tempIds, precipIds);
+  let ml = null;
+  if (tempIds.length) {
+    const m = matchStation(c.lat, c.lon, t.elevation);
+    if (!m.station) { sicakNeden = m.reason; m0 = m; }
+    else ml = {
       status: EMOS_META.mod,
       method: m.station.mu_kaynak === "yerel_genis" ? "emos_genis" : "emos",
       station: m.info,
       coefficients: { uretim: EMOS_META.uretim, yas_gun: yas },
       hourly: emosSeries(m.station, t.utcMs, t.temps),
-    },
+    };
+  }
+  const yagis = yagisNeden ? null : {
+    status: YAGIS_META.mod,
+    method: YAGIS_META.yontem,
+    source: YAGIS_META.kaynak,
+    coefficients: { uretim: YAGIS_META.uretim, yas_gun: yyas },
+    daily: yagisGunluk(t.time, t.precips),
+  };
+  return {
+    ...base,
+    time: t.time,
+    ml,
+    ...(ml ? {} : { reason: sicakNeden, nearest: m0?.nearest || null }),
+    yagis,
+    ...(yagis ? {} : { yagis_reason: yagisNeden }),
   };
 }
 
@@ -156,7 +189,7 @@ export default async function handler(req, res) {
         models: g.models.map((m) => ({ id: m.id, calculated: m.calculated, hourly: { lifted_index: m.series.map((s) => s.lifted_index ?? null) } })),
       });
     }
-    // part=ml (5 Ara, gölge mod): sıcaklık EMOS'u
+    // part=ml (5 Ara, gölge mod): sıcaklık EMOS'u + (7 Ara) yağış EMOS'u
     if (c.part === "ml") {
       res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=21600");
       return res.status(200).json(await mlPart(c));
