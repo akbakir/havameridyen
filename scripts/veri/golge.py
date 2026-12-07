@@ -285,7 +285,9 @@ def main_yagis(cik):
     M = K["modeller"]; NL = K.get("oncu_gun", 7); minsaat = K.get("kurallar", {}).get("gun_min_saat", 12)
     st = istasyonlar()
     son = bugun_utc() - timedelta(days=2)
-    bas = max(date.fromisoformat(K["uretim"]), son - timedelta(days=14))
+    # katsayıların görmediği ilk gün: eğitimdeki son gözlemin ertesi (yoksa üretim günü); en çok 14 gün geriye
+    ilk = date.fromisoformat(K["son_gozlem"]) + timedelta(days=1) if K.get("son_gozlem") else date.fromisoformat(K["uretim"])
+    bas = max(ilk, son - timedelta(days=14))
     csvp = cik / "saglik" / "golge_yagis.csv"
     yapilan = {(r["tarih"], r["katsayi"]) for r in csv.DictReader(open(csvp, encoding="utf-8"))} if csvp.exists() else set()
     yeni = []
