@@ -144,7 +144,7 @@ def ana():
                 o = O[te]
                 tr = ok.copy(); tr[a0:] = False; ayk = tr & (DMONTH == DMONTH[a0])
                 ref = O[ayk] if ayk.sum() >= 20 else O[tr]
-                Pk = [np.mean(ref >= t) if ref.size else np.nan for t in ESIK]
+                Pk = [np.mean(ref >= t) if ref.size >= 20 else np.nan for t in ESIK]
                 R = {}
                 f = site5[te]
                 R["site5"] = (np.abs(f - o), f, np.full(o.size, np.nan), [(f >= t).astype(float) for t in ESIK], f)
@@ -163,8 +163,9 @@ def ana():
                 for j, y in enumerate(YON):
                     cr, ev, tut, pr, med = R[y]
                     row = [o.size, cr.sum(), o.sum(), ev.sum(), np.nansum(tut), np.abs(med - o).sum()]
-                    for ti, t in enumerate(ESIK):
-                        yo = (o >= t).astype(float); row += [np.sum((pr[ti] - yo) ** 2), np.sum((Pk[ti] - yo) ** 2)]
+                    for ti, t in enumerate(ESIK):                     # geçmişi yoksa iklim yok → bu istasyon-ay Brier'e girmez
+                        yo = (o >= t).astype(float)
+                        row += [0.0, 0.0] if np.isnan(Pk[ti]) else [np.sum((pr[ti] - yo) ** 2), np.sum((Pk[ti] - yo) ** 2)]
                     for gg in (0, g): A[gg, j, n] += row
                     if n == 1: AI.setdefault(sid, np.zeros((len(YON), 2)))[j] += [o.size, cr.sum()]
     # ---- çıktılar ----
