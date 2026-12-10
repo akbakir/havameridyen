@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ortak import arg, bugun_utc, cikis, durum_yaz, getir, istasyonlar  # noqa: E402
+from ortak import arg, bugun_utc, cikis, durum_yaz, getir, istasyonlar, kullanim_say, yanit_sayisi  # noqa: E402
 
 MODELLER = ["ecmwf_ifs", "gfs_seamless", "icon_seamless", "ukmo_seamless", "meteofrance_seamless",
             "gem_seamless", "jma_gsm", "ecmwf_aifs025_single"]
@@ -95,20 +95,25 @@ def main():
     tablolar, hata = [], []
     t0 = time.time()
     kalan = []
-    for i, s in enumerate(st, 1):
-        if (time.time() - t0) / 60 > sure:
-            kalan = [x["id"] for x in st[i - 1:]]
-            print(f"  Süre bütçesi ({sure:.0f} dk) doldu: {len(kalan)} istasyon ertesi çalıştırmaya kaldı.", flush=True)
-            break
-        try:
-            js = json.loads(getir(url(s, degler, bas, son)))
-            df = cevir(s, js, degler)
-            tablolar.append(df)
-            print(f"  [{i}/{len(st)}] {s['id']:7s} dolu %{100 * doluluk(df, degler):.0f}", flush=True)
-        except Exception as e:
-            hata.append(s["id"])
-            print(f"  [{i}/{len(st)}] {s['id']:7s} HATA {str(e)[:150]}", flush=True)
-        time.sleep(bekle)
+    tur = f"prev_{grup}" + ("" if parca is None else f"_p{parca}")
+    try:
+        for i, s in enumerate(st, 1):
+            if (time.time() - t0) / 60 > sure:
+                kalan = [x["id"] for x in st[i - 1:]]
+                print(f"  Süre bütçesi ({sure:.0f} dk) doldu: {len(kalan)} istasyon ertesi çalıştırmaya kaldı.", flush=True)
+                break
+            try:
+                js = json.loads(getir(url(s, degler, bas, son)))
+                df = cevir(s, js, degler)
+                tablolar.append(df)
+                print(f"  [{i}/{len(st)}] {s['id']:7s} dolu %{100 * doluluk(df, degler):.0f}", flush=True)
+            except Exception as e:
+                hata.append(s["id"])
+                print(f"  [{i}/{len(st)}] {s['id']:7s} HATA {str(e)[:150]}", flush=True)
+            time.sleep(bekle)
+    finally:                                                    # yarıda kesilse de harcanan kota sayılsın
+        n = yanit_sayisi()
+        kullanim_say(tur, w * n, n)
     if not tablolar:
         durum_yaz(cik, f"prev_{grup}", {"basarili": 0, "hata": len(hata)})
         sys.exit("Hiç veri alınamadı.")

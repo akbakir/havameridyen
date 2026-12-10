@@ -37,6 +37,32 @@ def cikis():
 
 
 _OTURUM = None
+_YANIT = [0]                                                    # getir() ile alınan, 429 olmayan yanıt sayısı
+
+
+def yanit_sayisi():
+    return _YANIT[0]
+
+
+def kullanim_say(tur, agirlik, istek):
+    """Open-Meteo kullanımını sitenin sayacına (Upstash Redis) ekler (10 Ara 2026, Ali Kemal). Vercel sunucusunun
+    sayacından ayrı anahtarlara yazılır (om:gh:<gün>, om:ghreq:<gün>): ücretsiz katman sınırı IP başınadır, GitHub
+    çalıştırıcısının IP'si Vercel'inkinden farklıdır. KV_REST_API_URL / KV_REST_API_TOKEN yoksa sessizce atlanır;
+    sayaç hatası toplamayı asla bozmaz."""
+    url = os.environ.get("KV_REST_API_URL") or os.environ.get("UPSTASH_REDIS_REST_URL")
+    tok = os.environ.get("KV_REST_API_TOKEN") or os.environ.get("UPSTASH_REDIS_REST_TOKEN")
+    if not url or not tok or istek <= 0:
+        return
+    gun = (datetime.now(timezone.utc) + timedelta(hours=3)).strftime("%Y-%m-%d")   # TSİ günü, site sayacıyla aynı
+    k1, k2 = f"om:gh:{gun}", f"om:ghreq:{gun}"
+    komut = [["HINCRBYFLOAT", k1, tur, str(round(agirlik, 2))], ["INCRBY", k2, str(int(istek))],
+             ["EXPIRE", k1, str(40 * 86400)], ["EXPIRE", k2, str(40 * 86400)]]
+    try:
+        import requests
+        r = requests.post(url.rstrip("/") + "/pipeline", json=komut, headers={"Authorization": f"Bearer {tok}"}, timeout=15)
+        print(f"  Kullanım sayacı: {tur} +{agirlik:,.0f} çağrı, {istek} istek ({r.status_code})", flush=True)
+    except Exception as e:
+        print(f"  Kullanım sayacı yazılamadı: {type(e).__name__}", flush=True)
 
 
 def _oturum():
@@ -57,6 +83,8 @@ def getir(url, deneme=5, zaman=120, ilk_bekleme=10):
     for d in range(deneme):
         try:
             r = _oturum().get(url, timeout=(15, zaman))
+            if r.status_code != 429:
+                _YANIT[0] += 1                                  # sunucunun işlediği istek (kota sayacı için)
             if r.status_code == 200:
                 return r.content
             son = RuntimeError(f"HTTP {r.status_code}: {r.text[:150]}")
