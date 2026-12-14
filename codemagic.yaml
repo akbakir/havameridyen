@@ -1,0 +1,61 @@
+# havameridyen iOS derlemesi (14 Ara 2026): Codemagic bulut Mac'inde apps/mobile'dan imzalı IPA üretir ve App Store
+# Connect'e (TestFlight) yükler. Mac gerekmez. Ayrıntı: "havameridyen — iOS yol haritası" belgesi.
+#
+# Codemagic'te bir kez yapılacaklar (Ali Kemal):
+#   1. Kişisel hesap (Team değil: 500 ücretsiz macOS dakikası yalnız kişisel hesapta) → GitHub'dan akbakir/havameridyen.
+#   2. Ayarlar → Integrations → Developer Portal: App Store Connect API anahtarı (App Manager yetkili, .p8 dosyası)
+#      adı tam olarak "havameridyen-asc" olacak (aşağıdaki integrations satırı bu adı arar).
+#   3. App Store Connect'te com.havameridyen.app kaydı açılmış olmalı.
+# Sertifika ve profil Codemagic tarafından anahtarla otomatik oluşturulur (ios_signing → xcode-project use-profiles).
+# Derleme numarası Codemagic'in BUILD_NUMBER'ıdır (her derlemede bir artar); sürüm adı Xcode projesindeki MARKETING_VERSION.
+
+workflows:
+  ios-testflight:
+    name: iOS → TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    integrations:
+      app_store_connect: havameridyen-asc
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.havameridyen.app
+      node: 22
+      xcode: latest
+      vars:
+        MOBILE_DIR: apps/mobile
+        XCODE_PROJECT: apps/mobile/ios/App/App.xcodeproj
+        XCODE_SCHEME: App
+    cache:
+      cache_paths:
+        - $HOME/.npm
+    scripts:
+      - name: Web paketi
+        script: |
+          cd "$MOBILE_DIR"
+          npm ci
+          npm run build
+      - name: Capacitor iOS eşitleme
+        script: |
+          cd "$MOBILE_DIR"
+          npx cap sync ios
+      - name: İmza profilleri
+        script: xcode-project use-profiles
+      - name: Derleme numarası
+        script: |
+          cd "$MOBILE_DIR/ios/App"
+          agvtool new-version -all "$BUILD_NUMBER"
+      - name: IPA derlemesi
+        script: |
+          xcode-project build-ipa \
+            --project "$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        # Dahili test (kendi iPhone'umuz) Apple incelemesi istemez; dış test grubuna açılınca true yapılır.
+        submit_to_testflight: false
+        submit_to_app_store: false

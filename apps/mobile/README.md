@@ -34,3 +34,17 @@ npm run android            # derler (dist), android/'a kopyalar, Android Studio'
 Android Studio'da ilk açılışta Gradle eşitlemesi birkaç dakika sürer. Sonra üstteki cihaz listesinden emülatörü (Device Manager → Pixel, API 36) ya da USB hata ayıklaması açık telefonu seçip ▶ Run. Uygulama veriyi `https://www.havameridyen.com/api/v1` üzerinden alır.
 
 Web kodunda her değişiklikten sonra yine `npm run android` (ya da Android Studio açıksa `npx cap sync android` ve ▶ Run).
+
+## iOS (Mac gerekmez — Codemagic + TestFlight)
+
+iOS projesi `ios/` klasöründe (Capacitor 8, Swift Package Manager, iOS 15+, yalnız iPhone, dikey). Derleme bilgisayarda
+değil Codemagic'in bulut Mac'inde yapılır; ayarlar deponun kökündeki `codemagic.yaml`'da.
+
+- Web kodu değişince yerelde bir şey yapmak gerekmez: Codemagic her derlemede `npm ci`, `vite build`, `cap sync ios` çalıştırır.
+- Derleme: Codemagic → havameridyen → **iOS → TestFlight** → Start new build. Bitince App Store Connect işler (10–30 dk),
+  iPhone'daki TestFlight uygulamasında güncelleme görünür.
+- Konum izni metni `ios/App/App/Info.plist` içindeki `NSLocationWhenInUseUsageDescription`.
+- İkon ve açılış görseli Android vektörlerinden üretilir: `python3 scripts/gen_ios_assets.py` (rsvg-convert + Pillow).
+- Sürüm adı `ios/App/App.xcodeproj` içindeki `MARKETING_VERSION` (Android `versionName` ile aynı tutulur);
+  derleme numarasını Codemagic verir.
+- Widget'lar (WidgetKit) v1.1'de; `src/widget.js` iOS'ta hiçbir şey yapmaz.
