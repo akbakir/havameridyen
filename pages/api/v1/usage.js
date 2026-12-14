@@ -38,7 +38,7 @@ function html(s, key, top) {
     s.topToday
       .map(
         (t, i) =>
-          `<tr><td class="n">${i + 1}</td><td>${esc(ad(t.near))}</td><td class="k">${esc(t.place)}</td><td class="n k">${t.near ? `${tr(t.near.km)} km` : ""}</td><td class="n">${tr(t.requests)}</td></tr>`
+          `<tr><td class="n">${i + 1}</td><td class="n">${tr(t.requests)}</td><td>${esc(ad(t.near))}</td><td class="k">${esc(t.place)}</td><td class="n k">${t.near ? `${tr(t.near.km)} km` : ""}</td></tr>`
       )
       .join("") || `<tr><td colspan="5">henüz yok</td></tr>`;
   const opts = [...TOP_CHOICES, TOP_ALL]
@@ -50,7 +50,7 @@ body{font:14px/1.45 system-ui,Arial,sans-serif;margin:0;padding:16px;background:
 h1{font-size:18px;margin:0 0 4px}.sub{color:#5a6b66;margin:0 0 14px;font-size:12px}
 .cards{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.card{background:#fff;border:1px solid #d9e0dc;border-radius:12px;padding:10px 14px;min-width:150px}
 .card b{display:block;font-size:22px}.ok{color:#1F7A52}.amb{color:#B07413}.red{color:#B3261E}
-h2{font-size:15px;margin:22px 0 6px}select{font:inherit;padding:2px 4px}table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;font-size:12.5px}
+h2{font-size:15px;margin:22px 0 6px}table.dar{width:auto}table.dar td,table.dar th{white-space:nowrap;padding-left:8px;padding-right:8px}select{font:inherit;padding:2px 4px}table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;font-size:12.5px}
 th,td{padding:6px 8px;border-bottom:1px solid #eef1ef;text-align:left;white-space:nowrap}th{background:#168BA0;color:#fff;font-weight:600}
 .n{text-align:right;font-variant-numeric:tabular-nums}.g{width:30%}.b{display:block;height:8px;border-radius:4px;background:#168BA0}.k{color:#5a6b66;font-size:11px}
 .wrap{overflow-x:auto}.gh{color:#6A4C93}.gb{background:#8E6CC0}.ghk{color:#6A4C93}th.ghh{background:#6A4C93}ul{margin:6px 0 0;padding-left:18px}</style></head><body>
@@ -62,7 +62,7 @@ th,td{padding:6px 8px;border-bottom:1px solid #eef1ef;text-align:left;white-spac
 <div class="wrap"><table><thead><tr><th>Gün</th><th>Site çağrı</th><th>İstek</th><th>Günlük sınır</th><th></th><th class="ghh">GitHub çağrı</th><th class="ghh">İstek</th><th class="ghh"></th><th>Tür</th></tr></thead><tbody>${rows}</tbody></table></div>
 <h2 id="konumlar">Bugün en çok istenen konumlar</h2>
 <form method="get" action="#konumlar" class="sub"><input type="hidden" name="key" value="${esc(key)}"><select name="top" onchange="this.form.submit()">${opts}</select> · bugün ${tr(s.placeCount)} ayrı konum<noscript> <button>Göster</button></noscript></form>
-<div class="wrap"><table><thead><tr><th>#</th><th>Yerleşim (en yakın)</th><th>Konum</th><th>Uzaklık</th><th>İstek</th></tr></thead><tbody>${places}</tbody></table></div>
+<div class="wrap"><table class="dar"><thead><tr><th>#</th><th>İstek</th><th>Yerleşim (en yakın)</th><th>Konum</th><th>Uzaklık</th></tr></thead><tbody>${places}</tbody></table></div>
 <p class="k">Yerleşim adı: konuma en yakın, nüfusu 1.000'i aşan yerleşim (GeoNames, CC BY 4.0). 15 km'den uzaksa "yakını" yazılır.</p></body></html>`;
 }
 
