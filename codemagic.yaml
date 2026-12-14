@@ -10,6 +10,40 @@
 # Derleme numarası Codemagic'in BUILD_NUMBER'ıdır (her derlemede bir artar); sürüm adı Xcode projesindeki MARKETING_VERSION.
 
 workflows:
+  # Apple hesabı gerekmez: imzasız simülatör derlemesi. iOS projesinin bulut Mac'te derlendiğini doğrular
+  # (Apple Developer üyeliği etkinleşmeden önce ilk deneme). Çıktı: App.app (simülatör), TestFlight'a gitmez.
+  ios-deneme:
+    name: iOS deneme (imzasız, simülatör)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      node: 22
+      xcode: latest
+      vars:
+        MOBILE_DIR: apps/mobile
+    cache:
+      cache_paths:
+        - $HOME/.npm
+    scripts:
+      - name: Web paketi
+        script: |
+          cd "$MOBILE_DIR"
+          npm ci
+          npm run build
+      - name: Capacitor iOS eşitleme
+        script: |
+          cd "$MOBILE_DIR"
+          npx cap sync ios
+      - name: Simülatör derlemesi (imzasız)
+        script: |
+          cd "$MOBILE_DIR/ios/App"
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$CM_BUILD_DIR/dd" CODE_SIGNING_ALLOWED=NO build | tail -40
+          ls -la "$CM_BUILD_DIR/dd/Build/Products/Debug-iphonesimulator/"
+    artifacts:
+      - dd/Build/Products/Debug-iphonesimulator/*.app
+
   ios-testflight:
     name: iOS → TestFlight
     instance_type: mac_mini_m2
