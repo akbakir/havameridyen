@@ -38,7 +38,7 @@ function html(s, key, top) {
     s.topToday
       .map(
         (t, i) =>
-          `<tr><td class="n">${i + 1}</td><td class="n">${tr(t.requests)}</td><td>${esc(ad(t.near))}</td><td class="k">${esc(t.place)}</td><td class="n k">${t.near ? `${tr(t.near.km)} km` : ""}</td></tr>`
+          `<tr><td class="n">${i + 1}</td><td>${esc(ad(t.near))}</td><td class="n">${tr(t.requests)}</td><td class="k">${esc(t.place)}</td><td class="n k">${t.near ? `${tr(t.near.km)} km` : ""}</td></tr>`
       )
       .join("") || `<tr><td colspan="5">henüz yok</td></tr>`;
   const opts = [...TOP_CHOICES, TOP_ALL]
@@ -62,7 +62,7 @@ th,td{padding:6px 8px;border-bottom:1px solid #eef1ef;text-align:left;white-spac
 <div class="wrap"><table><thead><tr><th>Gün</th><th>Site çağrı</th><th>İstek</th><th>Günlük sınır</th><th></th><th class="ghh">GitHub çağrı</th><th class="ghh">İstek</th><th class="ghh"></th><th>Tür</th></tr></thead><tbody>${rows}</tbody></table></div>
 <h2 id="konumlar">Bugün en çok istenen konumlar</h2>
 <form method="get" action="#konumlar" class="sub"><input type="hidden" name="key" value="${esc(key)}"><select name="top" onchange="this.form.submit()">${opts}</select> · bugün ${tr(s.placeCount)} ayrı konum<noscript> <button>Göster</button></noscript></form>
-<div class="wrap"><table class="dar"><thead><tr><th>#</th><th>İstek</th><th>Yerleşim (en yakın)</th><th>Konum</th><th>Uzaklık</th></tr></thead><tbody>${places}</tbody></table></div>
+<div class="wrap"><table class="dar"><thead><tr><th>#</th><th>Yerleşim (en yakın)</th><th>İstek</th><th>Konum</th><th>Uzaklık</th></tr></thead><tbody>${places}</tbody></table></div>
 <p class="k">Yerleşim adı: konuma en yakın, nüfusu 1.000'i aşan yerleşim (GeoNames, CC BY 4.0). 15 km'den uzaksa "yakını" yazılır.</p></body></html>`;
 }
 
