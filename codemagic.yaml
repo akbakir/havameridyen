@@ -36,6 +36,7 @@ workflows:
           npx cap sync ios
       - name: Simülatör derlemesi (imzasız)
         script: |
+          set -o pipefail
           cd "$MOBILE_DIR/ios/App"
           xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
