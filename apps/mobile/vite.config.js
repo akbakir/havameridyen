@@ -12,7 +12,8 @@ const API_TARGET = process.env.API_TARGET || "http://localhost:3000";
 
 export default defineConfig({
   plugins: [react()],
-  resolve: { alias: { "@lib": root("../../lib") } },
+  // @upstash/redis: lib/forecast.js → lib/usage.js zinciriyle gelen sunucu paketi; mobilde yer tutucu (src/stubs).
+  resolve: { alias: { "@lib": root("../../lib"), "@upstash/redis": root("src/stubs/upstash-redis.js") } },
   server: {
     fs: { allow: [root("../..")] },
     proxy: { "/api": { target: API_TARGET, changeOrigin: true } },
