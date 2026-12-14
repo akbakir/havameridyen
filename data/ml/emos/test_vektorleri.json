@@ -2,54 +2,54 @@
  {
   "istasyon": "LTAC",
   "oncu": 4,
-  "saat_utc": 10,
+  "saat_utc": 9,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 11.7,
-   "gfs_seamless": 11.3,
-   "icon_seamless": 10.6,
-   "ukmo_seamless": 9.6,
-   "gem_seamless": 10.1,
-   "jma_gsm": 7.7,
-   "ecmwf_aifs025_single": 9.1
+   "ecmwf_ifs": 6.6,
+   "gfs_seamless": 7.3,
+   "icon_seamless": 2.9,
+   "ukmo_seamless": 4.1,
+   "gem_seamless": 3.2,
+   "jma_gsm": 5.9,
+   "ecmwf_aifs025_single": 2.1
   },
-  "mu": 10.4983,
-  "sg": 1.4877
+  "mu": 2.8361,
+  "sg": 1.4908
  },
  {
   "istasyon": "LTAC",
   "oncu": 6,
-  "saat_utc": 3,
+  "saat_utc": 19,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -3.1,
-   "gfs_seamless": 2.2,
-   "icon_seamless": 0.5,
-   "ukmo_seamless": -1.8,
-   "gem_seamless": -9.4,
-   "jma_gsm": 0.6,
-   "ecmwf_aifs025_single": -3.7
+   "ecmwf_ifs": 3.5,
+   "gfs_seamless": 8.3,
+   "icon_seamless": 4.1,
+   "ukmo_seamless": 5.6,
+   "gem_seamless": 0.6,
+   "jma_gsm": 7.4,
+   "ecmwf_aifs025_single": 4.4
   },
-  "mu": -3.2309,
-  "sg": 2.2371
+  "mu": 5.2092,
+  "sg": 1.7834
  },
  {
   "istasyon": "LTAF",
   "oncu": 0,
-  "saat_utc": 9,
+  "saat_utc": 10,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 21.3,
-   "gfs_seamless": 21.7,
-   "icon_seamless": 21.7,
-   "ukmo_seamless": 20.4,
-   "meteofrance_seamless": 20.8,
-   "gem_seamless": 20.3,
-   "jma_gsm": 20.8,
-   "ecmwf_aifs025_single": 21.6
+   "ecmwf_ifs": 20.0,
+   "gfs_seamless": 19.7,
+   "icon_seamless": 19.7,
+   "ukmo_seamless": 20.2,
+   "meteofrance_seamless": 19.2,
+   "gem_seamless": 18.1,
+   "jma_gsm": 19.0,
+   "ecmwf_aifs025_single": 20.7
   },
-  "mu": 22.272,
-  "sg": 0.7576
+  "mu": 20.6675,
+  "sg": 0.9402
  },
  {
   "istasyon": "LTAI",
@@ -57,176 +57,176 @@
   "saat_utc": 23,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 7.9,
-   "gfs_seamless": 10.7,
-   "icon_seamless": 9.9,
-   "ukmo_seamless": 6.5,
-   "meteofrance_seamless": 6.5,
-   "gem_seamless": 5.9,
-   "jma_gsm": 5.6,
-   "ecmwf_aifs025_single": 8.1
+   "ecmwf_ifs": 12.6,
+   "gfs_seamless": 15.3,
+   "icon_seamless": 13.9,
+   "ukmo_seamless": 13.2,
+   "meteofrance_seamless": 14.2,
+   "gem_seamless": 13.6,
+   "jma_gsm": 13.7,
+   "ecmwf_aifs025_single": 12.2
   },
-  "mu": 8.7855,
-  "sg": 1.1507
+  "mu": 13.9346,
+  "sg": 1.0621
  },
  {
   "istasyon": "LTAJ",
-  "oncu": 0,
-  "saat_utc": 23,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 5.3,
-   "gfs_seamless": 7.3,
-   "icon_seamless": 4.6,
-   "ukmo_seamless": 4.7,
-   "meteofrance_seamless": 5.3,
-   "gem_seamless": 3.5,
-   "jma_gsm": 6.9,
-   "ecmwf_aifs025_single": 5.3
-  },
-  "mu": 3.8144,
-  "sg": 1.0353
- },
- {
-  "istasyon": "LTAJ",
-  "oncu": 5,
-  "saat_utc": 20,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": 8.8,
-   "gfs_seamless": 9.2,
-   "icon_seamless": 10.6,
-   "ukmo_seamless": 10.3,
-   "gem_seamless": 8.6,
-   "jma_gsm": 12.2,
-   "ecmwf_aifs025_single": 10.1
-  },
-  "mu": 10.2232,
-  "sg": 1.6045
- },
- {
-  "istasyon": "LTAL",
   "oncu": 0,
   "saat_utc": 14,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 15.1,
-   "gfs_seamless": 13.8,
-   "icon_seamless": 14.9,
-   "ukmo_seamless": 13.3,
-   "meteofrance_seamless": 14.5,
-   "gem_seamless": 14.3,
-   "jma_gsm": 15.2,
-   "ecmwf_aifs025_single": 13.4
+   "ecmwf_ifs": 12.1,
+   "gfs_seamless": 11.8,
+   "icon_seamless": 13.7,
+   "ukmo_seamless": 12.3,
+   "meteofrance_seamless": 13.6,
+   "gem_seamless": 12.8,
+   "jma_gsm": 15.1,
+   "ecmwf_aifs025_single": 14.0
   },
-  "mu": 14.0945,
-  "sg": 0.9816
+  "mu": 13.2959,
+  "sg": 1.0209
+ },
+ {
+  "istasyon": "LTAJ",
+  "oncu": 5,
+  "saat_utc": 14,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 7.9,
+   "gfs_seamless": 9.2,
+   "icon_seamless": 7.5,
+   "ukmo_seamless": 7.9,
+   "gem_seamless": 4.0,
+   "jma_gsm": 10.4,
+   "ecmwf_aifs025_single": 9.6
+  },
+  "mu": 8.1422,
+  "sg": 2.0001
+ },
+ {
+  "istasyon": "LTAL",
+  "oncu": 0,
+  "saat_utc": 20,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 11.0,
+   "gfs_seamless": 10.5,
+   "icon_seamless": 12.3,
+   "ukmo_seamless": 10.6,
+   "meteofrance_seamless": 10.0,
+   "gem_seamless": 11.7,
+   "jma_gsm": 10.2,
+   "ecmwf_aifs025_single": 9.6
+  },
+  "mu": 11.2185,
+  "sg": 1.1195
  },
  {
   "istasyon": "LTAL",
   "oncu": 6,
-  "saat_utc": 1,
+  "saat_utc": 13,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 1.7,
-   "gfs_seamless": 4.3,
-   "icon_seamless": 4.6,
-   "ukmo_seamless": 2.1,
-   "gem_seamless": 0.8,
-   "jma_gsm": 0.3,
-   "ecmwf_aifs025_single": 1.8
+   "ecmwf_ifs": -0.6,
+   "gfs_seamless": 0.3,
+   "icon_seamless": -0.2,
+   "ukmo_seamless": -0.7,
+   "gem_seamless": -1.4,
+   "jma_gsm": 4.5,
+   "ecmwf_aifs025_single": -2.8
   },
-  "mu": 3.7986,
-  "sg": 1.9118
+  "mu": 1.0684,
+  "sg": 1.8918
  },
  {
   "istasyon": "LTAP",
   "oncu": 2,
-  "saat_utc": 0,
+  "saat_utc": 5,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 3.7,
-   "gfs_seamless": 3.5,
-   "icon_seamless": 4.8,
-   "ukmo_seamless": 3.8,
-   "meteofrance_seamless": 4.2,
-   "gem_seamless": 3.8,
-   "jma_gsm": 3.2,
-   "ecmwf_aifs025_single": 2.8
+   "ecmwf_ifs": 0.8,
+   "gfs_seamless": 3.0,
+   "icon_seamless": 0.6,
+   "ukmo_seamless": 2.8,
+   "meteofrance_seamless": 0.7,
+   "gem_seamless": -6.3,
+   "jma_gsm": 4.2,
+   "ecmwf_aifs025_single": 0.2
   },
-  "mu": 4.3103,
-  "sg": 1.8361
+  "mu": -0.4197,
+  "sg": 1.7725
  },
  {
   "istasyon": "LTAP",
   "oncu": 3,
-  "saat_utc": 22,
+  "saat_utc": 11,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 2.8,
-   "gfs_seamless": 0.9,
-   "icon_seamless": 2.1,
-   "ukmo_seamless": 2.1,
-   "meteofrance_seamless": 1.0,
-   "gem_seamless": -1.9,
-   "jma_gsm": 2.7,
-   "ecmwf_aifs025_single": 2.8
+   "ecmwf_ifs": 1.0,
+   "gfs_seamless": 0.4,
+   "icon_seamless": 4.9,
+   "ukmo_seamless": 4.2,
+   "meteofrance_seamless": 3.5,
+   "gem_seamless": 2.2,
+   "jma_gsm": 3.8,
+   "ecmwf_aifs025_single": 2.9
   },
-  "mu": 3.1957,
-  "sg": 1.546
+  "mu": 4.0309,
+  "sg": 1.9527
  },
  {
   "istasyon": "LTAS",
   "oncu": 3,
-  "saat_utc": 14,
+  "saat_utc": 17,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 13.2,
-   "gfs_seamless": 13.9,
-   "icon_seamless": 13.9,
-   "ukmo_seamless": 12.6,
-   "meteofrance_seamless": 13.3,
-   "gem_seamless": 14.3,
-   "jma_gsm": 15.0,
-   "ecmwf_aifs025_single": 14.1
+   "ecmwf_ifs": 14.1,
+   "gfs_seamless": 15.0,
+   "icon_seamless": 14.9,
+   "ukmo_seamless": 16.2,
+   "meteofrance_seamless": 14.8,
+   "gem_seamless": 15.6,
+   "jma_gsm": 16.6,
+   "ecmwf_aifs025_single": 16.3
   },
-  "mu": 14.0085,
-  "sg": 1.0324
+  "mu": 15.214,
+  "sg": 1.0644
  },
  {
   "istasyon": "LTAW",
   "oncu": 5,
-  "saat_utc": 1,
+  "saat_utc": 22,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 2.2,
-   "gfs_seamless": 1.5,
-   "icon_seamless": 2.8,
-   "ukmo_seamless": 2.4,
-   "gem_seamless": 0.5,
-   "jma_gsm": 1.3,
-   "ecmwf_aifs025_single": 1.3
+   "ecmwf_ifs": -0.4,
+   "gfs_seamless": 1.9,
+   "icon_seamless": 0.8,
+   "ukmo_seamless": 1.7,
+   "gem_seamless": -1.3,
+   "jma_gsm": 2.0,
+   "ecmwf_aifs025_single": 2.3
   },
-  "mu": 2.0279,
-  "sg": 2.0351
+  "mu": 1.8459,
+  "sg": 2.0128
  },
  {
   "istasyon": "LTAZ",
   "oncu": 2,
-  "saat_utc": 1,
+  "saat_utc": 9,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 0.8,
-   "gfs_seamless": 6.9,
-   "icon_seamless": 2.3,
-   "ukmo_seamless": 0.2,
-   "meteofrance_seamless": 4.8,
-   "gem_seamless": -1.4,
-   "jma_gsm": 5.4,
-   "ecmwf_aifs025_single": 2.0
+   "ecmwf_ifs": 11.1,
+   "gfs_seamless": 10.3,
+   "icon_seamless": 10.7,
+   "ukmo_seamless": 8.1,
+   "meteofrance_seamless": 11.5,
+   "gem_seamless": 11.4,
+   "jma_gsm": 11.3,
+   "ecmwf_aifs025_single": 10.0
   },
-  "mu": 0.8844,
-  "sg": 1.5583
+  "mu": 11.6572,
+  "sg": 1.4691
  },
  {
   "istasyon": "LTAZ",
@@ -234,613 +234,613 @@
   "saat_utc": 17,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 2.9,
-   "gfs_seamless": 5.0,
-   "icon_seamless": 2.1,
-   "ukmo_seamless": 1.2,
-   "gem_seamless": 1.6,
-   "jma_gsm": 3.6,
-   "ecmwf_aifs025_single": 3.2
+   "ecmwf_ifs": -5.9,
+   "gfs_seamless": -6.4,
+   "icon_seamless": -1.5,
+   "ukmo_seamless": -7.8,
+   "gem_seamless": -7.4,
+   "jma_gsm": -1.2,
+   "ecmwf_aifs025_single": -1.9
   },
-  "mu": 3.3555,
-  "sg": 1.5941
+  "mu": -0.3764,
+  "sg": 1.9198
  },
  {
   "istasyon": "LTBA",
   "oncu": 2,
-  "saat_utc": 16,
+  "saat_utc": 13,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 4.9,
-   "gfs_seamless": 7.6,
-   "icon_seamless": 5.7,
-   "ukmo_seamless": 5.6,
-   "meteofrance_seamless": 5.5,
-   "gem_seamless": 4.7,
-   "jma_gsm": 6.8,
-   "ecmwf_aifs025_single": 6.4
+   "ecmwf_ifs": 7.0,
+   "gfs_seamless": 10.8,
+   "icon_seamless": 7.5,
+   "ukmo_seamless": 12.8,
+   "meteofrance_seamless": 7.2,
+   "gem_seamless": 13.2,
+   "jma_gsm": 11.7,
+   "ecmwf_aifs025_single": 10.9
   },
-  "mu": 5.3426,
-  "sg": 0.9053
+  "mu": 9.2602,
+  "sg": 2.0247
  },
  {
   "istasyon": "LTBA",
   "oncu": 5,
-  "saat_utc": 19,
+  "saat_utc": 21,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 8.0,
-   "gfs_seamless": 8.5,
-   "icon_seamless": 8.4,
-   "ukmo_seamless": 8.3,
-   "gem_seamless": 5.1,
-   "jma_gsm": 9.2,
-   "ecmwf_aifs025_single": 8.1
+   "ecmwf_ifs": 8.7,
+   "gfs_seamless": 5.7,
+   "icon_seamless": 9.0,
+   "ukmo_seamless": 7.1,
+   "gem_seamless": -3.4,
+   "jma_gsm": 4.5,
+   "ecmwf_aifs025_single": 7.1
   },
-  "mu": 7.0419,
-  "sg": 1.0345
+  "mu": 6.4778,
+  "sg": 2.694
  },
  {
   "istasyon": "LTBA",
   "oncu": 6,
-  "saat_utc": 4,
+  "saat_utc": 12,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 3.0,
-   "gfs_seamless": 3.9,
-   "icon_seamless": 4.3,
-   "ukmo_seamless": 5.9,
-   "gem_seamless": 3.2,
-   "jma_gsm": 5.5,
-   "ecmwf_aifs025_single": 6.1
+   "ecmwf_ifs": 1.9,
+   "gfs_seamless": 3.4,
+   "icon_seamless": 3.1,
+   "ukmo_seamless": 3.1,
+   "gem_seamless": 1.6,
+   "jma_gsm": 4.6,
+   "ecmwf_aifs025_single": 3.7
   },
-  "mu": 4.4321,
-  "sg": 1.3376
+  "mu": 2.7498,
+  "sg": 1.2914
  },
  {
   "istasyon": "LTBH",
   "oncu": 1,
-  "saat_utc": 2,
+  "saat_utc": 11,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 15.5,
-   "gfs_seamless": 15.2,
-   "icon_seamless": 15.9,
-   "ukmo_seamless": 15.4,
-   "meteofrance_seamless": 16.1,
-   "gem_seamless": 16.3,
-   "jma_gsm": 15.9,
-   "ecmwf_aifs025_single": 15.6
+   "ecmwf_ifs": 10.2,
+   "gfs_seamless": 10.7,
+   "icon_seamless": 9.4,
+   "ukmo_seamless": 9.1,
+   "meteofrance_seamless": 11.2,
+   "gem_seamless": 8.4,
+   "jma_gsm": 11.1,
+   "ecmwf_aifs025_single": 9.4
   },
-  "mu": 15.3768,
-  "sg": 0.9954
+  "mu": 8.2593,
+  "sg": 1.1372
  },
  {
   "istasyon": "LTBH",
   "oncu": 2,
-  "saat_utc": 20,
+  "saat_utc": 11,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 1.2,
-   "gfs_seamless": 0.9,
-   "icon_seamless": 1.4,
-   "ukmo_seamless": 2.9,
-   "meteofrance_seamless": 2.3,
-   "gem_seamless": 1.8,
-   "jma_gsm": 2.4,
-   "ecmwf_aifs025_single": 0.5
+   "ecmwf_ifs": 5.4,
+   "gfs_seamless": 5.3,
+   "icon_seamless": 5.3,
+   "ukmo_seamless": 5.6,
+   "meteofrance_seamless": 6.5,
+   "gem_seamless": 4.4,
+   "jma_gsm": 5.3,
+   "ecmwf_aifs025_single": 3.8
   },
-  "mu": 0.8545,
-  "sg": 1.1679
+  "mu": 4.6129,
+  "sg": 1.0745
  },
  {
   "istasyon": "LTBH",
   "oncu": 5,
-  "saat_utc": 9,
+  "saat_utc": 10,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 16.6,
-   "gfs_seamless": 16.4,
-   "icon_seamless": 14.1,
-   "ukmo_seamless": 15.9,
-   "gem_seamless": 15.3,
-   "jma_gsm": 14.3,
-   "ecmwf_aifs025_single": 14.3
+   "ecmwf_ifs": 20.5,
+   "gfs_seamless": 19.8,
+   "icon_seamless": 19.7,
+   "ukmo_seamless": 21.6,
+   "gem_seamless": 20.9,
+   "jma_gsm": 18.2,
+   "ecmwf_aifs025_single": 18.9
   },
-  "mu": 15.7208,
-  "sg": 1.3202
+  "mu": 20.2479,
+  "sg": 1.4909
  },
  {
   "istasyon": "LTBQ",
   "oncu": 5,
-  "saat_utc": 18,
+  "saat_utc": 10,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 13.8,
-   "gfs_seamless": 15.1,
-   "icon_seamless": 17.1,
-   "ukmo_seamless": 14.5,
-   "gem_seamless": 13.7,
-   "jma_gsm": 16.6,
-   "ecmwf_aifs025_single": 11.9
+   "ecmwf_ifs": 8.7,
+   "gfs_seamless": 11.2,
+   "icon_seamless": 12.0,
+   "ukmo_seamless": 8.8,
+   "gem_seamless": 6.8,
+   "jma_gsm": 6.6,
+   "ecmwf_aifs025_single": 7.6
   },
-  "mu": 12.6573,
-  "sg": 2.1841
+  "mu": 10.0471,
+  "sg": 2.329
  },
  {
   "istasyon": "LTBR",
   "oncu": 2,
-  "saat_utc": 16,
+  "saat_utc": 23,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 17.3,
-   "gfs_seamless": 18.2,
-   "icon_seamless": 21.0,
-   "ukmo_seamless": 18.2,
-   "meteofrance_seamless": 18.0,
-   "gem_seamless": 19.1,
-   "jma_gsm": 19.3,
-   "ecmwf_aifs025_single": 19.7
+   "ecmwf_ifs": 12.5,
+   "gfs_seamless": 14.4,
+   "icon_seamless": 14.4,
+   "ukmo_seamless": 14.6,
+   "meteofrance_seamless": 14.4,
+   "gem_seamless": 15.2,
+   "jma_gsm": 16.3,
+   "ecmwf_aifs025_single": 15.4
   },
-  "mu": 19.8651,
-  "sg": 1.3958
+  "mu": 14.6455,
+  "sg": 1.7039
  },
  {
   "istasyon": "LTBY",
   "oncu": 0,
-  "saat_utc": 13,
+  "saat_utc": 8,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 3.8,
-   "gfs_seamless": 2.2,
-   "icon_seamless": 4.6,
-   "ukmo_seamless": 2.3,
+   "ecmwf_ifs": 3.4,
+   "gfs_seamless": 5.5,
+   "icon_seamless": 3.5,
+   "ukmo_seamless": 4.0,
    "meteofrance_seamless": 3.7,
-   "gem_seamless": 3.5,
-   "jma_gsm": 2.7,
-   "ecmwf_aifs025_single": 4.0
+   "gem_seamless": 7.3,
+   "jma_gsm": 4.6,
+   "ecmwf_aifs025_single": 4.1
   },
-  "mu": 4.8357,
-  "sg": 1.1376
+  "mu": 4.6487,
+  "sg": 1.3835
  },
  {
   "istasyon": "LTBY",
   "oncu": 6,
-  "saat_utc": 6,
+  "saat_utc": 9,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 13.7,
-   "gfs_seamless": 10.7,
-   "icon_seamless": 11.0,
-   "ukmo_seamless": 11.5,
-   "gem_seamless": 14.7,
-   "jma_gsm": 14.4,
-   "ecmwf_aifs025_single": 14.1
+   "ecmwf_ifs": 17.3,
+   "gfs_seamless": 15.9,
+   "icon_seamless": 16.5,
+   "ukmo_seamless": 14.8,
+   "gem_seamless": 18.3,
+   "jma_gsm": 15.1,
+   "ecmwf_aifs025_single": 17.7
   },
-  "mu": 14.6497,
-  "sg": 2.4113
+  "mu": 16.6799,
+  "sg": 2.0468
  },
  {
   "istasyon": "LTCB",
   "oncu": 6,
-  "saat_utc": 17,
+  "saat_utc": 13,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 10.3,
-   "gfs_seamless": 15.6,
-   "icon_seamless": 13.2,
-   "ukmo_seamless": 11.9,
-   "gem_seamless": 13.1,
-   "jma_gsm": 11.3,
-   "ecmwf_aifs025_single": 10.6
+   "ecmwf_ifs": 8.4,
+   "gfs_seamless": 8.6,
+   "icon_seamless": 7.8,
+   "ukmo_seamless": 11.7,
+   "gem_seamless": 8.4,
+   "jma_gsm": 9.3,
+   "ecmwf_aifs025_single": 6.7
   },
-  "mu": 12.4061,
-  "sg": 1.7544
+  "mu": 8.0535,
+  "sg": 1.5525
  },
  {
   "istasyon": "LTCC",
   "oncu": 2,
-  "saat_utc": 23,
+  "saat_utc": 12,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 5.4,
-   "gfs_seamless": 8.2,
-   "icon_seamless": 7.3,
-   "ukmo_seamless": 4.7,
-   "meteofrance_seamless": 4.6,
-   "gem_seamless": -0.6,
-   "jma_gsm": 7.8,
-   "ecmwf_aifs025_single": 4.7
+   "ecmwf_ifs": 2.2,
+   "gfs_seamless": 1.7,
+   "icon_seamless": 0.7,
+   "ukmo_seamless": 1.5,
+   "meteofrance_seamless": 0.5,
+   "gem_seamless": 2.3,
+   "jma_gsm": 3.3,
+   "ecmwf_aifs025_single": 1.5
   },
-  "mu": 5.1246,
-  "sg": 1.2466
+  "mu": 1.414,
+  "sg": 1.1463
  },
  {
   "istasyon": "LTCC",
   "oncu": 3,
-  "saat_utc": 8,
+  "saat_utc": 11,
   "ay": 1,
   "modeller": {
    "ecmwf_ifs": 15.4,
    "gfs_seamless": 14.7,
-   "icon_seamless": 14.9,
-   "ukmo_seamless": 16.6,
-   "meteofrance_seamless": 13.5,
-   "gem_seamless": 15.4,
-   "jma_gsm": 16.6,
-   "ecmwf_aifs025_single": 13.3
+   "icon_seamless": 16.9,
+   "ukmo_seamless": 18.4,
+   "meteofrance_seamless": 13.6,
+   "gem_seamless": 18.4,
+   "jma_gsm": 17.6,
+   "ecmwf_aifs025_single": 15.0
   },
-  "mu": 15.5297,
-  "sg": 1.6465
+  "mu": 16.9576,
+  "sg": 1.7142
  },
  {
   "istasyon": "LTCD",
   "oncu": 4,
-  "saat_utc": 10,
+  "saat_utc": 22,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 14.2,
-   "gfs_seamless": 10.8,
-   "icon_seamless": 9.6,
-   "ukmo_seamless": 11.3,
-   "gem_seamless": 7.2,
-   "jma_gsm": 9.3,
-   "ecmwf_aifs025_single": 6.0
+   "ecmwf_ifs": 7.6,
+   "gfs_seamless": 4.7,
+   "icon_seamless": 6.2,
+   "ukmo_seamless": 5.5,
+   "gem_seamless": 7.6,
+   "jma_gsm": 6.4,
+   "ecmwf_aifs025_single": 3.1
   },
-  "mu": 10.6089,
-  "sg": 2.5735
+  "mu": 7.2764,
+  "sg": 2.4933
  },
  {
   "istasyon": "LTCE",
   "oncu": 4,
-  "saat_utc": 9,
+  "saat_utc": 6,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 8.6,
-   "gfs_seamless": 5.7,
-   "icon_seamless": 7.5,
-   "ukmo_seamless": 6.2,
-   "gem_seamless": 6.5,
-   "jma_gsm": 4.7,
-   "ecmwf_aifs025_single": 3.4
+   "ecmwf_ifs": -8.7,
+   "gfs_seamless": -5.4,
+   "icon_seamless": -7.1,
+   "ukmo_seamless": -9.3,
+   "gem_seamless": -8.4,
+   "jma_gsm": -2.0,
+   "ecmwf_aifs025_single": -12.0
   },
-  "mu": 6.5362,
-  "sg": 2.1061
+  "mu": -10.4525,
+  "sg": 2.4565
  },
  {
   "istasyon": "LTCG",
   "oncu": 0,
-  "saat_utc": 3,
+  "saat_utc": 11,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 7.8,
-   "gfs_seamless": 7.4,
-   "icon_seamless": 8.7,
-   "ukmo_seamless": 7.6,
-   "meteofrance_seamless": 6.9,
-   "gem_seamless": 8.6,
-   "jma_gsm": 9.5,
-   "ecmwf_aifs025_single": 7.0
+   "ecmwf_ifs": 3.7,
+   "gfs_seamless": 3.3,
+   "icon_seamless": 5.4,
+   "ukmo_seamless": 3.6,
+   "meteofrance_seamless": 4.8,
+   "gem_seamless": 5.9,
+   "jma_gsm": 6.0,
+   "ecmwf_aifs025_single": 2.7
   },
-  "mu": 9.0453,
-  "sg": 0.8821
+  "mu": 5.992,
+  "sg": 1.2859
  },
  {
   "istasyon": "LTCG",
   "oncu": 3,
-  "saat_utc": 23,
+  "saat_utc": 11,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 6.5,
-   "gfs_seamless": 10.9,
-   "icon_seamless": 10.9,
-   "ukmo_seamless": 11.6,
-   "meteofrance_seamless": 10.1,
-   "gem_seamless": 12.8,
-   "jma_gsm": 9.6,
-   "ecmwf_aifs025_single": 9.2
+   "ecmwf_ifs": 8.9,
+   "gfs_seamless": 7.3,
+   "icon_seamless": 9.0,
+   "ukmo_seamless": 7.7,
+   "meteofrance_seamless": 8.3,
+   "gem_seamless": 8.5,
+   "jma_gsm": 9.5,
+   "ecmwf_aifs025_single": 6.3
   },
-  "mu": 11.5921,
-  "sg": 1.346
+  "mu": 9.0441,
+  "sg": 1.2151
  },
  {
   "istasyon": "LTCG",
   "oncu": 5,
-  "saat_utc": 15,
+  "saat_utc": 10,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 12.1,
-   "gfs_seamless": 14.6,
-   "icon_seamless": 11.8,
-   "ukmo_seamless": 14.4,
-   "gem_seamless": 13.3,
-   "jma_gsm": 13.8,
-   "ecmwf_aifs025_single": 11.5
+   "ecmwf_ifs": 8.6,
+   "gfs_seamless": 7.6,
+   "icon_seamless": 12.6,
+   "ukmo_seamless": 12.7,
+   "gem_seamless": 8.6,
+   "jma_gsm": 11.2,
+   "ecmwf_aifs025_single": 6.7
   },
-  "mu": 13.015,
-  "sg": 1.4913
+  "mu": 10.6116,
+  "sg": 2.1325
  },
  {
   "istasyon": "LTCI",
   "oncu": 1,
-  "saat_utc": 2,
+  "saat_utc": 22,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 2.8,
-   "gfs_seamless": 4.4,
-   "icon_seamless": 1.2,
-   "ukmo_seamless": 4.0,
-   "meteofrance_seamless": 7.0,
-   "gem_seamless": -0.9,
-   "jma_gsm": 4.4,
-   "ecmwf_aifs025_single": 4.8
+   "ecmwf_ifs": -1.2,
+   "gfs_seamless": 0.8,
+   "icon_seamless": -0.6,
+   "ukmo_seamless": 1.1,
+   "meteofrance_seamless": 2.0,
+   "gem_seamless": -1.7,
+   "jma_gsm": 2.0,
+   "ecmwf_aifs025_single": 0.7
   },
-  "mu": 0.412,
-  "sg": 1.76
+  "mu": -0.3748,
+  "sg": 1.6831
  },
  {
   "istasyon": "LTCI",
   "oncu": 3,
-  "saat_utc": 23,
+  "saat_utc": 14,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 0.3,
-   "gfs_seamless": 1.9,
-   "icon_seamless": -0.6,
-   "ukmo_seamless": 0.1,
-   "meteofrance_seamless": 3.6,
-   "gem_seamless": -0.9,
-   "jma_gsm": 1.2,
-   "ecmwf_aifs025_single": 1.0
+   "ecmwf_ifs": 7.7,
+   "gfs_seamless": 7.5,
+   "icon_seamless": 7.5,
+   "ukmo_seamless": 8.7,
+   "meteofrance_seamless": 9.0,
+   "gem_seamless": 7.9,
+   "jma_gsm": 10.2,
+   "ecmwf_aifs025_single": 7.6
   },
-  "mu": -0.7742,
-  "sg": 1.8531
+  "mu": 9.0232,
+  "sg": 1.6522
  },
  {
   "istasyon": "LTCI",
+  "oncu": 6,
+  "saat_utc": 10,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 10.8,
+   "gfs_seamless": 11.3,
+   "icon_seamless": 13.2,
+   "ukmo_seamless": 11.7,
+   "gem_seamless": 15.6,
+   "jma_gsm": 13.0,
+   "ecmwf_aifs025_single": 11.3
+  },
+  "mu": 13.8727,
+  "sg": 1.9289
+ },
+ {
+  "istasyon": "LTCK",
+  "oncu": 0,
+  "saat_utc": 13,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 13.2,
+   "gfs_seamless": 10.9,
+   "icon_seamless": 15.5,
+   "ukmo_seamless": 14.6,
+   "meteofrance_seamless": 13.2,
+   "gem_seamless": 13.7,
+   "jma_gsm": 11.4,
+   "ecmwf_aifs025_single": 13.6
+  },
+  "mu": 14.6004,
+  "sg": 1.6492
+ },
+ {
+  "istasyon": "LTCM",
+  "oncu": 0,
+  "saat_utc": 22,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 7.4,
+   "gfs_seamless": 8.3,
+   "icon_seamless": 7.3,
+   "ukmo_seamless": 6.9,
+   "meteofrance_seamless": 7.5,
+   "gem_seamless": 7.2,
+   "jma_gsm": 7.2,
+   "ecmwf_aifs025_single": 8.4
+  },
+  "mu": 6.9926,
+  "sg": 1.02
+ },
+ {
+  "istasyon": "LTCN",
+  "oncu": 5,
+  "saat_utc": 10,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 15.5,
+   "gfs_seamless": 15.2,
+   "icon_seamless": 14.7,
+   "ukmo_seamless": 15.4,
+   "gem_seamless": 14.0,
+   "jma_gsm": 15.5,
+   "ecmwf_aifs025_single": 13.8
+  },
+  "mu": 14.8313,
+  "sg": 1.4151
+ },
+ {
+  "istasyon": "LTCO",
+  "oncu": 3,
+  "saat_utc": 23,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": -2.2,
+   "gfs_seamless": -2.9,
+   "icon_seamless": -1.5,
+   "ukmo_seamless": -0.0,
+   "meteofrance_seamless": -1.1,
+   "gem_seamless": -2.4,
+   "jma_gsm": -0.7,
+   "ecmwf_aifs025_single": -3.4
+  },
+  "mu": -3.1709,
+  "sg": 2.347
+ },
+ {
+  "istasyon": "LTCP",
+  "oncu": 2,
+  "saat_utc": 19,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 8.7,
+   "gfs_seamless": 10.4,
+   "icon_seamless": 8.4,
+   "ukmo_seamless": 10.0,
+   "meteofrance_seamless": 8.9,
+   "gem_seamless": 9.1,
+   "jma_gsm": 11.0,
+   "ecmwf_aifs025_single": 9.5
+  },
+  "mu": 10.2012,
+  "sg": 1.019
+ },
+ {
+  "istasyon": "LTCR",
+  "oncu": 3,
+  "saat_utc": 0,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 12.9,
+   "gfs_seamless": 14.5,
+   "icon_seamless": 14.6,
+   "ukmo_seamless": 14.5,
+   "meteofrance_seamless": 14.3,
+   "gem_seamless": 12.7,
+   "jma_gsm": 16.3,
+   "ecmwf_aifs025_single": 13.9
+  },
+  "mu": 14.5584,
+  "sg": 2.0399
+ },
+ {
+  "istasyon": "LTCS",
+  "oncu": 2,
+  "saat_utc": 14,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 15.6,
+   "gfs_seamless": 14.9,
+   "icon_seamless": 15.9,
+   "ukmo_seamless": 15.9,
+   "meteofrance_seamless": 13.2,
+   "gem_seamless": 14.5,
+   "jma_gsm": 16.9,
+   "ecmwf_aifs025_single": 17.0
+  },
+  "mu": 15.2095,
+  "sg": 1.1575
+ },
+ {
+  "istasyon": "LTCS",
+  "oncu": 3,
+  "saat_utc": 13,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 10.6,
+   "gfs_seamless": 10.8,
+   "icon_seamless": 9.6,
+   "ukmo_seamless": 8.1,
+   "meteofrance_seamless": 9.6,
+   "gem_seamless": 8.4,
+   "jma_gsm": 8.5,
+   "ecmwf_aifs025_single": 10.2
+  },
+  "mu": 9.9393,
+  "sg": 1.1099
+ },
+ {
+  "istasyon": "LTCS",
+  "oncu": 6,
+  "saat_utc": 9,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 14.2,
+   "gfs_seamless": 15.9,
+   "icon_seamless": 17.7,
+   "ukmo_seamless": 14.4,
+   "gem_seamless": 15.1,
+   "jma_gsm": 16.1,
+   "ecmwf_aifs025_single": 15.7
+  },
+  "mu": 16.0851,
+  "sg": 1.5168
+ },
+ {
+  "istasyon": "LTCV",
   "oncu": 6,
   "saat_utc": 16,
   "ay": 12,
   "modeller": {
    "ecmwf_ifs": 8.3,
-   "gfs_seamless": 9.3,
-   "icon_seamless": 9.7,
-   "ukmo_seamless": 10.7,
-   "gem_seamless": 8.6,
-   "jma_gsm": 11.7,
-   "ecmwf_aifs025_single": 10.9
+   "gfs_seamless": 8.7,
+   "icon_seamless": 6.4,
+   "ukmo_seamless": 8.7,
+   "gem_seamless": 6.1,
+   "jma_gsm": 8.1,
+   "ecmwf_aifs025_single": 7.4
   },
-  "mu": 9.1562,
-  "sg": 1.8214
- },
- {
-  "istasyon": "LTCK",
-  "oncu": 0,
-  "saat_utc": 2,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 10.1,
-   "gfs_seamless": 10.5,
-   "icon_seamless": 10.6,
-   "ukmo_seamless": 9.1,
-   "meteofrance_seamless": 10.8,
-   "gem_seamless": 9.3,
-   "jma_gsm": 11.7,
-   "ecmwf_aifs025_single": 11.3
-  },
-  "mu": 9.0517,
-  "sg": 1.5497
- },
- {
-  "istasyon": "LTCM",
-  "oncu": 0,
-  "saat_utc": 9,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 6.3,
-   "gfs_seamless": 6.5,
-   "icon_seamless": 6.7,
-   "ukmo_seamless": 5.9,
-   "meteofrance_seamless": 7.3,
-   "gem_seamless": 5.3,
-   "jma_gsm": 5.5,
-   "ecmwf_aifs025_single": 6.7
-  },
-  "mu": 6.2261,
-  "sg": 1.134
- },
- {
-  "istasyon": "LTCN",
-  "oncu": 5,
-  "saat_utc": 20,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": 9.3,
-   "gfs_seamless": 11.4,
-   "icon_seamless": 5.8,
-   "ukmo_seamless": 8.0,
-   "gem_seamless": 0.7,
-   "jma_gsm": 6.2,
-   "ecmwf_aifs025_single": 4.0
-  },
-  "mu": 6.8389,
-  "sg": 2.5422
- },
- {
-  "istasyon": "LTCO",
-  "oncu": 3,
-  "saat_utc": 19,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": -0.8,
-   "gfs_seamless": 2.5,
-   "icon_seamless": 1.0,
-   "ukmo_seamless": 2.6,
-   "meteofrance_seamless": -0.3,
-   "gem_seamless": 0.2,
-   "jma_gsm": 4.5,
-   "ecmwf_aifs025_single": 0.6
-  },
-  "mu": -0.0328,
-  "sg": 2.6678
- },
- {
-  "istasyon": "LTCP",
-  "oncu": 2,
-  "saat_utc": 5,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 5.5,
-   "gfs_seamless": 8.5,
-   "icon_seamless": 3.0,
-   "ukmo_seamless": 5.6,
-   "meteofrance_seamless": 3.9,
-   "gem_seamless": 6.5,
-   "jma_gsm": 6.3,
-   "ecmwf_aifs025_single": 7.2
-  },
-  "mu": 6.8719,
-  "sg": 1.1859
- },
- {
-  "istasyon": "LTCR",
-  "oncu": 3,
-  "saat_utc": 9,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": 18.1,
-   "gfs_seamless": 18.7,
-   "icon_seamless": 16.5,
-   "ukmo_seamless": 16.4,
-   "meteofrance_seamless": 18.4,
-   "gem_seamless": 16.8,
-   "jma_gsm": 18.3,
-   "ecmwf_aifs025_single": 17.7
-  },
-  "mu": 17.9978,
-  "sg": 1.9889
- },
- {
-  "istasyon": "LTCS",
-  "oncu": 2,
-  "saat_utc": 2,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 13.4,
-   "gfs_seamless": 12.8,
-   "icon_seamless": 13.6,
-   "ukmo_seamless": 14.2,
-   "meteofrance_seamless": 11.4,
-   "gem_seamless": 10.6,
-   "jma_gsm": 15.0,
-   "ecmwf_aifs025_single": 13.4
-  },
-  "mu": 13.4574,
-  "sg": 1.2448
- },
- {
-  "istasyon": "LTCS",
-  "oncu": 3,
-  "saat_utc": 3,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": 8.5,
-   "gfs_seamless": 7.4,
-   "icon_seamless": 8.6,
-   "ukmo_seamless": 8.1,
-   "meteofrance_seamless": 6.4,
-   "gem_seamless": 5.8,
-   "jma_gsm": 8.4,
-   "ecmwf_aifs025_single": 8.5
-  },
-  "mu": 7.9585,
-  "sg": 1.3447
- },
- {
-  "istasyon": "LTCS",
-  "oncu": 6,
-  "saat_utc": 23,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 12.5,
-   "gfs_seamless": 12.5,
-   "icon_seamless": 13.0,
-   "ukmo_seamless": 11.7,
-   "gem_seamless": 14.2,
-   "jma_gsm": 13.6,
-   "ecmwf_aifs025_single": 14.0
-  },
-  "mu": 14.5656,
-  "sg": 1.7944
- },
- {
-  "istasyon": "LTCV",
-  "oncu": 6,
-  "saat_utc": 14,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 11.0,
-   "gfs_seamless": 12.8,
-   "icon_seamless": 12.1,
-   "ukmo_seamless": 11.9,
-   "gem_seamless": 12.1,
-   "jma_gsm": 12.2,
-   "ecmwf_aifs025_single": 11.0
-  },
-  "mu": 11.6117,
-  "sg": 1.4515
+  "mu": 7.3668,
+  "sg": 1.3002
  },
  {
   "istasyon": "LTDA",
   "oncu": 6,
-  "saat_utc": 22,
+  "saat_utc": 14,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 9.9,
-   "gfs_seamless": 10.1,
-   "icon_seamless": 11.9,
-   "ukmo_seamless": 12.3,
-   "gem_seamless": 6.9,
-   "jma_gsm": 12.9,
-   "ecmwf_aifs025_single": 9.7
+   "ecmwf_ifs": 7.5,
+   "gfs_seamless": 7.0,
+   "icon_seamless": 8.1,
+   "ukmo_seamless": 9.3,
+   "gem_seamless": 5.0,
+   "jma_gsm": 9.2,
+   "ecmwf_aifs025_single": 10.3
   },
-  "mu": 11.274,
-  "sg": 1.9506
+  "mu": 9.0622,
+  "sg": 1.6764
  },
  {
   "istasyon": "LTFC",
   "oncu": 6,
-  "saat_utc": 22,
+  "saat_utc": 23,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 3.7,
-   "gfs_seamless": 9.5,
-   "icon_seamless": 1.1,
-   "ukmo_seamless": 4.2,
-   "gem_seamless": 1.3,
-   "jma_gsm": 5.4,
-   "ecmwf_aifs025_single": 4.1
+   "ecmwf_ifs": 2.5,
+   "gfs_seamless": 6.1,
+   "icon_seamless": 7.8,
+   "ukmo_seamless": 6.8,
+   "gem_seamless": 8.0,
+   "jma_gsm": 10.5,
+   "ecmwf_aifs025_single": 5.3
   },
-  "mu": 3.1977,
-  "sg": 2.1202
+  "mu": 6.7306,
+  "sg": 2.2297
  },
  {
   "istasyon": "LTFD",
   "oncu": 3,
-  "saat_utc": 1,
+  "saat_utc": 22,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 5.9,
-   "gfs_seamless": 5.4,
-   "icon_seamless": 7.2,
-   "ukmo_seamless": 5.9,
-   "meteofrance_seamless": 6.7,
-   "gem_seamless": 6.7,
-   "jma_gsm": 5.4,
-   "ecmwf_aifs025_single": 6.2
+   "ecmwf_ifs": 5.0,
+   "gfs_seamless": 5.5,
+   "icon_seamless": 5.5,
+   "ukmo_seamless": 4.6,
+   "meteofrance_seamless": 6.0,
+   "gem_seamless": 4.5,
+   "jma_gsm": 4.7,
+   "ecmwf_aifs025_single": 4.8
   },
-  "mu": 7.3695,
-  "sg": 1.3237
+  "mu": 5.4274,
+  "sg": 1.1117
  },
  {
   "istasyon": "LTFE",
@@ -848,70 +848,70 @@
   "saat_utc": 7,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 13.3,
-   "gfs_seamless": 15.2,
-   "icon_seamless": 12.1,
-   "ukmo_seamless": 14.5,
-   "meteofrance_seamless": 14.2,
-   "gem_seamless": 12.8,
-   "jma_gsm": 16.1,
-   "ecmwf_aifs025_single": 13.2
+   "ecmwf_ifs": 17.5,
+   "gfs_seamless": 15.3,
+   "icon_seamless": 10.6,
+   "ukmo_seamless": 15.8,
+   "meteofrance_seamless": 15.2,
+   "gem_seamless": 16.2,
+   "jma_gsm": 18.6,
+   "ecmwf_aifs025_single": 14.9
   },
-  "mu": 13.6604,
-  "sg": 1.1045
+  "mu": 14.5514,
+  "sg": 1.7332
  },
  {
   "istasyon": "LTFE",
   "oncu": 3,
-  "saat_utc": 23,
+  "saat_utc": 4,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 8.5,
-   "gfs_seamless": 11.1,
-   "icon_seamless": 6.6,
-   "ukmo_seamless": 8.1,
-   "meteofrance_seamless": 10.5,
-   "gem_seamless": 9.1,
-   "jma_gsm": 14.1,
-   "ecmwf_aifs025_single": 8.7
+   "ecmwf_ifs": 8.4,
+   "gfs_seamless": 11.9,
+   "icon_seamless": 8.6,
+   "ukmo_seamless": 9.3,
+   "meteofrance_seamless": 9.3,
+   "gem_seamless": 10.7,
+   "jma_gsm": 16.1,
+   "ecmwf_aifs025_single": 8.6
   },
-  "mu": 8.3823,
-  "sg": 1.6021
+  "mu": 6.7973,
+  "sg": 2.1978
  },
  {
   "istasyon": "LTFG",
   "oncu": 4,
-  "saat_utc": 10,
+  "saat_utc": 21,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 16.3,
-   "gfs_seamless": 14.4,
-   "icon_seamless": 14.1,
-   "ukmo_seamless": 14.2,
-   "gem_seamless": 15.4,
-   "jma_gsm": 16.7,
-   "ecmwf_aifs025_single": 13.3
+   "ecmwf_ifs": 5.9,
+   "gfs_seamless": 5.6,
+   "icon_seamless": 6.4,
+   "ukmo_seamless": 5.9,
+   "gem_seamless": 3.6,
+   "jma_gsm": 11.0,
+   "ecmwf_aifs025_single": 5.9
   },
-  "mu": 14.474,
-  "sg": 1.762
+  "mu": 5.5622,
+  "sg": 1.7878
  },
  {
   "istasyon": "LTFJ",
   "oncu": 0,
-  "saat_utc": 14,
+  "saat_utc": 0,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 7.6,
-   "gfs_seamless": 7.1,
-   "icon_seamless": 8.6,
-   "ukmo_seamless": 8.3,
-   "meteofrance_seamless": 7.9,
-   "gem_seamless": 7.5,
-   "jma_gsm": 7.9,
-   "ecmwf_aifs025_single": 8.9
+   "ecmwf_ifs": 11.3,
+   "gfs_seamless": 12.9,
+   "icon_seamless": 11.9,
+   "ukmo_seamless": 11.8,
+   "meteofrance_seamless": 11.2,
+   "gem_seamless": 11.1,
+   "jma_gsm": 10.5,
+   "ecmwf_aifs025_single": 13.1
   },
-  "mu": 7.9863,
-  "sg": 0.6615
+  "mu": 12.2857,
+  "sg": 0.7656
  },
  {
   "istasyon": "LTFJ",
@@ -920,157 +920,157 @@
   "ay": 1,
   "modeller": {
    "ecmwf_ifs": 6.8,
-   "gfs_seamless": 7.5,
-   "icon_seamless": 8.2,
-   "ukmo_seamless": 7.7,
-   "gem_seamless": 5.9,
-   "jma_gsm": 8.9,
-   "ecmwf_aifs025_single": 8.7
+   "gfs_seamless": 5.8,
+   "icon_seamless": 7.5,
+   "ukmo_seamless": 6.5,
+   "gem_seamless": 3.1,
+   "jma_gsm": 6.0,
+   "ecmwf_aifs025_single": 7.8
   },
-  "mu": 7.3123,
-  "sg": 1.1375
+  "mu": 6.6095,
+  "sg": 1.3797
  },
  {
   "istasyon": "LTFM",
   "oncu": 2,
-  "saat_utc": 0,
+  "saat_utc": 8,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 12.1,
-   "gfs_seamless": 12.7,
-   "icon_seamless": 13.4,
-   "ukmo_seamless": 15.4,
-   "meteofrance_seamless": 12.9,
-   "gem_seamless": 13.2,
-   "jma_gsm": 14.2,
-   "ecmwf_aifs025_single": 13.7
+   "ecmwf_ifs": 6.2,
+   "gfs_seamless": 7.6,
+   "icon_seamless": 7.4,
+   "ukmo_seamless": 8.1,
+   "meteofrance_seamless": 8.1,
+   "gem_seamless": 5.5,
+   "jma_gsm": 7.6,
+   "ecmwf_aifs025_single": 6.9
   },
-  "mu": 13.3604,
-  "sg": 0.8035
+  "mu": 6.394,
+  "sg": 0.9764
  },
  {
   "istasyon": "LTFO",
   "oncu": 2,
-  "saat_utc": 16,
+  "saat_utc": 6,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 11.1,
-   "gfs_seamless": 9.8,
-   "icon_seamless": 9.4,
-   "ukmo_seamless": 9.8,
-   "meteofrance_seamless": 9.0,
-   "gem_seamless": 7.8,
-   "jma_gsm": 12.4,
-   "ecmwf_aifs025_single": 10.5
+   "ecmwf_ifs": 3.9,
+   "gfs_seamless": 3.6,
+   "icon_seamless": 3.7,
+   "ukmo_seamless": 2.3,
+   "meteofrance_seamless": 3.5,
+   "gem_seamless": 3.6,
+   "jma_gsm": 6.4,
+   "ecmwf_aifs025_single": 4.1
   },
-  "mu": 9.8434,
-  "sg": 1.0398
+  "mu": 3.2439,
+  "sg": 0.9886
  },
  {
   "istasyon": "LTFO",
   "oncu": 3,
-  "saat_utc": 13,
+  "saat_utc": 22,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 8.8,
-   "gfs_seamless": 8.1,
-   "icon_seamless": 8.9,
-   "ukmo_seamless": 8.9,
-   "meteofrance_seamless": 9.5,
-   "gem_seamless": 8.4,
-   "jma_gsm": 10.7,
-   "ecmwf_aifs025_single": 9.2
+   "ecmwf_ifs": 3.4,
+   "gfs_seamless": 4.7,
+   "icon_seamless": 6.3,
+   "ukmo_seamless": 1.8,
+   "meteofrance_seamless": 6.3,
+   "gem_seamless": 5.2,
+   "jma_gsm": 10.6,
+   "ecmwf_aifs025_single": 8.8
   },
-  "mu": 9.1881,
-  "sg": 1.0616
+  "mu": 5.909,
+  "sg": 1.5511
  },
  {
   "istasyon": "M17026",
   "oncu": 6,
-  "saat_utc": 1,
+  "saat_utc": 2,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 15.9,
-   "gfs_seamless": 13.1,
-   "icon_seamless": 12.7,
+   "ecmwf_ifs": 16.6,
+   "gfs_seamless": 13.4,
+   "icon_seamless": 12.4,
    "ukmo_seamless": 13.6,
-   "gem_seamless": 11.0,
-   "jma_gsm": 20.9,
-   "ecmwf_aifs025_single": 12.9
+   "gem_seamless": 10.5,
+   "jma_gsm": 19.8,
+   "ecmwf_aifs025_single": 13.0
   },
-  "mu": 12.997,
-  "sg": 3.3526
+  "mu": 13.0025,
+  "sg": 3.0995
  },
  {
   "istasyon": "M17024",
   "oncu": 6,
-  "saat_utc": 0,
+  "saat_utc": 14,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 3.6,
-   "gfs_seamless": 6.2,
-   "icon_seamless": 3.6,
-   "ukmo_seamless": 5.5,
-   "gem_seamless": 5.7,
-   "jma_gsm": 7.5,
-   "ecmwf_aifs025_single": 5.7
+   "ecmwf_ifs": 12.6,
+   "gfs_seamless": 4.7,
+   "icon_seamless": 11.3,
+   "ukmo_seamless": 12.0,
+   "gem_seamless": 12.4,
+   "jma_gsm": 9.8,
+   "ecmwf_aifs025_single": 12.1
   },
-  "mu": 2.0599,
-  "sg": 1.9703
+  "mu": 11.7568,
+  "sg": 2.1521
  },
  {
   "istasyon": "M17050",
   "oncu": 0,
-  "saat_utc": 15,
+  "saat_utc": 7,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -0.6,
-   "gfs_seamless": 0.3,
-   "icon_seamless": -0.2,
-   "ukmo_seamless": -0.1,
-   "meteofrance_seamless": 0.1,
-   "gem_seamless": -1.2,
-   "jma_gsm": 1.4,
-   "ecmwf_aifs025_single": 0.1
+   "ecmwf_ifs": -1.0,
+   "gfs_seamless": 1.3,
+   "icon_seamless": -0.8,
+   "ukmo_seamless": 0.5,
+   "meteofrance_seamless": -0.8,
+   "gem_seamless": -5.6,
+   "jma_gsm": 0.3,
+   "ecmwf_aifs025_single": -1.2
   },
-  "mu": 0.5633,
-  "sg": 0.7224
+  "mu": 0.0339,
+  "sg": 1.2493
  },
  {
   "istasyon": "M17056",
   "oncu": 0,
-  "saat_utc": 17,
+  "saat_utc": 10,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 4.3,
-   "gfs_seamless": 5.6,
-   "icon_seamless": 5.5,
-   "ukmo_seamless": 4.5,
-   "meteofrance_seamless": 5.1,
-   "gem_seamless": 5.1,
-   "jma_gsm": 5.4,
-   "ecmwf_aifs025_single": 5.9
+   "ecmwf_ifs": 5.2,
+   "gfs_seamless": 5.4,
+   "icon_seamless": 5.4,
+   "ukmo_seamless": 5.2,
+   "meteofrance_seamless": 4.7,
+   "gem_seamless": 5.3,
+   "jma_gsm": 5.7,
+   "ecmwf_aifs025_single": 4.8
   },
-  "mu": 5.3543,
-  "sg": 0.9054
+  "mu": 5.0016,
+  "sg": 0.882
  },
  {
   "istasyon": "M17290",
   "oncu": 3,
-  "saat_utc": 16,
+  "saat_utc": 19,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 11.0,
-   "gfs_seamless": 10.3,
-   "icon_seamless": 12.0,
-   "ukmo_seamless": 10.3,
-   "meteofrance_seamless": 12.6,
-   "gem_seamless": 14.1,
-   "jma_gsm": 12.6,
-   "ecmwf_aifs025_single": 14.5
+   "ecmwf_ifs": 7.2,
+   "gfs_seamless": 5.3,
+   "icon_seamless": 8.3,
+   "ukmo_seamless": 4.8,
+   "meteofrance_seamless": 8.9,
+   "gem_seamless": 8.9,
+   "jma_gsm": 7.9,
+   "ecmwf_aifs025_single": 9.7
   },
-  "mu": 12.8634,
-  "sg": 1.0294
+  "mu": 8.1999,
+  "sg": 0.9786
  },
  {
   "istasyon": "M17015",
@@ -1078,265 +1078,265 @@
   "saat_utc": 2,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 11.5,
-   "gfs_seamless": 10.3,
-   "icon_seamless": 12.0,
-   "ukmo_seamless": 11.0,
-   "meteofrance_seamless": 10.6,
-   "gem_seamless": 6.4,
-   "jma_gsm": 8.2,
-   "ecmwf_aifs025_single": 10.6
+   "ecmwf_ifs": 7.1,
+   "gfs_seamless": 6.7,
+   "icon_seamless": 7.5,
+   "ukmo_seamless": 7.5,
+   "meteofrance_seamless": 6.6,
+   "gem_seamless": 5.4,
+   "jma_gsm": 8.8,
+   "ecmwf_aifs025_single": 7.8
   },
-  "mu": 10.0754,
-  "sg": 1.8478
+  "mu": 8.5021,
+  "sg": 1.7983
  },
  {
   "istasyon": "M17030",
   "oncu": 1,
-  "saat_utc": 10,
+  "saat_utc": 2,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 15.7,
-   "gfs_seamless": 16.5,
-   "icon_seamless": 15.2,
-   "ukmo_seamless": 14.2,
-   "meteofrance_seamless": 15.3,
-   "gem_seamless": 16.7,
-   "jma_gsm": 13.2,
-   "ecmwf_aifs025_single": 14.7
+   "ecmwf_ifs": 4.5,
+   "gfs_seamless": 5.9,
+   "icon_seamless": 7.6,
+   "ukmo_seamless": 9.4,
+   "meteofrance_seamless": 6.0,
+   "gem_seamless": 5.3,
+   "jma_gsm": 11.1,
+   "ecmwf_aifs025_single": 6.1
   },
-  "mu": 15.0596,
-  "sg": 0.9203
+  "mu": 7.0355,
+  "sg": 1.2094
  },
  {
   "istasyon": "M17030",
   "oncu": 3,
-  "saat_utc": 13,
+  "saat_utc": 7,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 13.7,
-   "gfs_seamless": 12.7,
-   "icon_seamless": 14.6,
-   "ukmo_seamless": 14.9,
-   "meteofrance_seamless": 14.6,
-   "gem_seamless": 16.2,
-   "jma_gsm": 13.7,
-   "ecmwf_aifs025_single": 15.1
+   "ecmwf_ifs": 7.6,
+   "gfs_seamless": 8.8,
+   "icon_seamless": 10.2,
+   "ukmo_seamless": 9.4,
+   "meteofrance_seamless": 7.0,
+   "gem_seamless": 7.7,
+   "jma_gsm": 10.3,
+   "ecmwf_aifs025_single": 7.1
   },
-  "mu": 15.0397,
-  "sg": 1.1866
+  "mu": 8.6432,
+  "sg": 1.2616
  },
  {
   "istasyon": "M17030",
   "oncu": 6,
-  "saat_utc": 3,
+  "saat_utc": 16,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 9.5,
-   "gfs_seamless": 9.2,
-   "icon_seamless": 16.4,
-   "ukmo_seamless": 14.7,
-   "gem_seamless": 9.8,
-   "jma_gsm": 11.1,
-   "ecmwf_aifs025_single": 9.9
+   "ecmwf_ifs": 4.3,
+   "gfs_seamless": 6.9,
+   "icon_seamless": 7.2,
+   "ukmo_seamless": 6.7,
+   "gem_seamless": 5.7,
+   "jma_gsm": 13.1,
+   "ecmwf_aifs025_single": 5.5
   },
-  "mu": 10.3876,
-  "sg": 2.5472
+  "mu": 7.3058,
+  "sg": 2.1716
  },
  {
   "istasyon": "M17033",
   "oncu": 0,
-  "saat_utc": 17,
+  "saat_utc": 1,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 15.7,
-   "gfs_seamless": 16.6,
-   "icon_seamless": 19.0,
-   "ukmo_seamless": 18.0,
-   "meteofrance_seamless": 17.8,
-   "gem_seamless": 18.7,
-   "jma_gsm": 18.0,
-   "ecmwf_aifs025_single": 18.2
+   "ecmwf_ifs": 15.3,
+   "gfs_seamless": 15.8,
+   "icon_seamless": 15.1,
+   "ukmo_seamless": 15.5,
+   "meteofrance_seamless": 15.8,
+   "gem_seamless": 16.0,
+   "jma_gsm": 15.3,
+   "ecmwf_aifs025_single": 16.3
   },
-  "mu": 18.0144,
-  "sg": 1.1872
+  "mu": 15.6682,
+  "sg": 1.0892
  },
  {
   "istasyon": "M17034",
   "oncu": 1,
-  "saat_utc": 5,
+  "saat_utc": 18,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 13.9,
-   "gfs_seamless": 14.9,
-   "icon_seamless": 15.6,
-   "ukmo_seamless": 16.4,
-   "meteofrance_seamless": 15.3,
-   "gem_seamless": 14.5,
-   "jma_gsm": 15.3,
-   "ecmwf_aifs025_single": 14.0
+   "ecmwf_ifs": 14.1,
+   "gfs_seamless": 15.3,
+   "icon_seamless": 14.5,
+   "ukmo_seamless": 17.1,
+   "meteofrance_seamless": 15.9,
+   "gem_seamless": 15.1,
+   "jma_gsm": 14.7,
+   "ecmwf_aifs025_single": 14.1
   },
-  "mu": 15.6701,
-  "sg": 0.9245
+  "mu": 15.8064,
+  "sg": 0.8554
  },
  {
   "istasyon": "M17040",
   "oncu": 2,
-  "saat_utc": 15,
+  "saat_utc": 23,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 12.7,
-   "gfs_seamless": 12.4,
-   "icon_seamless": 14.4,
-   "ukmo_seamless": 12.3,
-   "meteofrance_seamless": 13.0,
-   "gem_seamless": 12.4,
-   "jma_gsm": 14.5,
-   "ecmwf_aifs025_single": 12.5
+   "ecmwf_ifs": 8.2,
+   "gfs_seamless": 8.9,
+   "icon_seamless": 9.7,
+   "ukmo_seamless": 7.3,
+   "meteofrance_seamless": 8.2,
+   "gem_seamless": 8.2,
+   "jma_gsm": 8.0,
+   "ecmwf_aifs025_single": 4.8
   },
-  "mu": 13.1229,
-  "sg": 1.1689
+  "mu": 8.6138,
+  "sg": 1.2016
  },
  {
   "istasyon": "M17040",
   "oncu": 4,
-  "saat_utc": 15,
+  "saat_utc": 11,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 7.5,
-   "gfs_seamless": 7.9,
-   "icon_seamless": 8.2,
-   "ukmo_seamless": 7.8,
-   "gem_seamless": 6.8,
-   "jma_gsm": 9.1,
-   "ecmwf_aifs025_single": 4.2
+   "ecmwf_ifs": 14.9,
+   "gfs_seamless": 11.4,
+   "icon_seamless": 15.8,
+   "ukmo_seamless": 15.6,
+   "gem_seamless": 10.6,
+   "jma_gsm": 13.7,
+   "ecmwf_aifs025_single": 11.5
   },
-  "mu": 6.865,
-  "sg": 1.3211
+  "mu": 14.9792,
+  "sg": 1.5462
  },
  {
   "istasyon": "17059",
   "oncu": 6,
-  "saat_utc": 11,
+  "saat_utc": 6,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 8.5,
-   "gfs_seamless": 13.1,
-   "icon_seamless": 15.9,
-   "ukmo_seamless": 11.7,
-   "gem_seamless": 9.6,
-   "jma_gsm": 10.3,
-   "ecmwf_aifs025_single": 12.4
+   "ecmwf_ifs": 7.8,
+   "gfs_seamless": 9.2,
+   "icon_seamless": 12.5,
+   "ukmo_seamless": 10.7,
+   "gem_seamless": 13.1,
+   "jma_gsm": 11.2,
+   "ecmwf_aifs025_single": 9.1
   },
-  "mu": 12.2347,
-  "sg": 2.1893
+  "mu": 10.1253,
+  "sg": 2.3028
  },
  {
   "istasyon": "M17077",
   "oncu": 0,
-  "saat_utc": 4,
+  "saat_utc": 5,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 3.2,
-   "gfs_seamless": 6.0,
-   "icon_seamless": 4.0,
-   "ukmo_seamless": 4.3,
-   "meteofrance_seamless": 2.8,
-   "gem_seamless": 2.2,
-   "jma_gsm": 4.8,
-   "ecmwf_aifs025_single": 2.1
+   "ecmwf_ifs": 4.5,
+   "gfs_seamless": 4.9,
+   "icon_seamless": 3.7,
+   "ukmo_seamless": 3.3,
+   "meteofrance_seamless": 3.4,
+   "gem_seamless": -0.6,
+   "jma_gsm": 3.6,
+   "ecmwf_aifs025_single": 4.4
   },
-  "mu": 3.0196,
-  "sg": 1.1518
+  "mu": 3.5106,
+  "sg": 1.2549
  },
  {
   "istasyon": "M17077",
   "oncu": 3,
-  "saat_utc": 14,
+  "saat_utc": 1,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 2.4,
-   "gfs_seamless": 4.6,
-   "icon_seamless": 5.2,
-   "ukmo_seamless": 4.6,
-   "meteofrance_seamless": 4.5,
-   "gem_seamless": 2.5,
-   "jma_gsm": 5.8,
-   "ecmwf_aifs025_single": 3.9
+   "ecmwf_ifs": 4.9,
+   "gfs_seamless": 5.5,
+   "icon_seamless": 2.7,
+   "ukmo_seamless": 5.6,
+   "meteofrance_seamless": 3.8,
+   "gem_seamless": 0.8,
+   "jma_gsm": 4.8,
+   "ecmwf_aifs025_single": 3.5
   },
-  "mu": 4.3744,
-  "sg": 1.2876
+  "mu": 5.0514,
+  "sg": 1.5503
  },
  {
   "istasyon": "M17080",
   "oncu": 3,
-  "saat_utc": 4,
+  "saat_utc": 10,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 0.6,
-   "gfs_seamless": 1.3,
-   "icon_seamless": -0.2,
-   "ukmo_seamless": 0.4,
-   "meteofrance_seamless": 1.8,
-   "gem_seamless": -2.5,
-   "jma_gsm": 1.2,
-   "ecmwf_aifs025_single": 1.7
+   "ecmwf_ifs": 9.2,
+   "gfs_seamless": 8.9,
+   "icon_seamless": 6.4,
+   "ukmo_seamless": 7.4,
+   "meteofrance_seamless": 7.7,
+   "gem_seamless": 5.8,
+   "jma_gsm": 10.7,
+   "ecmwf_aifs025_single": 8.0
   },
-  "mu": 0.4625,
-  "sg": 1.3202
+  "mu": 6.787,
+  "sg": 1.4953
  },
  {
   "istasyon": "M17080",
   "oncu": 6,
-  "saat_utc": 20,
+  "saat_utc": 6,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 2.3,
-   "gfs_seamless": 8.0,
-   "icon_seamless": 2.5,
-   "ukmo_seamless": 2.4,
-   "gem_seamless": -1.8,
-   "jma_gsm": 6.2,
-   "ecmwf_aifs025_single": 4.1
+   "ecmwf_ifs": -0.2,
+   "gfs_seamless": 5.7,
+   "icon_seamless": 2.2,
+   "ukmo_seamless": 5.8,
+   "gem_seamless": -1.1,
+   "jma_gsm": 6.3,
+   "ecmwf_aifs025_single": 0.6
   },
-  "mu": 3.5006,
-  "sg": 2.0811
+  "mu": -0.6579,
+  "sg": 2.3023
  },
  {
   "istasyon": "M17084",
   "oncu": 0,
-  "saat_utc": 4,
+  "saat_utc": 1,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 0.3,
-   "gfs_seamless": -0.2,
-   "icon_seamless": -0.0,
-   "ukmo_seamless": 0.4,
-   "meteofrance_seamless": 0.3,
-   "gem_seamless": -1.2,
-   "jma_gsm": -0.3,
-   "ecmwf_aifs025_single": -1.2
+   "ecmwf_ifs": 0.4,
+   "gfs_seamless": -0.0,
+   "icon_seamless": 1.3,
+   "ukmo_seamless": 0.1,
+   "meteofrance_seamless": 0.7,
+   "gem_seamless": -1.4,
+   "jma_gsm": 1.0,
+   "ecmwf_aifs025_single": 0.1
   },
-  "mu": 1.2959,
-  "sg": 1.2717
+  "mu": 1.9406,
+  "sg": 1.1283
  },
  {
   "istasyon": "M17084",
   "oncu": 3,
-  "saat_utc": 20,
+  "saat_utc": 6,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 4.6,
-   "gfs_seamless": 7.2,
-   "icon_seamless": 2.1,
-   "ukmo_seamless": 5.4,
-   "meteofrance_seamless": 3.2,
-   "gem_seamless": -2.1,
-   "jma_gsm": 7.1,
-   "ecmwf_aifs025_single": 2.8
+   "ecmwf_ifs": 0.6,
+   "gfs_seamless": 0.5,
+   "icon_seamless": 0.6,
+   "ukmo_seamless": 0.1,
+   "meteofrance_seamless": 1.6,
+   "gem_seamless": -0.2,
+   "jma_gsm": 0.4,
+   "ecmwf_aifs025_single": -0.9
   },
-  "mu": 3.0015,
-  "sg": 1.837
+  "mu": 0.8231,
+  "sg": 1.7081
  },
  {
   "istasyon": "M17085",
@@ -1359,91 +1359,91 @@
  {
   "istasyon": "M17095",
   "oncu": 0,
-  "saat_utc": 10,
+  "saat_utc": 18,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -0.8,
-   "gfs_seamless": -1.4,
-   "icon_seamless": 0.2,
-   "ukmo_seamless": -0.2,
-   "meteofrance_seamless": 0.0,
-   "gem_seamless": 0.9,
-   "jma_gsm": 0.6,
-   "ecmwf_aifs025_single": -2.9
+   "ecmwf_ifs": -0.4,
+   "gfs_seamless": -2.1,
+   "icon_seamless": -0.2,
+   "ukmo_seamless": -3.4,
+   "meteofrance_seamless": -4.1,
+   "gem_seamless": -2.7,
+   "jma_gsm": 0.3,
+   "ecmwf_aifs025_single": -2.8
   },
-  "mu": 0.1246,
-  "sg": 1.2719
+  "mu": -0.5142,
+  "sg": 1.4141
  },
  {
   "istasyon": "M17100",
   "oncu": 2,
-  "saat_utc": 1,
+  "saat_utc": 19,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 4.0,
-   "gfs_seamless": 5.3,
-   "icon_seamless": 4.3,
-   "ukmo_seamless": 4.6,
-   "meteofrance_seamless": 3.1,
-   "gem_seamless": 3.1,
-   "jma_gsm": 3.7,
-   "ecmwf_aifs025_single": 3.3
+   "ecmwf_ifs": -0.1,
+   "gfs_seamless": -0.3,
+   "icon_seamless": -0.2,
+   "ukmo_seamless": 0.5,
+   "meteofrance_seamless": 0.7,
+   "gem_seamless": -0.2,
+   "jma_gsm": -1.1,
+   "ecmwf_aifs025_single": -2.5
   },
-  "mu": 5.3438,
-  "sg": 1.4539
+  "mu": 0.8776,
+  "sg": 1.5467
  },
  {
   "istasyon": "M17120",
   "oncu": 2,
-  "saat_utc": 5,
+  "saat_utc": 13,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 1.5,
-   "gfs_seamless": 2.4,
-   "icon_seamless": 2.6,
-   "ukmo_seamless": 1.3,
-   "meteofrance_seamless": 1.8,
-   "gem_seamless": -2.0,
-   "jma_gsm": 1.6,
-   "ecmwf_aifs025_single": 1.8
+   "ecmwf_ifs": -0.3,
+   "gfs_seamless": 0.2,
+   "icon_seamless": -0.3,
+   "ukmo_seamless": -1.0,
+   "meteofrance_seamless": 0.5,
+   "gem_seamless": 0.8,
+   "jma_gsm": -0.3,
+   "ecmwf_aifs025_single": 0.4
   },
-  "mu": 2.1064,
-  "sg": 1.0723
+  "mu": -1.5324,
+  "sg": 0.9887
  },
  {
   "istasyon": "M17120",
   "oncu": 5,
-  "saat_utc": 19,
+  "saat_utc": 23,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 1.1,
-   "gfs_seamless": 0.1,
-   "icon_seamless": 2.2,
-   "ukmo_seamless": 2.3,
-   "gem_seamless": 1.4,
-   "jma_gsm": 1.8,
-   "ecmwf_aifs025_single": 1.9
+   "ecmwf_ifs": 0.5,
+   "gfs_seamless": 0.5,
+   "icon_seamless": 0.6,
+   "ukmo_seamless": 0.2,
+   "gem_seamless": -0.7,
+   "jma_gsm": -0.8,
+   "ecmwf_aifs025_single": 0.7
   },
-  "mu": 1.8132,
-  "sg": 1.4812
+  "mu": 0.6114,
+  "sg": 1.5036
  },
  {
   "istasyon": "M17130",
   "oncu": 3,
-  "saat_utc": 2,
+  "saat_utc": 23,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 4.8,
-   "gfs_seamless": 6.0,
-   "icon_seamless": 6.7,
-   "ukmo_seamless": 6.5,
-   "meteofrance_seamless": 4.5,
-   "gem_seamless": 3.0,
-   "jma_gsm": 6.6,
-   "ecmwf_aifs025_single": 5.2
+   "ecmwf_ifs": 3.0,
+   "gfs_seamless": 6.3,
+   "icon_seamless": 4.9,
+   "ukmo_seamless": 6.7,
+   "meteofrance_seamless": 3.5,
+   "gem_seamless": 1.0,
+   "jma_gsm": 7.7,
+   "ecmwf_aifs025_single": 2.5
   },
-  "mu": 5.916,
-  "sg": 0.9639
+  "mu": 4.3835,
+  "sg": 1.3399
  },
  {
   "istasyon": "M17130",
@@ -1451,944 +1451,944 @@
   "saat_utc": 23,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -0.4,
-   "gfs_seamless": 0.2,
-   "icon_seamless": -0.4,
-   "ukmo_seamless": 0.0,
-   "gem_seamless": -4.6,
-   "jma_gsm": 0.3,
-   "ecmwf_aifs025_single": -0.5
+   "ecmwf_ifs": 3.6,
+   "gfs_seamless": 5.0,
+   "icon_seamless": 4.1,
+   "ukmo_seamless": 5.8,
+   "gem_seamless": 4.2,
+   "jma_gsm": 6.3,
+   "ecmwf_aifs025_single": 5.1
   },
-  "mu": 0.6037,
-  "sg": 1.2727
+  "mu": 5.9036,
+  "sg": 1.3198
  },
  {
   "istasyon": "M17135",
   "oncu": 0,
-  "saat_utc": 4,
+  "saat_utc": 6,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 6.8,
-   "gfs_seamless": 10.3,
-   "icon_seamless": 10.1,
-   "ukmo_seamless": 7.9,
-   "meteofrance_seamless": 10.1,
-   "gem_seamless": 7.6,
-   "jma_gsm": 12.4,
-   "ecmwf_aifs025_single": 9.6
+   "ecmwf_ifs": 9.1,
+   "gfs_seamless": 11.3,
+   "icon_seamless": 11.5,
+   "ukmo_seamless": 9.0,
+   "meteofrance_seamless": 10.8,
+   "gem_seamless": 10.4,
+   "jma_gsm": 13.1,
+   "ecmwf_aifs025_single": 11.2
   },
-  "mu": 10.3905,
-  "sg": 1.0926
+  "mu": 11.7458,
+  "sg": 1.2546
  },
  {
   "istasyon": "M17140",
   "oncu": 2,
-  "saat_utc": 23,
+  "saat_utc": 15,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -1.1,
-   "gfs_seamless": -0.6,
-   "icon_seamless": 0.7,
-   "ukmo_seamless": -0.2,
-   "meteofrance_seamless": 0.3,
-   "gem_seamless": -0.1,
-   "jma_gsm": 0.3,
-   "ecmwf_aifs025_single": -0.2
+   "ecmwf_ifs": -6.2,
+   "gfs_seamless": -6.9,
+   "icon_seamless": -6.6,
+   "ukmo_seamless": -5.4,
+   "meteofrance_seamless": -4.7,
+   "gem_seamless": -11.2,
+   "jma_gsm": -4.8,
+   "ecmwf_aifs025_single": -4.8
   },
-  "mu": -0.0765,
-  "sg": 1.2446
+  "mu": -5.5906,
+  "sg": 1.5014
  },
  {
   "istasyon": "M17155",
   "oncu": 2,
-  "saat_utc": 1,
+  "saat_utc": 20,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 8.5,
-   "gfs_seamless": 9.2,
-   "icon_seamless": 9.4,
-   "ukmo_seamless": 9.3,
-   "meteofrance_seamless": 9.7,
-   "gem_seamless": 8.0,
-   "jma_gsm": 9.0,
-   "ecmwf_aifs025_single": 6.8
+   "ecmwf_ifs": -1.3,
+   "gfs_seamless": 1.7,
+   "icon_seamless": -0.0,
+   "ukmo_seamless": -0.0,
+   "meteofrance_seamless": 1.0,
+   "gem_seamless": -6.3,
+   "jma_gsm": 1.4,
+   "ecmwf_aifs025_single": -2.2
   },
-  "mu": 9.1549,
-  "sg": 1.1801
+  "mu": -1.1712,
+  "sg": 1.6191
  },
  {
   "istasyon": "M17155",
   "oncu": 5,
-  "saat_utc": 15,
+  "saat_utc": 4,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": -0.8,
-   "gfs_seamless": -1.2,
-   "icon_seamless": 0.1,
-   "ukmo_seamless": 0.3,
-   "gem_seamless": -2.1,
-   "jma_gsm": 0.8,
-   "ecmwf_aifs025_single": 0.2
+   "ecmwf_ifs": -4.1,
+   "gfs_seamless": -7.5,
+   "icon_seamless": -5.5,
+   "ukmo_seamless": -4.1,
+   "gem_seamless": -12.8,
+   "jma_gsm": -2.4,
+   "ecmwf_aifs025_single": -4.4
   },
-  "mu": 0.5965,
-  "sg": 1.286
+  "mu": -5.4085,
+  "sg": 2.2674
  },
  {
   "istasyon": "M17165",
   "oncu": 1,
-  "saat_utc": 9,
+  "saat_utc": 15,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 10.0,
-   "gfs_seamless": 8.4,
-   "icon_seamless": 5.8,
-   "ukmo_seamless": 8.6,
-   "meteofrance_seamless": 7.7,
-   "gem_seamless": 8.1,
-   "jma_gsm": 9.0,
-   "ecmwf_aifs025_single": 5.6
+   "ecmwf_ifs": 7.1,
+   "gfs_seamless": 5.7,
+   "icon_seamless": 7.7,
+   "ukmo_seamless": 7.0,
+   "meteofrance_seamless": 5.7,
+   "gem_seamless": 6.3,
+   "jma_gsm": 8.7,
+   "ecmwf_aifs025_single": 6.4
   },
-  "mu": 7.2619,
-  "sg": 1.5491
+  "mu": 6.9094,
+  "sg": 1.5142
  },
  {
   "istasyon": "M17165",
   "oncu": 3,
-  "saat_utc": 8,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": 11.9,
-   "gfs_seamless": 12.1,
-   "icon_seamless": 11.7,
-   "ukmo_seamless": 11.7,
-   "meteofrance_seamless": 10.7,
-   "gem_seamless": 11.3,
-   "jma_gsm": 12.3,
-   "ecmwf_aifs025_single": 10.9
-  },
-  "mu": 12.15,
-  "sg": 1.6339
- },
- {
-  "istasyon": "M17203",
-  "oncu": 2,
-  "saat_utc": 2,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 10.9,
-   "gfs_seamless": 10.0,
-   "icon_seamless": 10.8,
-   "ukmo_seamless": 10.0,
-   "meteofrance_seamless": 10.3,
-   "gem_seamless": 10.8,
-   "jma_gsm": 13.2,
-   "ecmwf_aifs025_single": 12.7
-  },
-  "mu": 11.9855,
-  "sg": 1.435
- },
- {
-  "istasyon": "M17203",
-  "oncu": 4,
-  "saat_utc": 2,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 1.4,
-   "gfs_seamless": 3.9,
-   "icon_seamless": 0.9,
-   "ukmo_seamless": 3.1,
-   "gem_seamless": 1.0,
-   "jma_gsm": 0.3,
-   "ecmwf_aifs025_single": 1.1
-  },
-  "mu": 2.1702,
-  "sg": 1.9196
- },
- {
-  "istasyon": "M17203",
-  "oncu": 5,
-  "saat_utc": 18,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": 5.4,
-   "gfs_seamless": 5.4,
-   "icon_seamless": 7.0,
-   "ukmo_seamless": 7.7,
-   "gem_seamless": 6.1,
-   "jma_gsm": 8.3,
-   "ecmwf_aifs025_single": 5.7
-  },
-  "mu": 6.316,
-  "sg": 1.7884
- },
- {
-  "istasyon": "M17204",
-  "oncu": 0,
-  "saat_utc": 4,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 2.1,
-   "gfs_seamless": 3.9,
-   "icon_seamless": 3.5,
-   "ukmo_seamless": 3.2,
-   "meteofrance_seamless": 0.2,
-   "gem_seamless": 1.8,
-   "jma_gsm": 3.0,
-   "ecmwf_aifs025_single": 1.6
-  },
-  "mu": 2.6479,
-  "sg": 1.5384
- },
- {
-  "istasyon": "M17208",
-  "oncu": 4,
-  "saat_utc": 22,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 0.2,
-   "gfs_seamless": 1.4,
-   "icon_seamless": 0.5,
-   "ukmo_seamless": 3.7,
-   "gem_seamless": 0.6,
-   "jma_gsm": 4.0,
-   "ecmwf_aifs025_single": 3.3
-  },
-  "mu": 2.9562,
-  "sg": 1.5723
- },
- {
-  "istasyon": "M17210",
-  "oncu": 3,
   "saat_utc": 12,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 12.9,
-   "gfs_seamless": 12.6,
-   "icon_seamless": 12.3,
-   "ukmo_seamless": 12.8,
-   "meteofrance_seamless": 12.7,
-   "gem_seamless": 13.9,
-   "jma_gsm": 15.7,
-   "ecmwf_aifs025_single": 11.0
+   "ecmwf_ifs": 13.1,
+   "gfs_seamless": 12.7,
+   "icon_seamless": 13.4,
+   "ukmo_seamless": 15.6,
+   "meteofrance_seamless": 12.1,
+   "gem_seamless": 12.2,
+   "jma_gsm": 15.0,
+   "ecmwf_aifs025_single": 13.3
   },
-  "mu": 11.8179,
-  "sg": 1.34
+  "mu": 13.4103,
+  "sg": 1.7256
  },
  {
-  "istasyon": "M17232",
+  "istasyon": "M17203",
   "oncu": 2,
   "saat_utc": 14,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 18.2,
-   "gfs_seamless": 18.1,
-   "icon_seamless": 19.2,
-   "ukmo_seamless": 18.1,
-   "meteofrance_seamless": 20.0,
-   "gem_seamless": 19.5,
-   "jma_gsm": 18.8,
-   "ecmwf_aifs025_single": 20.2
+   "ecmwf_ifs": 12.1,
+   "gfs_seamless": 10.8,
+   "icon_seamless": 12.8,
+   "ukmo_seamless": 13.7,
+   "meteofrance_seamless": 10.9,
+   "gem_seamless": 12.0,
+   "jma_gsm": 13.6,
+   "ecmwf_aifs025_single": 14.0
   },
-  "mu": 19.2025,
-  "sg": 0.9271
+  "mu": 13.3946,
+  "sg": 1.3654
  },
  {
-  "istasyon": "M17232",
+  "istasyon": "M17203",
   "oncu": 4,
-  "saat_utc": 8,
+  "saat_utc": 16,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 16.3,
-   "gfs_seamless": 15.1,
-   "icon_seamless": 17.6,
-   "ukmo_seamless": 15.0,
-   "gem_seamless": 12.9,
-   "jma_gsm": 14.6,
-   "ecmwf_aifs025_single": 12.7
+   "ecmwf_ifs": -0.9,
+   "gfs_seamless": -3.0,
+   "icon_seamless": -1.6,
+   "ukmo_seamless": -1.5,
+   "gem_seamless": -4.4,
+   "jma_gsm": 0.1,
+   "ecmwf_aifs025_single": -1.0
   },
-  "mu": 16.6715,
-  "sg": 1.1782
+  "mu": 0.6934,
+  "sg": 1.3926
  },
  {
-  "istasyon": "M17232",
+  "istasyon": "M17203",
   "oncu": 5,
   "saat_utc": 21,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 19.7,
-   "gfs_seamless": 18.5,
-   "icon_seamless": 20.9,
-   "ukmo_seamless": 18.8,
-   "gem_seamless": 19.8,
-   "jma_gsm": 18.2,
-   "ecmwf_aifs025_single": 21.1
+   "ecmwf_ifs": 2.3,
+   "gfs_seamless": 2.4,
+   "icon_seamless": 1.5,
+   "ukmo_seamless": 4.5,
+   "gem_seamless": 1.2,
+   "jma_gsm": 4.0,
+   "ecmwf_aifs025_single": 2.9
   },
-  "mu": 21.5926,
-  "sg": 1.1893
+  "mu": 3.658,
+  "sg": 1.9172
  },
  {
-  "istasyon": "M17242",
-  "oncu": 1,
-  "saat_utc": 8,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": 3.5,
-   "gfs_seamless": 4.7,
-   "icon_seamless": 3.6,
-   "ukmo_seamless": 3.3,
-   "meteofrance_seamless": 2.5,
-   "gem_seamless": 3.6,
-   "jma_gsm": 1.9,
-   "ecmwf_aifs025_single": 1.7
-  },
-  "mu": 3.318,
-  "sg": 1.1999
- },
- {
-  "istasyon": "M17242",
-  "oncu": 2,
-  "saat_utc": 17,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 13.1,
-   "gfs_seamless": 12.3,
-   "icon_seamless": 14.6,
-   "ukmo_seamless": 11.7,
-   "meteofrance_seamless": 14.9,
-   "gem_seamless": 13.9,
-   "jma_gsm": 14.5,
-   "ecmwf_aifs025_single": 14.4
-  },
-  "mu": 13.875,
-  "sg": 1.3767
- },
- {
-  "istasyon": "M17242",
-  "oncu": 5,
-  "saat_utc": 10,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": 6.5,
-   "gfs_seamless": 8.3,
-   "icon_seamless": 8.4,
-   "ukmo_seamless": 9.1,
-   "gem_seamless": 6.5,
-   "jma_gsm": 7.9,
-   "ecmwf_aifs025_single": 5.8
-  },
-  "mu": 6.9268,
-  "sg": 1.5945
- },
- {
-  "istasyon": "M17242",
-  "oncu": 6,
-  "saat_utc": 23,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": -1.6,
-   "gfs_seamless": -3.3,
-   "icon_seamless": -0.3,
-   "ukmo_seamless": 1.8,
-   "gem_seamless": -10.0,
-   "jma_gsm": 4.1,
-   "ecmwf_aifs025_single": -1.7
-  },
-  "mu": -2.7402,
-  "sg": 2.7876
- },
- {
-  "istasyon": "M17250",
-  "oncu": 5,
-  "saat_utc": 13,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": 7.9,
-   "gfs_seamless": 10.1,
-   "icon_seamless": 12.0,
-   "ukmo_seamless": 10.6,
-   "gem_seamless": 9.4,
-   "jma_gsm": 13.4,
-   "ecmwf_aifs025_single": 10.9
-  },
-  "mu": 11.2053,
-  "sg": 1.9749
- },
- {
-  "istasyon": "M17261",
-  "oncu": 6,
-  "saat_utc": 17,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 13.4,
-   "gfs_seamless": 15.3,
-   "icon_seamless": 14.7,
-   "ukmo_seamless": 14.7,
-   "gem_seamless": 15.0,
-   "jma_gsm": 14.3,
-   "ecmwf_aifs025_single": 15.9
-  },
-  "mu": 15.9444,
-  "sg": 1.5718
- },
- {
-  "istasyon": "M17265",
+  "istasyon": "M17204",
   "oncu": 0,
-  "saat_utc": 14,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 15.7,
-   "gfs_seamless": 15.6,
-   "icon_seamless": 16.5,
-   "ukmo_seamless": 15.9,
-   "meteofrance_seamless": 15.4,
-   "gem_seamless": 15.1,
-   "jma_gsm": 16.1,
-   "ecmwf_aifs025_single": 16.4
-  },
-  "mu": 16.3327,
-  "sg": 0.8693
- },
- {
-  "istasyon": "M17270",
-  "oncu": 2,
-  "saat_utc": 11,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 14.9,
-   "gfs_seamless": 15.6,
-   "icon_seamless": 15.3,
-   "ukmo_seamless": 14.7,
-   "meteofrance_seamless": 13.1,
-   "gem_seamless": 16.5,
-   "jma_gsm": 16.6,
-   "ecmwf_aifs025_single": 15.1
-  },
-  "mu": 15.7355,
-  "sg": 1.0659
- },
- {
-  "istasyon": "M17270",
-  "oncu": 3,
-  "saat_utc": 13,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": 17.2,
-   "gfs_seamless": 16.0,
-   "icon_seamless": 13.7,
-   "ukmo_seamless": 16.5,
-   "meteofrance_seamless": 16.0,
-   "gem_seamless": 17.9,
-   "jma_gsm": 18.6,
-   "ecmwf_aifs025_single": 16.5
-  },
-  "mu": 17.3996,
-  "sg": 1.2912
- },
- {
-  "istasyon": "M17275",
-  "oncu": 4,
-  "saat_utc": 3,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 9.0,
-   "gfs_seamless": 10.1,
-   "icon_seamless": 10.8,
-   "ukmo_seamless": 10.1,
-   "gem_seamless": 8.7,
-   "jma_gsm": 12.1,
-   "ecmwf_aifs025_single": 10.2
-  },
-  "mu": 11.4199,
-  "sg": 1.5957
- },
- {
-  "istasyon": "M17275",
-  "oncu": 6,
-  "saat_utc": 20,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 9.1,
-   "gfs_seamless": 10.4,
-   "icon_seamless": 10.2,
-   "ukmo_seamless": 8.1,
-   "gem_seamless": 5.9,
-   "jma_gsm": 9.5,
-   "ecmwf_aifs025_single": 9.2
-  },
-  "mu": 10.9747,
-  "sg": 1.6258
- },
- {
-  "istasyon": "M17292",
-  "oncu": 3,
-  "saat_utc": 5,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": 8.8,
-   "gfs_seamless": 7.9,
-   "icon_seamless": 11.3,
-   "ukmo_seamless": 8.0,
-   "meteofrance_seamless": 9.0,
-   "gem_seamless": 8.4,
-   "jma_gsm": 6.9,
-   "ecmwf_aifs025_single": 6.8
-  },
-  "mu": 7.5605,
-  "sg": 1.6938
- },
- {
-  "istasyon": "M17292",
-  "oncu": 5,
-  "saat_utc": 20,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": 8.2,
-   "gfs_seamless": 10.3,
-   "icon_seamless": 7.1,
-   "ukmo_seamless": 8.8,
-   "gem_seamless": 6.1,
-   "jma_gsm": 7.3,
-   "ecmwf_aifs025_single": 7.2
-  },
-  "mu": 8.123,
-  "sg": 1.8696
- },
- {
-  "istasyon": "M17310",
-  "oncu": 4,
   "saat_utc": 10,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 21.2,
-   "gfs_seamless": 20.9,
-   "icon_seamless": 22.1,
-   "ukmo_seamless": 20.8,
-   "gem_seamless": 21.6,
-   "jma_gsm": 19.1,
-   "ecmwf_aifs025_single": 19.4
+   "ecmwf_ifs": -4.2,
+   "gfs_seamless": -4.8,
+   "icon_seamless": -2.4,
+   "ukmo_seamless": -1.4,
+   "meteofrance_seamless": -2.9,
+   "gem_seamless": -4.2,
+   "jma_gsm": -5.1,
+   "ecmwf_aifs025_single": -5.6
   },
-  "mu": 22.9073,
-  "sg": 1.0231
+  "mu": -2.6012,
+  "sg": 1.2644
  },
  {
-  "istasyon": "M17340",
-  "oncu": 0,
-  "saat_utc": 1,
+  "istasyon": "M17208",
+  "oncu": 4,
+  "saat_utc": 7,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 9.0,
-   "gfs_seamless": 11.1,
-   "icon_seamless": 10.1,
-   "ukmo_seamless": 13.0,
-   "meteofrance_seamless": 12.4,
-   "gem_seamless": 12.8,
-   "jma_gsm": 13.5,
-   "ecmwf_aifs025_single": 10.0
+   "ecmwf_ifs": 0.8,
+   "gfs_seamless": 1.7,
+   "icon_seamless": 0.9,
+   "ukmo_seamless": 2.3,
+   "gem_seamless": 1.3,
+   "jma_gsm": 0.2,
+   "ecmwf_aifs025_single": 1.3
   },
-  "mu": 11.1409,
-  "sg": 0.9603
+  "mu": 1.6035,
+  "sg": 1.4407
  },
  {
-  "istasyon": "M17340",
-  "oncu": 2,
-  "saat_utc": 14,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 16.2,
-   "gfs_seamless": 17.3,
-   "icon_seamless": 18.7,
-   "ukmo_seamless": 17.8,
-   "meteofrance_seamless": 18.6,
-   "gem_seamless": 16.2,
-   "jma_gsm": 16.4,
-   "ecmwf_aifs025_single": 15.7
-  },
-  "mu": 19.1638,
-  "sg": 0.792
- },
- {
-  "istasyon": "M17351",
-  "oncu": 5,
-  "saat_utc": 20,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": 10.9,
-   "gfs_seamless": 11.4,
-   "icon_seamless": 8.3,
-   "ukmo_seamless": 11.1,
-   "gem_seamless": 4.3,
-   "jma_gsm": 11.4,
-   "ecmwf_aifs025_single": 9.0
-  },
-  "mu": 9.8864,
-  "sg": 1.8567
- },
- {
-  "istasyon": "M17351",
-  "oncu": 6,
-  "saat_utc": 15,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 12.2,
-   "gfs_seamless": 10.9,
-   "icon_seamless": 13.5,
-   "ukmo_seamless": 15.1,
-   "gem_seamless": 8.0,
-   "jma_gsm": 15.5,
-   "ecmwf_aifs025_single": 12.5
-  },
-  "mu": 12.3029,
-  "sg": 1.9345
- },
- {
-  "istasyon": "M17042",
+  "istasyon": "M17210",
   "oncu": 3,
-  "saat_utc": 9,
+  "saat_utc": 13,
   "ay": 1,
   "modeller": {
    "ecmwf_ifs": 6.9,
-   "gfs_seamless": 7.1,
-   "icon_seamless": 7.0,
-   "ukmo_seamless": 8.1,
-   "meteofrance_seamless": 8.2,
-   "gem_seamless": 9.2,
-   "jma_gsm": 8.7,
-   "ecmwf_aifs025_single": 7.2
+   "gfs_seamless": 5.5,
+   "icon_seamless": 5.9,
+   "ukmo_seamless": 6.1,
+   "meteofrance_seamless": 7.4,
+   "gem_seamless": 6.6,
+   "jma_gsm": 7.5,
+   "ecmwf_aifs025_single": 6.7
   },
-  "mu": 8.1825,
-  "sg": 1.9278
+  "mu": 6.3018,
+  "sg": 1.2176
  },
  {
-  "istasyon": "M17042",
-  "oncu": 5,
-  "saat_utc": 19,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": 8.6,
-   "gfs_seamless": 7.6,
-   "icon_seamless": 10.8,
-   "ukmo_seamless": 8.3,
-   "gem_seamless": 10.2,
-   "jma_gsm": 10.8,
-   "ecmwf_aifs025_single": 7.8
-  },
-  "mu": 9.1012,
-  "sg": 2.1912
- },
- {
-  "istasyon": "M17061",
-  "oncu": 1,
-  "saat_utc": 3,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": 14.0,
-   "gfs_seamless": 14.8,
-   "icon_seamless": 14.8,
-   "ukmo_seamless": 14.8,
-   "meteofrance_seamless": 15.2,
-   "gem_seamless": 15.6,
-   "jma_gsm": 16.0,
-   "ecmwf_aifs025_single": 14.3
-  },
-  "mu": 14.5243,
-  "sg": 0.9554
- },
- {
-  "istasyon": "M17160",
+  "istasyon": "M17232",
   "oncu": 2,
-  "saat_utc": 20,
+  "saat_utc": 17,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 2.7,
-   "gfs_seamless": 6.3,
-   "icon_seamless": 5.8,
-   "ukmo_seamless": 3.7,
-   "meteofrance_seamless": 3.6,
-   "gem_seamless": 3.5,
-   "jma_gsm": 8.1,
-   "ecmwf_aifs025_single": 4.9
+   "ecmwf_ifs": 18.7,
+   "gfs_seamless": 18.6,
+   "icon_seamless": 19.8,
+   "ukmo_seamless": 18.0,
+   "meteofrance_seamless": 20.2,
+   "gem_seamless": 16.8,
+   "jma_gsm": 18.7,
+   "ecmwf_aifs025_single": 19.9
   },
-  "mu": 4.5024,
-  "sg": 1.4961
+  "mu": 20.219,
+  "sg": 1.0283
  },
  {
-  "istasyon": "M17240",
-  "oncu": 1,
-  "saat_utc": 10,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": 8.6,
-   "gfs_seamless": 5.4,
-   "icon_seamless": 7.8,
-   "ukmo_seamless": 6.9,
-   "meteofrance_seamless": 7.0,
-   "gem_seamless": 5.8,
-   "jma_gsm": 5.4,
-   "ecmwf_aifs025_single": 6.5
-  },
-  "mu": 8.1567,
-  "sg": 1.0889
- },
- {
-  "istasyon": "M17240",
-  "oncu": 6,
-  "saat_utc": 8,
+  "istasyon": "M17232",
+  "oncu": 4,
+  "saat_utc": 0,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 7.6,
-   "gfs_seamless": 11.6,
-   "icon_seamless": 8.1,
-   "ukmo_seamless": 8.3,
-   "gem_seamless": 6.5,
-   "jma_gsm": 5.5,
-   "ecmwf_aifs025_single": 7.1
+   "ecmwf_ifs": 6.2,
+   "gfs_seamless": 6.2,
+   "icon_seamless": 9.9,
+   "ukmo_seamless": 6.2,
+   "gem_seamless": 9.0,
+   "jma_gsm": 6.2,
+   "ecmwf_aifs025_single": 7.5
   },
-  "mu": 8.9798,
-  "sg": 1.741
+  "mu": 8.7876,
+  "sg": 1.3297
  },
  {
-  "istasyon": "M17330",
-  "oncu": 1,
-  "saat_utc": 20,
+  "istasyon": "M17232",
+  "oncu": 5,
+  "saat_utc": 7,
   "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 19.3,
+   "gfs_seamless": 19.2,
+   "icon_seamless": 19.7,
+   "ukmo_seamless": 18.0,
+   "gem_seamless": 19.9,
+   "jma_gsm": 18.2,
+   "ecmwf_aifs025_single": 20.3
+  },
+  "mu": 21.5928,
+  "sg": 1.2201
+ },
+ {
+  "istasyon": "M17242",
+  "oncu": 1,
+  "saat_utc": 7,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": -0.5,
+   "gfs_seamless": 0.2,
+   "icon_seamless": -0.5,
+   "ukmo_seamless": -0.5,
+   "meteofrance_seamless": -1.6,
+   "gem_seamless": -1.7,
+   "jma_gsm": -0.6,
+   "ecmwf_aifs025_single": -0.4
+  },
+  "mu": -0.5561,
+  "sg": 1.1947
+ },
+ {
+  "istasyon": "M17242",
+  "oncu": 2,
+  "saat_utc": 0,
+  "ay": 12,
   "modeller": {
    "ecmwf_ifs": 11.5,
-   "gfs_seamless": 14.6,
-   "icon_seamless": 13.4,
-   "ukmo_seamless": 12.0,
-   "meteofrance_seamless": 14.1,
-   "gem_seamless": 13.5,
-   "jma_gsm": 16.0,
-   "ecmwf_aifs025_single": 14.4
+   "gfs_seamless": 10.3,
+   "icon_seamless": 12.3,
+   "ukmo_seamless": 12.3,
+   "meteofrance_seamless": 11.7,
+   "gem_seamless": 7.5,
+   "jma_gsm": 13.8,
+   "ecmwf_aifs025_single": 13.1
   },
-  "mu": 14.0203,
-  "sg": 1.1729
+  "mu": 11.6885,
+  "sg": 1.3119
  },
  {
-  "istasyon": "M17234",
-  "oncu": 1,
-  "saat_utc": 9,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": 10.6,
-   "gfs_seamless": 10.9,
-   "icon_seamless": 9.3,
-   "ukmo_seamless": 11.1,
-   "meteofrance_seamless": 11.6,
-   "gem_seamless": 9.5,
-   "jma_gsm": 8.5,
-   "ecmwf_aifs025_single": 9.4
-  },
-  "mu": 10.5646,
-  "sg": 1.0546
- },
- {
-  "istasyon": "M17234",
-  "oncu": 4,
-  "saat_utc": 14,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 16.4,
-   "gfs_seamless": 18.5,
-   "icon_seamless": 18.5,
-   "ukmo_seamless": 17.6,
-   "gem_seamless": 17.3,
-   "jma_gsm": 17.3,
-   "ecmwf_aifs025_single": 20.0
-  },
-  "mu": 19.3875,
-  "sg": 0.985
- },
- {
-  "istasyon": "M17234",
-  "oncu": 5,
-  "saat_utc": 15,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": 14.9,
-   "gfs_seamless": 14.7,
-   "icon_seamless": 18.2,
-   "ukmo_seamless": 15.7,
-   "gem_seamless": 14.2,
-   "jma_gsm": 18.2,
-   "ecmwf_aifs025_single": 16.5
-  },
-  "mu": 16.8761,
-  "sg": 1.1378
- },
- {
-  "istasyon": "M17234",
-  "oncu": 6,
-  "saat_utc": 13,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 22.3,
-   "gfs_seamless": 22.7,
-   "icon_seamless": 23.1,
-   "ukmo_seamless": 23.7,
-   "gem_seamless": 23.3,
-   "jma_gsm": 21.6,
-   "ecmwf_aifs025_single": 25.4
-  },
-  "mu": 24.4842,
-  "sg": 1.2807
- },
- {
-  "istasyon": "M17320",
-  "oncu": 2,
-  "saat_utc": 5,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 9.8,
-   "gfs_seamless": 13.4,
-   "icon_seamless": 12.9,
-   "ukmo_seamless": 12.4,
-   "meteofrance_seamless": 12.3,
-   "gem_seamless": 11.9,
-   "jma_gsm": 17.2,
-   "ecmwf_aifs025_single": 14.2
-  },
-  "mu": 13.341,
-  "sg": 1.2287
- },
- {
-  "istasyon": "M17320",
-  "oncu": 3,
-  "saat_utc": 17,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": 11.6,
-   "gfs_seamless": 10.8,
-   "icon_seamless": 12.4,
-   "ukmo_seamless": 12.2,
-   "meteofrance_seamless": 13.9,
-   "gem_seamless": 10.9,
-   "jma_gsm": 15.7,
-   "ecmwf_aifs025_single": 12.8
-  },
-  "mu": 13.229,
-  "sg": 1.2965
- },
- {
-  "istasyon": "M17320",
+  "istasyon": "M17242",
   "oncu": 5,
   "saat_utc": 0,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 11.2,
-   "gfs_seamless": 11.6,
-   "icon_seamless": 14.2,
-   "ukmo_seamless": 14.4,
-   "gem_seamless": 10.2,
-   "jma_gsm": 17.2,
-   "ecmwf_aifs025_single": 12.6
+   "ecmwf_ifs": -4.2,
+   "gfs_seamless": -1.0,
+   "icon_seamless": -2.0,
+   "ukmo_seamless": -1.5,
+   "gem_seamless": -10.0,
+   "jma_gsm": -2.6,
+   "ecmwf_aifs025_single": 1.1
   },
-  "mu": 12.4578,
-  "sg": 1.6048
+  "mu": -1.8242,
+  "sg": 2.0638
  },
  {
-  "istasyon": "M17046",
-  "oncu": 0,
-  "saat_utc": 19,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": -0.5,
-   "gfs_seamless": -2.3,
-   "icon_seamless": -1.8,
-   "ukmo_seamless": -1.4,
-   "meteofrance_seamless": 0.8,
-   "gem_seamless": -1.4,
-   "jma_gsm": -1.2,
-   "ecmwf_aifs025_single": -1.8
-  },
-  "mu": 1.0276,
-  "sg": 2.0173
- },
- {
-  "istasyon": "M17046",
-  "oncu": 5,
-  "saat_utc": 12,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": 5.2,
-   "gfs_seamless": 1.6,
-   "icon_seamless": 4.4,
-   "ukmo_seamless": 5.3,
-   "gem_seamless": 3.6,
-   "jma_gsm": 7.6,
-   "ecmwf_aifs025_single": 3.3
-  },
-  "mu": 1.6364,
-  "sg": 2.1496
- },
- {
-  "istasyon": "M17046",
+  "istasyon": "M17242",
   "oncu": 6,
-  "saat_utc": 1,
+  "saat_utc": 15,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 1.4,
-   "gfs_seamless": -1.9,
-   "icon_seamless": -2.8,
-   "ukmo_seamless": 0.8,
-   "gem_seamless": -0.9,
+   "ecmwf_ifs": -3.5,
+   "gfs_seamless": -3.9,
+   "icon_seamless": -3.2,
+   "ukmo_seamless": -11.7,
+   "gem_seamless": -6.7,
    "jma_gsm": -2.9,
-   "ecmwf_aifs025_single": -0.4
+   "ecmwf_aifs025_single": -2.5
   },
-  "mu": 0.8056,
-  "sg": 3.0411
+  "mu": -3.3687,
+  "sg": 2.7211
  },
  {
-  "istasyon": "M17020",
-  "oncu": 1,
-  "saat_utc": 16,
+  "istasyon": "M17250",
+  "oncu": 5,
+  "saat_utc": 10,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 9.3,
-   "gfs_seamless": 8.2,
-   "icon_seamless": 9.0,
-   "ukmo_seamless": 7.6,
-   "meteofrance_seamless": 8.4,
-   "gem_seamless": 8.8,
-   "jma_gsm": 9.0,
-   "ecmwf_aifs025_single": 8.6
+   "ecmwf_ifs": 13.9,
+   "gfs_seamless": 12.6,
+   "icon_seamless": 12.0,
+   "ukmo_seamless": 10.8,
+   "gem_seamless": 12.4,
+   "jma_gsm": 10.9,
+   "ecmwf_aifs025_single": 10.1
   },
-  "mu": 11.1352,
-  "sg": 1.5607
+  "mu": 12.1251,
+  "sg": 1.7149
  },
  {
-  "istasyon": "M17020",
-  "oncu": 4,
-  "saat_utc": 19,
+  "istasyon": "M17261",
+  "oncu": 6,
+  "saat_utc": 12,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 4.9,
-   "gfs_seamless": 6.1,
-   "icon_seamless": 4.3,
-   "ukmo_seamless": 5.9,
-   "gem_seamless": 1.6,
-   "jma_gsm": 5.1,
-   "ecmwf_aifs025_single": 4.4
+   "ecmwf_ifs": 15.5,
+   "gfs_seamless": 15.4,
+   "icon_seamless": 14.1,
+   "ukmo_seamless": 15.0,
+   "gem_seamless": 13.2,
+   "jma_gsm": 15.5,
+   "ecmwf_aifs025_single": 15.1
   },
-  "mu": 5.3315,
-  "sg": 1.6699
+  "mu": 16.2265,
+  "sg": 1.4894
  },
  {
-  "istasyon": "M17089",
+  "istasyon": "M17265",
+  "oncu": 0,
+  "saat_utc": 7,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 13.7,
+   "gfs_seamless": 13.5,
+   "icon_seamless": 13.6,
+   "ukmo_seamless": 13.7,
+   "meteofrance_seamless": 13.5,
+   "gem_seamless": 13.6,
+   "jma_gsm": 14.7,
+   "ecmwf_aifs025_single": 12.9
+  },
+  "mu": 14.5187,
+  "sg": 0.9932
+ },
+ {
+  "istasyon": "M17270",
+  "oncu": 2,
+  "saat_utc": 21,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 8.3,
+   "gfs_seamless": 10.6,
+   "icon_seamless": 7.5,
+   "ukmo_seamless": 9.0,
+   "meteofrance_seamless": 8.5,
+   "gem_seamless": 5.5,
+   "jma_gsm": 7.7,
+   "ecmwf_aifs025_single": 7.7
+  },
+  "mu": 9.7642,
+  "sg": 0.9469
+ },
+ {
+  "istasyon": "M17270",
+  "oncu": 3,
+  "saat_utc": 13,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 12.9,
+   "gfs_seamless": 13.0,
+   "icon_seamless": 13.1,
+   "ukmo_seamless": 11.5,
+   "meteofrance_seamless": 12.0,
+   "gem_seamless": 12.4,
+   "jma_gsm": 14.3,
+   "ecmwf_aifs025_single": 13.0
+  },
+  "mu": 13.5216,
+  "sg": 1.0276
+ },
+ {
+  "istasyon": "M17275",
+  "oncu": 4,
+  "saat_utc": 4,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 9.5,
+   "gfs_seamless": 10.0,
+   "icon_seamless": 10.8,
+   "ukmo_seamless": 10.1,
+   "gem_seamless": 9.1,
+   "jma_gsm": 12.2,
+   "ecmwf_aifs025_single": 10.4
+  },
+  "mu": 11.2913,
+  "sg": 1.5702
+ },
+ {
+  "istasyon": "M17275",
   "oncu": 6,
   "saat_utc": 23,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 0.3,
-   "gfs_seamless": 2.2,
-   "icon_seamless": 1.8,
-   "ukmo_seamless": 2.2,
-   "gem_seamless": 2.5,
-   "jma_gsm": 2.9,
-   "ecmwf_aifs025_single": -1.0
+   "ecmwf_ifs": 1.9,
+   "gfs_seamless": 7.4,
+   "icon_seamless": 3.1,
+   "ukmo_seamless": 0.7,
+   "gem_seamless": -2.2,
+   "jma_gsm": 6.6,
+   "ecmwf_aifs025_single": 0.2
   },
-  "mu": 2.0392,
-  "sg": 1.8924
+  "mu": 5.4114,
+  "sg": 2.1927
+ },
+ {
+  "istasyon": "M17292",
+  "oncu": 3,
+  "saat_utc": 20,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 4.1,
+   "gfs_seamless": 7.7,
+   "icon_seamless": 7.6,
+   "ukmo_seamless": 4.7,
+   "meteofrance_seamless": 7.1,
+   "gem_seamless": 5.7,
+   "jma_gsm": 6.3,
+   "ecmwf_aifs025_single": 4.8
+  },
+  "mu": 6.8009,
+  "sg": 1.5804
+ },
+ {
+  "istasyon": "M17292",
+  "oncu": 5,
+  "saat_utc": 2,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 11.7,
+   "gfs_seamless": 11.9,
+   "icon_seamless": 10.6,
+   "ukmo_seamless": 9.5,
+   "gem_seamless": 11.9,
+   "jma_gsm": 10.7,
+   "ecmwf_aifs025_single": 11.6
+  },
+  "mu": 11.1654,
+  "sg": 1.5109
+ },
+ {
+  "istasyon": "M17310",
+  "oncu": 4,
+  "saat_utc": 22,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 13.5,
+   "gfs_seamless": 14.3,
+   "icon_seamless": 16.4,
+   "ukmo_seamless": 13.9,
+   "gem_seamless": 15.1,
+   "jma_gsm": 14.8,
+   "ecmwf_aifs025_single": 16.0
+  },
+  "mu": 16.8542,
+  "sg": 0.9031
+ },
+ {
+  "istasyon": "M17340",
+  "oncu": 0,
+  "saat_utc": 16,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 17.2,
+   "gfs_seamless": 17.3,
+   "icon_seamless": 16.9,
+   "ukmo_seamless": 19.4,
+   "meteofrance_seamless": 19.7,
+   "gem_seamless": 18.2,
+   "jma_gsm": 18.5,
+   "ecmwf_aifs025_single": 16.3
+  },
+  "mu": 18.6481,
+  "sg": 0.796
+ },
+ {
+  "istasyon": "M17340",
+  "oncu": 2,
+  "saat_utc": 1,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 13.8,
+   "gfs_seamless": 14.5,
+   "icon_seamless": 12.6,
+   "ukmo_seamless": 15.6,
+   "meteofrance_seamless": 16.3,
+   "gem_seamless": 15.0,
+   "jma_gsm": 16.0,
+   "ecmwf_aifs025_single": 14.2
+  },
+  "mu": 14.8401,
+  "sg": 1.271
+ },
+ {
+  "istasyon": "M17351",
+  "oncu": 5,
+  "saat_utc": 18,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 8.9,
+   "gfs_seamless": 7.4,
+   "icon_seamless": 11.1,
+   "ukmo_seamless": 10.4,
+   "gem_seamless": 7.0,
+   "jma_gsm": 12.0,
+   "ecmwf_aifs025_single": 10.0
+  },
+  "mu": 10.09,
+  "sg": 1.2498
+ },
+ {
+  "istasyon": "M17351",
+  "oncu": 6,
+  "saat_utc": 1,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 7.6,
+   "gfs_seamless": 3.8,
+   "icon_seamless": 8.5,
+   "ukmo_seamless": 7.4,
+   "gem_seamless": 4.0,
+   "jma_gsm": 5.1,
+   "ecmwf_aifs025_single": 7.2
+  },
+  "mu": 6.8,
+  "sg": 1.7601
+ },
+ {
+  "istasyon": "M17042",
+  "oncu": 3,
+  "saat_utc": 18,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 12.6,
+   "gfs_seamless": 8.6,
+   "icon_seamless": 14.1,
+   "ukmo_seamless": 12.6,
+   "meteofrance_seamless": 13.4,
+   "gem_seamless": 13.0,
+   "jma_gsm": 8.8,
+   "ecmwf_aifs025_single": 12.5
+  },
+  "mu": 14.7351,
+  "sg": 2.2163
+ },
+ {
+  "istasyon": "M17042",
+  "oncu": 5,
+  "saat_utc": 13,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 8.8,
+   "gfs_seamless": 7.7,
+   "icon_seamless": 8.0,
+   "ukmo_seamless": 10.0,
+   "gem_seamless": 8.3,
+   "jma_gsm": 9.8,
+   "ecmwf_aifs025_single": 7.4
+  },
+  "mu": 8.5969,
+  "sg": 1.9201
+ },
+ {
+  "istasyon": "M17061",
+  "oncu": 1,
+  "saat_utc": 15,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 11.0,
+   "gfs_seamless": 13.3,
+   "icon_seamless": 13.4,
+   "ukmo_seamless": 12.0,
+   "meteofrance_seamless": 14.2,
+   "gem_seamless": 12.7,
+   "jma_gsm": 15.2,
+   "ecmwf_aifs025_single": 14.2
+  },
+  "mu": 12.5533,
+  "sg": 1.0293
+ },
+ {
+  "istasyon": "M17160",
+  "oncu": 2,
+  "saat_utc": 3,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 2.1,
+   "gfs_seamless": 2.3,
+   "icon_seamless": 3.2,
+   "ukmo_seamless": 1.7,
+   "meteofrance_seamless": 1.4,
+   "gem_seamless": 1.4,
+   "jma_gsm": 1.2,
+   "ecmwf_aifs025_single": 2.4
+  },
+  "mu": 1.8072,
+  "sg": 1.3922
+ },
+ {
+  "istasyon": "M17240",
+  "oncu": 1,
+  "saat_utc": 17,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": -0.5,
+   "gfs_seamless": 0.4,
+   "icon_seamless": 2.3,
+   "ukmo_seamless": 4.6,
+   "meteofrance_seamless": 3.5,
+   "gem_seamless": -2.4,
+   "jma_gsm": 2.6,
+   "ecmwf_aifs025_single": 2.7
+  },
+  "mu": 3.4312,
+  "sg": 1.5827
+ },
+ {
+  "istasyon": "M17240",
+  "oncu": 6,
+  "saat_utc": 14,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 8.5,
+   "gfs_seamless": 8.7,
+   "icon_seamless": 8.6,
+   "ukmo_seamless": 10.6,
+   "gem_seamless": 6.5,
+   "jma_gsm": 5.1,
+   "ecmwf_aifs025_single": 5.6
+  },
+  "mu": 7.3994,
+  "sg": 2.0592
+ },
+ {
+  "istasyon": "M17330",
+  "oncu": 1,
+  "saat_utc": 3,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 7.2,
+   "gfs_seamless": 9.4,
+   "icon_seamless": 10.2,
+   "ukmo_seamless": 10.5,
+   "meteofrance_seamless": 9.9,
+   "gem_seamless": 6.5,
+   "jma_gsm": 12.1,
+   "ecmwf_aifs025_single": 10.1
+  },
+  "mu": 10.3066,
+  "sg": 1.2398
+ },
+ {
+  "istasyon": "M17234",
+  "oncu": 1,
+  "saat_utc": 3,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 7.6,
+   "gfs_seamless": 10.8,
+   "icon_seamless": 10.6,
+   "ukmo_seamless": 10.5,
+   "meteofrance_seamless": 9.5,
+   "gem_seamless": 6.9,
+   "jma_gsm": 11.0,
+   "ecmwf_aifs025_single": 10.7
+  },
+  "mu": 10.604,
+  "sg": 1.0627
+ },
+ {
+  "istasyon": "M17234",
+  "oncu": 4,
+  "saat_utc": 17,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 15.1,
+   "gfs_seamless": 17.4,
+   "icon_seamless": 17.0,
+   "ukmo_seamless": 17.0,
+   "gem_seamless": 18.7,
+   "jma_gsm": 17.8,
+   "ecmwf_aifs025_single": 20.0
+  },
+  "mu": 19.0161,
+  "sg": 1.5381
+ },
+ {
+  "istasyon": "M17234",
+  "oncu": 5,
+  "saat_utc": 21,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 5.1,
+   "gfs_seamless": 5.0,
+   "icon_seamless": 4.9,
+   "ukmo_seamless": 6.1,
+   "gem_seamless": 1.0,
+   "jma_gsm": 8.3,
+   "ecmwf_aifs025_single": 6.3
+  },
+  "mu": 6.7517,
+  "sg": 1.1252
+ },
+ {
+  "istasyon": "M17234",
+  "oncu": 6,
+  "saat_utc": 19,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 17.0,
+   "gfs_seamless": 17.6,
+   "icon_seamless": 16.4,
+   "ukmo_seamless": 19.0,
+   "gem_seamless": 19.1,
+   "jma_gsm": 18.5,
+   "ecmwf_aifs025_single": 19.8
+  },
+  "mu": 19.3046,
+  "sg": 1.5312
+ },
+ {
+  "istasyon": "M17320",
+  "oncu": 2,
+  "saat_utc": 23,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 14.5,
+   "gfs_seamless": 17.4,
+   "icon_seamless": 15.4,
+   "ukmo_seamless": 15.9,
+   "meteofrance_seamless": 16.4,
+   "gem_seamless": 16.3,
+   "jma_gsm": 20.3,
+   "ecmwf_aifs025_single": 17.0
+  },
+  "mu": 16.6685,
+  "sg": 0.9886
+ },
+ {
+  "istasyon": "M17320",
+  "oncu": 3,
+  "saat_utc": 4,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 8.0,
+   "gfs_seamless": 10.3,
+   "icon_seamless": 11.4,
+   "ukmo_seamless": 10.4,
+   "meteofrance_seamless": 10.8,
+   "gem_seamless": 10.3,
+   "jma_gsm": 13.3,
+   "ecmwf_aifs025_single": 10.6
+  },
+  "mu": 10.3454,
+  "sg": 1.0764
+ },
+ {
+  "istasyon": "M17320",
+  "oncu": 5,
+  "saat_utc": 6,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 9.0,
+   "gfs_seamless": 11.4,
+   "icon_seamless": 11.1,
+   "ukmo_seamless": 9.2,
+   "gem_seamless": 8.2,
+   "jma_gsm": 10.9,
+   "ecmwf_aifs025_single": 8.1
+  },
+  "mu": 8.473,
+  "sg": 1.3742
+ },
+ {
+  "istasyon": "M17046",
+  "oncu": 0,
+  "saat_utc": 13,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": -3.6,
+   "gfs_seamless": -3.9,
+   "icon_seamless": -3.2,
+   "ukmo_seamless": -3.8,
+   "meteofrance_seamless": -1.6,
+   "gem_seamless": -3.2,
+   "jma_gsm": -3.9,
+   "ecmwf_aifs025_single": -4.1
+  },
+  "mu": -3.4689,
+  "sg": 1.6953
+ },
+ {
+  "istasyon": "M17046",
+  "oncu": 5,
+  "saat_utc": 6,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 0.5,
+   "gfs_seamless": -2.5,
+   "icon_seamless": 1.5,
+   "ukmo_seamless": 0.7,
+   "gem_seamless": -2.5,
+   "jma_gsm": 1.9,
+   "ecmwf_aifs025_single": -2.1
+  },
+  "mu": -0.8939,
+  "sg": 2.2091
+ },
+ {
+  "istasyon": "M17046",
+  "oncu": 6,
+  "saat_utc": 6,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": -6.9,
+   "gfs_seamless": -4.4,
+   "icon_seamless": -4.2,
+   "ukmo_seamless": -0.0,
+   "gem_seamless": -12.4,
+   "jma_gsm": 0.4,
+   "ecmwf_aifs025_single": -4.8
+  },
+  "mu": -3.6318,
+  "sg": 3.1125
+ },
+ {
+  "istasyon": "M17020",
+  "oncu": 1,
+  "saat_utc": 22,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 3.9,
+   "gfs_seamless": 5.0,
+   "icon_seamless": 4.0,
+   "ukmo_seamless": 3.3,
+   "meteofrance_seamless": 2.4,
+   "gem_seamless": 1.7,
+   "jma_gsm": 4.9,
+   "ecmwf_aifs025_single": 6.4
+  },
+  "mu": 5.4617,
+  "sg": 1.8547
+ },
+ {
+  "istasyon": "M17020",
+  "oncu": 4,
+  "saat_utc": 23,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 2.8,
+   "gfs_seamless": 3.8,
+   "icon_seamless": 1.7,
+   "ukmo_seamless": 2.4,
+   "gem_seamless": 0.3,
+   "jma_gsm": 3.4,
+   "ecmwf_aifs025_single": 2.1
+  },
+  "mu": 3.2356,
+  "sg": 1.6302
+ },
+ {
+  "istasyon": "M17089",
+  "oncu": 6,
+  "saat_utc": 8,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": -0.6,
+   "gfs_seamless": 0.8,
+   "icon_seamless": 2.2,
+   "ukmo_seamless": 2.0,
+   "gem_seamless": -1.7,
+   "jma_gsm": 1.9,
+   "ecmwf_aifs025_single": -0.7
+  },
+  "mu": 2.5746,
+  "sg": 1.8576
  },
  {
   "istasyon": "M17088",
@@ -2411,54 +2411,54 @@
  {
   "istasyon": "M17262",
   "oncu": 5,
-  "saat_utc": 13,
+  "saat_utc": 14,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 16.3,
-   "gfs_seamless": 16.3,
-   "icon_seamless": 15.2,
-   "ukmo_seamless": 15.1,
-   "gem_seamless": 14.0,
-   "jma_gsm": 15.2,
-   "ecmwf_aifs025_single": 15.7
+   "ecmwf_ifs": 11.6,
+   "gfs_seamless": 13.7,
+   "icon_seamless": 11.9,
+   "ukmo_seamless": 11.0,
+   "gem_seamless": 9.2,
+   "jma_gsm": 14.9,
+   "ecmwf_aifs025_single": 11.2
   },
-  "mu": 16.2429,
-  "sg": 1.3656
+  "mu": 12.9745,
+  "sg": 1.5333
  },
  {
   "istasyon": "M17734",
   "oncu": 2,
-  "saat_utc": 15,
+  "saat_utc": 10,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 8.5,
-   "gfs_seamless": 6.8,
-   "icon_seamless": 7.3,
-   "ukmo_seamless": 8.0,
-   "meteofrance_seamless": 7.7,
-   "gem_seamless": 3.8,
-   "jma_gsm": 11.1,
-   "ecmwf_aifs025_single": 7.5
+   "ecmwf_ifs": 7.3,
+   "gfs_seamless": 8.4,
+   "icon_seamless": 9.1,
+   "ukmo_seamless": 5.9,
+   "meteofrance_seamless": 9.1,
+   "gem_seamless": 7.8,
+   "jma_gsm": 8.0,
+   "ecmwf_aifs025_single": 6.1
   },
-  "mu": 6.9526,
-  "sg": 1.7832
+  "mu": 8.3909,
+  "sg": 1.5948
  },
  {
   "istasyon": "M17734",
   "oncu": 5,
-  "saat_utc": 17,
+  "saat_utc": 15,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": -1.2,
-   "gfs_seamless": 3.1,
-   "icon_seamless": 0.1,
-   "ukmo_seamless": 0.3,
-   "gem_seamless": -3.9,
-   "jma_gsm": 2.9,
-   "ecmwf_aifs025_single": -2.2
+   "ecmwf_ifs": 1.6,
+   "gfs_seamless": -4.0,
+   "icon_seamless": 2.7,
+   "ukmo_seamless": 2.6,
+   "gem_seamless": 1.1,
+   "jma_gsm": 3.4,
+   "ecmwf_aifs025_single": 1.6
   },
-  "mu": -1.201,
-  "sg": 2.4341
+  "mu": 1.4122,
+  "sg": 2.0611
  },
  {
   "istasyon": "M17734",
@@ -2466,1035 +2466,1035 @@
   "saat_utc": 16,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 5.8,
-   "gfs_seamless": 4.4,
-   "icon_seamless": 7.3,
-   "ukmo_seamless": 6.2,
-   "gem_seamless": -2.8,
-   "jma_gsm": 8.3,
-   "ecmwf_aifs025_single": 4.3
+   "ecmwf_ifs": -11.3,
+   "gfs_seamless": -9.7,
+   "icon_seamless": -2.9,
+   "ukmo_seamless": -10.5,
+   "gem_seamless": -9.9,
+   "jma_gsm": -5.3,
+   "ecmwf_aifs025_single": -6.2
   },
-  "mu": 4.3999,
-  "sg": 2.4835
+  "mu": -6.5788,
+  "sg": 2.5132
  },
  {
   "istasyon": "M17684",
   "oncu": 5,
-  "saat_utc": 20,
+  "saat_utc": 19,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 0.5,
-   "gfs_seamless": -0.4,
-   "icon_seamless": -1.0,
-   "ukmo_seamless": -1.6,
-   "gem_seamless": -3.7,
-   "jma_gsm": 1.4,
-   "ecmwf_aifs025_single": -3.2
+   "ecmwf_ifs": 1.9,
+   "gfs_seamless": -1.9,
+   "icon_seamless": 1.1,
+   "ukmo_seamless": -1.2,
+   "gem_seamless": -1.8,
+   "jma_gsm": 3.9,
+   "ecmwf_aifs025_single": 0.8
   },
-  "mu": -0.6651,
-  "sg": 1.8111
+  "mu": 2.4453,
+  "sg": 1.6963
  },
  {
   "istasyon": "M17795",
   "oncu": 5,
-  "saat_utc": 12,
+  "saat_utc": 22,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 12.9,
-   "gfs_seamless": 14.4,
-   "icon_seamless": 9.9,
-   "ukmo_seamless": 12.6,
-   "gem_seamless": 8.0,
-   "jma_gsm": 8.8,
-   "ecmwf_aifs025_single": 13.5
+   "ecmwf_ifs": 8.6,
+   "gfs_seamless": 12.8,
+   "icon_seamless": 8.6,
+   "ukmo_seamless": 9.6,
+   "gem_seamless": 6.4,
+   "jma_gsm": 9.8,
+   "ecmwf_aifs025_single": 8.4
   },
-  "mu": 12.245,
-  "sg": 2.8154
+  "mu": 7.488,
+  "sg": 1.9143
  },
  {
   "istasyon": "M17239",
   "oncu": 0,
-  "saat_utc": 23,
+  "saat_utc": 0,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 3.5,
-   "gfs_seamless": 9.2,
-   "icon_seamless": 6.4,
-   "ukmo_seamless": 3.3,
-   "meteofrance_seamless": 3.7,
-   "gem_seamless": 1.5,
-   "jma_gsm": 3.5,
-   "ecmwf_aifs025_single": 4.0
+   "ecmwf_ifs": 4.5,
+   "gfs_seamless": 4.3,
+   "icon_seamless": 5.6,
+   "ukmo_seamless": 5.4,
+   "meteofrance_seamless": 4.5,
+   "gem_seamless": 4.9,
+   "jma_gsm": 4.0,
+   "ecmwf_aifs025_single": 7.6
   },
-  "mu": 4.1952,
-  "sg": 2.0077
+  "mu": 5.2826,
+  "sg": 1.1601
  },
  {
   "istasyon": "M17239",
   "oncu": 4,
-  "saat_utc": 6,
+  "saat_utc": 19,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 10.6,
-   "gfs_seamless": 13.3,
-   "icon_seamless": 13.0,
-   "ukmo_seamless": 12.0,
-   "gem_seamless": 10.9,
-   "jma_gsm": 11.9,
-   "ecmwf_aifs025_single": 16.7
+   "ecmwf_ifs": 7.6,
+   "gfs_seamless": 11.5,
+   "icon_seamless": 14.0,
+   "ukmo_seamless": 8.0,
+   "gem_seamless": 9.9,
+   "jma_gsm": 11.0,
+   "ecmwf_aifs025_single": 13.3
   },
-  "mu": 14.1657,
-  "sg": 1.5828
+  "mu": 11.6011,
+  "sg": 1.9622
  },
  {
   "istasyon": "M17632",
   "oncu": 4,
-  "saat_utc": 21,
+  "saat_utc": 1,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 6.1,
-   "gfs_seamless": 5.1,
-   "icon_seamless": 4.9,
-   "ukmo_seamless": 7.5,
-   "gem_seamless": -2.2,
-   "jma_gsm": 3.6,
-   "ecmwf_aifs025_single": 2.6
+   "ecmwf_ifs": 14.9,
+   "gfs_seamless": 13.6,
+   "icon_seamless": 8.3,
+   "ukmo_seamless": 14.3,
+   "gem_seamless": 16.1,
+   "jma_gsm": 15.1,
+   "ecmwf_aifs025_single": 13.1
   },
-  "mu": 4.4732,
-  "sg": 2.0188
+  "mu": 12.4022,
+  "sg": 2.5297
  },
  {
   "istasyon": "M17114",
   "oncu": 6,
-  "saat_utc": 18,
+  "saat_utc": 3,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 10.2,
-   "gfs_seamless": 11.4,
-   "icon_seamless": 15.3,
-   "ukmo_seamless": 10.6,
-   "gem_seamless": 15.1,
-   "jma_gsm": 16.7,
-   "ecmwf_aifs025_single": 12.8
+   "ecmwf_ifs": 5.9,
+   "gfs_seamless": 7.8,
+   "icon_seamless": 3.2,
+   "ukmo_seamless": 5.0,
+   "gem_seamless": 5.9,
+   "jma_gsm": 5.6,
+   "ecmwf_aifs025_single": 5.4
   },
-  "mu": 12.0385,
-  "sg": 2.1556
+  "mu": 4.3281,
+  "sg": 1.9739
  },
  {
   "istasyon": "M18238",
   "oncu": 3,
-  "saat_utc": 15,
+  "saat_utc": 18,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 0.8,
-   "gfs_seamless": 4.6,
-   "icon_seamless": 0.3,
-   "ukmo_seamless": 5.5,
-   "meteofrance_seamless": 5.8,
-   "gem_seamless": 4.4,
-   "jma_gsm": 2.2,
-   "ecmwf_aifs025_single": 5.8
+   "ecmwf_ifs": -6.0,
+   "gfs_seamless": -2.2,
+   "icon_seamless": -5.2,
+   "ukmo_seamless": -1.9,
+   "meteofrance_seamless": -0.0,
+   "gem_seamless": -4.9,
+   "jma_gsm": -1.7,
+   "ecmwf_aifs025_single": 0.4
   },
-  "mu": 2.6153,
-  "sg": 3.9585
+  "mu": -3.7866,
+  "sg": 2.7472
  },
  {
   "istasyon": "M18238",
   "oncu": 5,
-  "saat_utc": 20,
+  "saat_utc": 8,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": -2.5,
-   "gfs_seamless": -1.0,
-   "icon_seamless": -1.9,
-   "ukmo_seamless": -4.5,
-   "gem_seamless": -3.6,
-   "jma_gsm": -1.5,
-   "ecmwf_aifs025_single": -2.6
+   "ecmwf_ifs": -3.9,
+   "gfs_seamless": -6.6,
+   "icon_seamless": -5.0,
+   "ukmo_seamless": -2.7,
+   "gem_seamless": -4.7,
+   "jma_gsm": -4.8,
+   "ecmwf_aifs025_single": -6.8
   },
-  "mu": -5.336,
-  "sg": 2.5366
+  "mu": -8.3369,
+  "sg": 2.3001
  },
  {
   "istasyon": "M18238",
   "oncu": 6,
-  "saat_utc": 12,
+  "saat_utc": 15,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 9.7,
-   "gfs_seamless": 9.5,
-   "icon_seamless": 6.8,
-   "ukmo_seamless": 10.0,
-   "gem_seamless": 9.5,
-   "jma_gsm": 9.2,
-   "ecmwf_aifs025_single": 11.1
+   "ecmwf_ifs": -0.6,
+   "gfs_seamless": 0.5,
+   "icon_seamless": 4.0,
+   "ukmo_seamless": 5.5,
+   "gem_seamless": 1.9,
+   "jma_gsm": 3.4,
+   "ecmwf_aifs025_single": 3.5
   },
-  "mu": 9.0112,
-  "sg": 2.2966
+  "mu": 2.5887,
+  "sg": 2.6767
  },
  {
   "istasyon": "M17690",
   "oncu": 2,
-  "saat_utc": 1,
+  "saat_utc": 2,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 4.9,
-   "gfs_seamless": 4.3,
-   "icon_seamless": 3.6,
-   "ukmo_seamless": 2.9,
-   "meteofrance_seamless": 6.1,
-   "gem_seamless": 8.7,
-   "jma_gsm": 9.5,
-   "ecmwf_aifs025_single": 4.1
+   "ecmwf_ifs": 4.5,
+   "gfs_seamless": 4.0,
+   "icon_seamless": 3.2,
+   "ukmo_seamless": 3.7,
+   "meteofrance_seamless": 5.1,
+   "gem_seamless": 8.9,
+   "jma_gsm": 9.6,
+   "ecmwf_aifs025_single": 4.3
   },
-  "mu": 2.4926,
-  "sg": 2.8672
+  "mu": 2.2493,
+  "sg": 2.9868
  },
  {
   "istasyon": "M17946",
   "oncu": 6,
-  "saat_utc": 9,
+  "saat_utc": 22,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 14.4,
-   "gfs_seamless": 14.0,
-   "icon_seamless": 12.6,
-   "ukmo_seamless": 12.1,
-   "gem_seamless": 12.0,
-   "jma_gsm": 15.7,
-   "ecmwf_aifs025_single": 11.9
+   "ecmwf_ifs": 5.9,
+   "gfs_seamless": 7.8,
+   "icon_seamless": 7.8,
+   "ukmo_seamless": 7.5,
+   "gem_seamless": 1.0,
+   "jma_gsm": 8.8,
+   "ecmwf_aifs025_single": 6.5
   },
-  "mu": 13.5039,
-  "sg": 1.9414
+  "mu": 6.7503,
+  "sg": 1.7812
  },
  {
   "istasyon": "M17660",
   "oncu": 3,
-  "saat_utc": 15,
+  "saat_utc": 14,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 4.1,
-   "gfs_seamless": 1.9,
-   "icon_seamless": 6.1,
-   "ukmo_seamless": 5.3,
-   "meteofrance_seamless": 5.0,
-   "gem_seamless": 4.3,
-   "jma_gsm": 4.6,
-   "ecmwf_aifs025_single": 5.7
+   "ecmwf_ifs": -8.2,
+   "gfs_seamless": -12.5,
+   "icon_seamless": -5.7,
+   "ukmo_seamless": -9.7,
+   "meteofrance_seamless": -1.2,
+   "gem_seamless": -5.5,
+   "jma_gsm": -3.6,
+   "ecmwf_aifs025_single": -3.7
   },
-  "mu": 5.4261,
-  "sg": 1.6139
+  "mu": -4.8807,
+  "sg": 2.0559
  },
  {
   "istasyon": "M17928",
   "oncu": 4,
-  "saat_utc": 6,
+  "saat_utc": 11,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 4.4,
-   "gfs_seamless": 7.3,
-   "icon_seamless": 6.4,
-   "ukmo_seamless": 0.6,
-   "gem_seamless": 3.3,
-   "jma_gsm": 3.7,
-   "ecmwf_aifs025_single": 3.7
+   "ecmwf_ifs": 1.8,
+   "gfs_seamless": 1.0,
+   "icon_seamless": 2.5,
+   "ukmo_seamless": 2.7,
+   "gem_seamless": 3.4,
+   "jma_gsm": 5.6,
+   "ecmwf_aifs025_single": 2.5
   },
-  "mu": 6.4968,
-  "sg": 1.6599
+  "mu": 2.8202,
+  "sg": 1.7585
  },
  {
   "istasyon": "M17891",
   "oncu": 2,
-  "saat_utc": 4,
+  "saat_utc": 20,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -2.2,
-   "gfs_seamless": -1.0,
-   "icon_seamless": -2.7,
-   "ukmo_seamless": -2.2,
-   "meteofrance_seamless": -0.4,
-   "gem_seamless": -8.0,
-   "jma_gsm": 1.4,
-   "ecmwf_aifs025_single": -1.6
+   "ecmwf_ifs": -0.2,
+   "gfs_seamless": -1.1,
+   "icon_seamless": 3.4,
+   "ukmo_seamless": 1.7,
+   "meteofrance_seamless": 3.1,
+   "gem_seamless": 0.8,
+   "jma_gsm": 4.8,
+   "ecmwf_aifs025_single": 2.6
   },
-  "mu": -5.2811,
-  "sg": 1.3715
+  "mu": 2.0412,
+  "sg": 1.7548
  },
  {
   "istasyon": "M17891",
   "oncu": 4,
-  "saat_utc": 16,
+  "saat_utc": 12,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 9.4,
-   "gfs_seamless": 9.4,
-   "icon_seamless": 11.7,
-   "ukmo_seamless": 8.6,
-   "gem_seamless": 7.6,
-   "jma_gsm": 12.4,
-   "ecmwf_aifs025_single": 10.6
+   "ecmwf_ifs": 7.4,
+   "gfs_seamless": 8.7,
+   "icon_seamless": 4.9,
+   "ukmo_seamless": 4.8,
+   "gem_seamless": 6.7,
+   "jma_gsm": 4.4,
+   "ecmwf_aifs025_single": 5.4
   },
-  "mu": 9.3795,
-  "sg": 1.5066
+  "mu": 5.5446,
+  "sg": 1.6199
  },
  {
   "istasyon": "M17891",
   "oncu": 6,
-  "saat_utc": 2,
+  "saat_utc": 9,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -3.6,
-   "gfs_seamless": -4.0,
-   "icon_seamless": 3.1,
-   "ukmo_seamless": 2.2,
-   "gem_seamless": -1.0,
-   "jma_gsm": 3.9,
-   "ecmwf_aifs025_single": -2.7
+   "ecmwf_ifs": 3.5,
+   "gfs_seamless": 2.4,
+   "icon_seamless": -0.4,
+   "ukmo_seamless": 5.8,
+   "gem_seamless": -0.5,
+   "jma_gsm": 0.5,
+   "ecmwf_aifs025_single": 1.5
   },
-  "mu": -2.0762,
-  "sg": 2.9998
+  "mu": 1.2043,
+  "sg": 2.4981
  },
  {
   "istasyon": "M18863",
+  "oncu": 1,
+  "saat_utc": 16,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 1.2,
+   "gfs_seamless": 0.1,
+   "icon_seamless": 2.1,
+   "ukmo_seamless": 1.8,
+   "meteofrance_seamless": 1.2,
+   "gem_seamless": 0.1,
+   "jma_gsm": 1.2,
+   "ecmwf_aifs025_single": 1.8
+  },
+  "mu": 1.4707,
+  "sg": 1.1477
+ },
+ {
+  "istasyon": "M18863",
+  "oncu": 4,
+  "saat_utc": 23,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 7.5,
+   "gfs_seamless": 8.0,
+   "icon_seamless": 7.8,
+   "ukmo_seamless": 7.0,
+   "gem_seamless": 4.4,
+   "jma_gsm": 6.2,
+   "ecmwf_aifs025_single": 7.6
+  },
+  "mu": 8.4926,
+  "sg": 1.4529
+ },
+ {
+  "istasyon": "M18863",
+  "oncu": 6,
+  "saat_utc": 9,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 11.6,
+   "gfs_seamless": 11.1,
+   "icon_seamless": 13.6,
+   "ukmo_seamless": 12.4,
+   "gem_seamless": 12.9,
+   "jma_gsm": 11.8,
+   "ecmwf_aifs025_single": 11.6
+  },
+  "mu": 13.9868,
+  "sg": 1.6511
+ },
+ {
+  "istasyon": "M18342",
+  "oncu": 1,
+  "saat_utc": 15,
+  "ay": 1,
+  "modeller": {
+   "ecmwf_ifs": 8.7,
+   "gfs_seamless": 9.1,
+   "icon_seamless": 10.6,
+   "ukmo_seamless": 8.6,
+   "meteofrance_seamless": 8.7,
+   "gem_seamless": 11.9,
+   "jma_gsm": 11.6,
+   "ecmwf_aifs025_single": 10.9
+  },
+  "mu": 10.7945,
+  "sg": 1.4228
+ },
+ {
+  "istasyon": "M18342",
+  "oncu": 2,
+  "saat_utc": 5,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 5.4,
+   "gfs_seamless": 7.4,
+   "icon_seamless": 5.3,
+   "ukmo_seamless": 2.7,
+   "meteofrance_seamless": 4.2,
+   "gem_seamless": 5.3,
+   "jma_gsm": 7.6,
+   "ecmwf_aifs025_single": 6.2
+  },
+  "mu": 4.4345,
+  "sg": 1.4322
+ },
+ {
+  "istasyon": "M17780",
+  "oncu": 0,
+  "saat_utc": 3,
+  "ay": 12,
+  "modeller": {
+   "ecmwf_ifs": 0.9,
+   "gfs_seamless": 2.4,
+   "icon_seamless": 1.8,
+   "ukmo_seamless": 1.1,
+   "meteofrance_seamless": 1.8,
+   "gem_seamless": 0.9,
+   "jma_gsm": 2.4,
+   "ecmwf_aifs025_single": 1.4
+  },
+  "mu": 1.1295,
+  "sg": 1.5344
+ },
+ {
+  "istasyon": "M17780",
   "oncu": 1,
   "saat_utc": 19,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": -1.0,
-   "gfs_seamless": -1.3,
-   "icon_seamless": 0.5,
+   "ecmwf_ifs": -3.5,
+   "gfs_seamless": -4.9,
+   "icon_seamless": -5.2,
    "ukmo_seamless": -0.6,
-   "meteofrance_seamless": -0.3,
-   "gem_seamless": -0.4,
+   "meteofrance_seamless": -1.2,
+   "gem_seamless": -2.3,
    "jma_gsm": 0.2,
-   "ecmwf_aifs025_single": 0.1
+   "ecmwf_aifs025_single": -0.3
   },
-  "mu": 0.0315,
-  "sg": 1.1138
- },
- {
-  "istasyon": "M18863",
-  "oncu": 4,
-  "saat_utc": 18,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 5.7,
-   "gfs_seamless": 6.6,
-   "icon_seamless": 6.8,
-   "ukmo_seamless": 5.1,
-   "gem_seamless": 4.5,
-   "jma_gsm": 8.1,
-   "ecmwf_aifs025_single": 5.4
-  },
-  "mu": 6.3617,
-  "sg": 1.4867
- },
- {
-  "istasyon": "M18863",
-  "oncu": 6,
-  "saat_utc": 23,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 10.3,
-   "gfs_seamless": 8.8,
-   "icon_seamless": 10.2,
-   "ukmo_seamless": 10.5,
-   "gem_seamless": 10.4,
-   "jma_gsm": 11.1,
-   "ecmwf_aifs025_single": 10.5
-  },
-  "mu": 11.5373,
-  "sg": 1.7126
- },
- {
-  "istasyon": "M18342",
-  "oncu": 1,
-  "saat_utc": 5,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": 4.5,
-   "gfs_seamless": 7.4,
-   "icon_seamless": 6.5,
-   "ukmo_seamless": 5.6,
-   "meteofrance_seamless": 4.6,
-   "gem_seamless": 4.4,
-   "jma_gsm": 7.8,
-   "ecmwf_aifs025_single": 7.0
-  },
-  "mu": 4.6444,
-  "sg": 1.4884
- },
- {
-  "istasyon": "M18342",
-  "oncu": 2,
-  "saat_utc": 6,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 10.2,
-   "gfs_seamless": 9.0,
-   "icon_seamless": 10.0,
-   "ukmo_seamless": 10.4,
-   "meteofrance_seamless": 13.3,
-   "gem_seamless": 8.3,
-   "jma_gsm": 9.3,
-   "ecmwf_aifs025_single": 9.9
-  },
-  "mu": 8.3278,
-  "sg": 1.6027
- },
- {
-  "istasyon": "M17780",
-  "oncu": 0,
-  "saat_utc": 20,
-  "ay": 12,
-  "modeller": {
-   "ecmwf_ifs": 1.5,
-   "gfs_seamless": 3.8,
-   "icon_seamless": 3.4,
-   "ukmo_seamless": 4.1,
-   "meteofrance_seamless": 3.7,
-   "gem_seamless": 1.9,
-   "jma_gsm": 4.8,
-   "ecmwf_aifs025_single": 2.7
-  },
-  "mu": 2.947,
-  "sg": 1.2645
- },
- {
-  "istasyon": "M17780",
-  "oncu": 1,
-  "saat_utc": 3,
-  "ay": 1,
-  "modeller": {
-   "ecmwf_ifs": -0.7,
-   "gfs_seamless": 0.1,
-   "icon_seamless": -0.1,
-   "ukmo_seamless": -0.5,
-   "meteofrance_seamless": -0.3,
-   "gem_seamless": -1.4,
-   "jma_gsm": 0.6,
-   "ecmwf_aifs025_single": -1.2
-  },
-  "mu": -1.6622,
-  "sg": 1.8433
+  "mu": -3.7717,
+  "sg": 1.7523
  },
  {
   "istasyon": "M17780",
   "oncu": 2,
-  "saat_utc": 1,
+  "saat_utc": 13,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 7.0,
-   "gfs_seamless": 7.9,
-   "icon_seamless": 5.8,
-   "ukmo_seamless": 7.7,
-   "meteofrance_seamless": 8.7,
-   "gem_seamless": 9.0,
-   "jma_gsm": 11.4,
-   "ecmwf_aifs025_single": 10.9
+   "ecmwf_ifs": 13.5,
+   "gfs_seamless": 11.3,
+   "icon_seamless": 13.5,
+   "ukmo_seamless": 13.0,
+   "meteofrance_seamless": 11.6,
+   "gem_seamless": 13.0,
+   "jma_gsm": 12.2,
+   "ecmwf_aifs025_single": 14.3
   },
-  "mu": 8.3031,
-  "sg": 2.0133
+  "mu": 13.785,
+  "sg": 1.6999
  },
  {
   "istasyon": "M18299",
   "oncu": 1,
-  "saat_utc": 23,
+  "saat_utc": 5,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 2.8,
-   "gfs_seamless": 2.8,
-   "icon_seamless": 4.2,
-   "ukmo_seamless": 4.5,
-   "meteofrance_seamless": 3.2,
-   "gem_seamless": 3.3,
-   "jma_gsm": 4.4,
-   "ecmwf_aifs025_single": 3.8
+   "ecmwf_ifs": -2.6,
+   "gfs_seamless": -2.6,
+   "icon_seamless": -1.5,
+   "ukmo_seamless": -0.4,
+   "meteofrance_seamless": -2.1,
+   "gem_seamless": -5.8,
+   "jma_gsm": 0.0,
+   "ecmwf_aifs025_single": -0.6
   },
-  "mu": 4.4835,
-  "sg": 1.2007
+  "mu": -0.8385,
+  "sg": 1.6592
  },
  {
   "istasyon": "M17221",
   "oncu": 1,
-  "saat_utc": 17,
+  "saat_utc": 1,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 19.6,
-   "gfs_seamless": 20.4,
-   "icon_seamless": 20.4,
-   "ukmo_seamless": 20.3,
-   "meteofrance_seamless": 20.3,
-   "gem_seamless": 20.8,
-   "jma_gsm": 20.4,
-   "ecmwf_aifs025_single": 22.3
+   "ecmwf_ifs": 18.6,
+   "gfs_seamless": 19.1,
+   "icon_seamless": 19.4,
+   "ukmo_seamless": 19.1,
+   "meteofrance_seamless": 19.3,
+   "gem_seamless": 18.0,
+   "jma_gsm": 19.2,
+   "ecmwf_aifs025_single": 21.5
   },
-  "mu": 20.125,
-  "sg": 0.9013
+  "mu": 18.4584,
+  "sg": 0.9426
  },
  {
   "istasyon": "M18598",
   "oncu": 2,
-  "saat_utc": 3,
+  "saat_utc": 21,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -1.9,
-   "gfs_seamless": -2.6,
-   "icon_seamless": -1.7,
-   "ukmo_seamless": -1.8,
-   "meteofrance_seamless": -2.8,
-   "gem_seamless": -1.9,
-   "jma_gsm": -2.4,
-   "ecmwf_aifs025_single": -2.3
+   "ecmwf_ifs": -8.5,
+   "gfs_seamless": -10.4,
+   "icon_seamless": -6.4,
+   "ukmo_seamless": -9.2,
+   "meteofrance_seamless": -8.6,
+   "gem_seamless": -11.0,
+   "jma_gsm": -6.1,
+   "ecmwf_aifs025_single": -9.2
   },
-  "mu": -1.6293,
-  "sg": 1.1729
+  "mu": -8.1374,
+  "sg": 1.3751
  },
  {
   "istasyon": "M18598",
   "oncu": 4,
-  "saat_utc": 2,
+  "saat_utc": 20,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 5.3,
-   "gfs_seamless": 6.0,
-   "icon_seamless": 6.9,
-   "ukmo_seamless": 5.1,
-   "gem_seamless": 4.3,
-   "jma_gsm": 4.1,
-   "ecmwf_aifs025_single": 4.4
+   "ecmwf_ifs": -3.5,
+   "gfs_seamless": 0.4,
+   "icon_seamless": 0.6,
+   "ukmo_seamless": -1.6,
+   "gem_seamless": -4.9,
+   "jma_gsm": -0.9,
+   "ecmwf_aifs025_single": -5.3
   },
-  "mu": 7.1469,
-  "sg": 1.1863
+  "mu": -0.4999,
+  "sg": 1.9113
  },
  {
   "istasyon": "M18598",
   "oncu": 6,
-  "saat_utc": 7,
+  "saat_utc": 17,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -5.3,
-   "gfs_seamless": -4.5,
-   "icon_seamless": -3.3,
-   "ukmo_seamless": -4.0,
-   "gem_seamless": -3.9,
-   "jma_gsm": -4.6,
-   "ecmwf_aifs025_single": -4.0
+   "ecmwf_ifs": -7.6,
+   "gfs_seamless": -6.1,
+   "icon_seamless": -6.4,
+   "ukmo_seamless": -5.6,
+   "gem_seamless": -10.1,
+   "jma_gsm": -6.7,
+   "ecmwf_aifs025_single": -5.3
   },
-  "mu": -1.7356,
-  "sg": 1.7784
+  "mu": -5.9954,
+  "sg": 1.8417
  },
  {
   "istasyon": "M17723",
   "oncu": 2,
-  "saat_utc": 13,
+  "saat_utc": 3,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 18.0,
-   "gfs_seamless": 17.5,
-   "icon_seamless": 17.0,
-   "ukmo_seamless": 15.7,
-   "meteofrance_seamless": 18.0,
-   "gem_seamless": 17.1,
-   "jma_gsm": 17.7,
-   "ecmwf_aifs025_single": 17.6
+   "ecmwf_ifs": -2.0,
+   "gfs_seamless": -0.9,
+   "icon_seamless": 1.1,
+   "ukmo_seamless": -0.2,
+   "meteofrance_seamless": 0.1,
+   "gem_seamless": -0.5,
+   "jma_gsm": -0.2,
+   "ecmwf_aifs025_single": 0.6
   },
-  "mu": 16.4086,
-  "sg": 1.2488
+  "mu": -0.558,
+  "sg": 1.7241
  },
  {
   "istasyon": "M17723",
   "oncu": 3,
-  "saat_utc": 23,
+  "saat_utc": 15,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 0.1,
-   "gfs_seamless": 0.6,
-   "icon_seamless": 0.3,
-   "ukmo_seamless": 1.8,
-   "meteofrance_seamless": 1.1,
-   "gem_seamless": -1.0,
-   "jma_gsm": 0.6,
-   "ecmwf_aifs025_single": 1.6
+   "ecmwf_ifs": -3.1,
+   "gfs_seamless": -3.3,
+   "icon_seamless": -1.8,
+   "ukmo_seamless": -1.7,
+   "meteofrance_seamless": -0.9,
+   "gem_seamless": -4.9,
+   "jma_gsm": -2.1,
+   "ecmwf_aifs025_single": -2.2
   },
-  "mu": 0.202,
-  "sg": 1.5215
+  "mu": -3.1156,
+  "sg": 1.547
  },
  {
   "istasyon": "M17762",
   "oncu": 3,
-  "saat_utc": 0,
+  "saat_utc": 7,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": -2.6,
-   "gfs_seamless": 2.7,
-   "icon_seamless": -0.9,
-   "ukmo_seamless": -1.7,
-   "meteofrance_seamless": 0.4,
-   "gem_seamless": -5.2,
-   "jma_gsm": 0.1,
-   "ecmwf_aifs025_single": -0.5
+   "ecmwf_ifs": 7.5,
+   "gfs_seamless": 5.4,
+   "icon_seamless": 7.2,
+   "ukmo_seamless": 6.9,
+   "meteofrance_seamless": 6.7,
+   "gem_seamless": 5.7,
+   "jma_gsm": 6.1,
+   "ecmwf_aifs025_single": 7.6
   },
-  "mu": -2.5735,
-  "sg": 2.331
+  "mu": 7.6722,
+  "sg": 1.6304
  },
  {
   "istasyon": "M17926",
   "oncu": 2,
-  "saat_utc": 21,
+  "saat_utc": 20,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -2.3,
-   "gfs_seamless": 2.4,
-   "icon_seamless": 0.5,
-   "ukmo_seamless": 1.3,
-   "meteofrance_seamless": 0.4,
-   "gem_seamless": -4.6,
-   "jma_gsm": 2.0,
-   "ecmwf_aifs025_single": 0.6
+   "ecmwf_ifs": 3.0,
+   "gfs_seamless": 4.2,
+   "icon_seamless": 5.2,
+   "ukmo_seamless": 3.7,
+   "meteofrance_seamless": 5.1,
+   "gem_seamless": 2.5,
+   "jma_gsm": 5.3,
+   "ecmwf_aifs025_single": 4.9
   },
-  "mu": -0.6497,
-  "sg": 1.6874
+  "mu": 4.0013,
+  "sg": 1.1117
  },
  {
   "istasyon": "M17926",
   "oncu": 5,
-  "saat_utc": 17,
+  "saat_utc": 6,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 0.5,
-   "gfs_seamless": 2.0,
-   "icon_seamless": 2.3,
-   "ukmo_seamless": 6.8,
-   "gem_seamless": 0.0,
-   "jma_gsm": 9.4,
-   "ecmwf_aifs025_single": 2.4
+   "ecmwf_ifs": -3.4,
+   "gfs_seamless": -1.9,
+   "icon_seamless": -5.8,
+   "ukmo_seamless": -2.8,
+   "gem_seamless": -10.6,
+   "jma_gsm": -2.0,
+   "ecmwf_aifs025_single": -5.1
   },
-  "mu": 2.9049,
-  "sg": 2.6302
+  "mu": -5.5383,
+  "sg": 1.8892
  },
  {
   "istasyon": "M17926",
   "oncu": 6,
-  "saat_utc": 4,
+  "saat_utc": 6,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 10.1,
-   "gfs_seamless": 9.5,
-   "icon_seamless": 7.3,
-   "ukmo_seamless": 7.6,
-   "gem_seamless": 5.8,
-   "jma_gsm": 8.8,
-   "ecmwf_aifs025_single": 9.7
+   "ecmwf_ifs": 10.7,
+   "gfs_seamless": 11.2,
+   "icon_seamless": 8.4,
+   "ukmo_seamless": 9.3,
+   "gem_seamless": 7.8,
+   "jma_gsm": 9.1,
+   "ecmwf_aifs025_single": 10.6
   },
-  "mu": 6.9697,
-  "sg": 1.5756
+  "mu": 8.7055,
+  "sg": 1.579
  },
  {
   "istasyon": "M17623",
   "oncu": 1,
-  "saat_utc": 13,
+  "saat_utc": 0,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 10.3,
-   "gfs_seamless": 8.5,
-   "icon_seamless": 10.4,
-   "ukmo_seamless": 10.2,
-   "meteofrance_seamless": 9.7,
-   "gem_seamless": 8.4,
-   "jma_gsm": 10.9,
-   "ecmwf_aifs025_single": 7.8
+   "ecmwf_ifs": 1.5,
+   "gfs_seamless": 2.8,
+   "icon_seamless": 3.5,
+   "ukmo_seamless": 1.5,
+   "meteofrance_seamless": 2.9,
+   "gem_seamless": 1.6,
+   "jma_gsm": 1.7,
+   "ecmwf_aifs025_single": -0.5
   },
-  "mu": 10.2477,
-  "sg": 1.3247
+  "mu": 2.3976,
+  "sg": 1.0803
  },
  {
   "istasyon": "M17623",
   "oncu": 4,
-  "saat_utc": 5,
+  "saat_utc": 21,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 6.0,
-   "gfs_seamless": 6.1,
-   "icon_seamless": 7.2,
-   "ukmo_seamless": 7.1,
-   "gem_seamless": 4.4,
-   "jma_gsm": 5.7,
-   "ecmwf_aifs025_single": 4.6
+   "ecmwf_ifs": 3.3,
+   "gfs_seamless": 5.6,
+   "icon_seamless": 6.3,
+   "ukmo_seamless": 3.7,
+   "gem_seamless": 3.3,
+   "jma_gsm": 5.4,
+   "ecmwf_aifs025_single": 5.2
   },
-  "mu": 5.363,
-  "sg": 1.3714
+  "mu": 4.8676,
+  "sg": 1.3902
  },
  {
   "istasyon": "M17880",
   "oncu": 5,
-  "saat_utc": 7,
+  "saat_utc": 1,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 3.8,
-   "gfs_seamless": 1.6,
-   "icon_seamless": -1.7,
-   "ukmo_seamless": 1.9,
-   "gem_seamless": 1.5,
-   "jma_gsm": 2.7,
-   "ecmwf_aifs025_single": -4.5
+   "ecmwf_ifs": -0.9,
+   "gfs_seamless": -0.3,
+   "icon_seamless": -2.9,
+   "ukmo_seamless": -0.4,
+   "gem_seamless": -0.0,
+   "jma_gsm": 1.3,
+   "ecmwf_aifs025_single": -0.0
   },
-  "mu": 0.1819,
-  "sg": 1.9008
+  "mu": 2.0903,
+  "sg": 1.515
  },
  {
   "istasyon": "M17934",
   "oncu": 6,
-  "saat_utc": 11,
+  "saat_utc": 22,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 0.8,
-   "gfs_seamless": 3.6,
-   "icon_seamless": 6.2,
-   "ukmo_seamless": 6.4,
-   "gem_seamless": 0.2,
-   "jma_gsm": 8.2,
-   "ecmwf_aifs025_single": 2.8
+   "ecmwf_ifs": -1.7,
+   "gfs_seamless": 3.1,
+   "icon_seamless": -3.3,
+   "ukmo_seamless": 4.5,
+   "gem_seamless": -4.0,
+   "jma_gsm": -2.2,
+   "ecmwf_aifs025_single": -1.8
   },
-  "mu": 3.6211,
-  "sg": 2.8903
+  "mu": -0.4284,
+  "sg": 2.8966
  },
  {
   "istasyon": "M18454",
   "oncu": 3,
-  "saat_utc": 15,
+  "saat_utc": 8,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 10.0,
-   "gfs_seamless": 11.7,
-   "icon_seamless": 12.1,
-   "ukmo_seamless": 12.3,
-   "meteofrance_seamless": 12.6,
-   "gem_seamless": 9.8,
-   "jma_gsm": 10.4,
-   "ecmwf_aifs025_single": 13.9
+   "ecmwf_ifs": 8.5,
+   "gfs_seamless": 8.6,
+   "icon_seamless": 8.2,
+   "ukmo_seamless": 6.2,
+   "meteofrance_seamless": 7.0,
+   "gem_seamless": 6.3,
+   "jma_gsm": 6.4,
+   "ecmwf_aifs025_single": 8.0
   },
-  "mu": 11.627,
-  "sg": 1.8837
+  "mu": 7.3125,
+  "sg": 1.6122
  },
  {
   "istasyon": "M18350",
   "oncu": 4,
-  "saat_utc": 5,
+  "saat_utc": 18,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 9.0,
-   "gfs_seamless": 8.3,
-   "icon_seamless": 10.9,
-   "ukmo_seamless": 10.4,
-   "gem_seamless": 9.6,
-   "jma_gsm": 11.2,
-   "ecmwf_aifs025_single": 9.8
+   "ecmwf_ifs": 7.6,
+   "gfs_seamless": 8.8,
+   "icon_seamless": 11.3,
+   "ukmo_seamless": 10.7,
+   "gem_seamless": 9.1,
+   "jma_gsm": 10.7,
+   "ecmwf_aifs025_single": 9.4
   },
-  "mu": 9.4999,
-  "sg": 1.7903
+  "mu": 11.0686,
+  "sg": 2.0063
  },
  {
   "istasyon": "M18084",
   "oncu": 0,
-  "saat_utc": 10,
+  "saat_utc": 4,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 6.3,
-   "gfs_seamless": 6.6,
-   "icon_seamless": 6.1,
-   "ukmo_seamless": 6.6,
-   "meteofrance_seamless": 6.2,
-   "gem_seamless": 6.1,
-   "jma_gsm": 6.7,
-   "ecmwf_aifs025_single": 5.3
+   "ecmwf_ifs": 9.7,
+   "gfs_seamless": 9.6,
+   "icon_seamless": 9.5,
+   "ukmo_seamless": 10.5,
+   "meteofrance_seamless": 9.7,
+   "gem_seamless": 10.6,
+   "jma_gsm": 11.6,
+   "ecmwf_aifs025_single": 8.9
   },
-  "mu": 6.3816,
-  "sg": 1.0126
+  "mu": 9.3665,
+  "sg": 1.2321
  },
  {
   "istasyon": "M18479",
   "oncu": 3,
-  "saat_utc": 6,
+  "saat_utc": 1,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 0.9,
-   "gfs_seamless": 2.5,
-   "icon_seamless": 0.1,
-   "ukmo_seamless": 2.7,
-   "meteofrance_seamless": 0.3,
-   "gem_seamless": 0.6,
-   "jma_gsm": 2.9,
-   "ecmwf_aifs025_single": 1.8
+   "ecmwf_ifs": -8.4,
+   "gfs_seamless": -12.6,
+   "icon_seamless": -6.9,
+   "ukmo_seamless": -4.9,
+   "meteofrance_seamless": -5.7,
+   "gem_seamless": -16.6,
+   "jma_gsm": -4.1,
+   "ecmwf_aifs025_single": -6.8
   },
-  "mu": 0.9993,
-  "sg": 1.3089
+  "mu": -8.5575,
+  "sg": 2.4393
  },
  {
   "istasyon": "M18479",
   "oncu": 5,
-  "saat_utc": 13,
+  "saat_utc": 22,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 0.6,
-   "gfs_seamless": 3.0,
-   "icon_seamless": 2.0,
-   "ukmo_seamless": -1.6,
-   "gem_seamless": 1.2,
-   "jma_gsm": 4.0,
-   "ecmwf_aifs025_single": 3.3
+   "ecmwf_ifs": -0.1,
+   "gfs_seamless": -2.0,
+   "icon_seamless": 1.2,
+   "ukmo_seamless": -1.3,
+   "gem_seamless": -12.1,
+   "jma_gsm": 1.7,
+   "ecmwf_aifs025_single": -1.7
   },
-  "mu": 1.4775,
-  "sg": 1.7735
+  "mu": -2.853,
+  "sg": 2.829
  },
  {
   "istasyon": "M18929",
   "oncu": 1,
-  "saat_utc": 21,
+  "saat_utc": 10,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": -0.5,
-   "gfs_seamless": -0.6,
-   "icon_seamless": 1.4,
-   "ukmo_seamless": -3.2,
-   "meteofrance_seamless": 0.0,
-   "gem_seamless": -9.7,
-   "jma_gsm": -1.3,
-   "ecmwf_aifs025_single": -2.9
+   "ecmwf_ifs": 9.2,
+   "gfs_seamless": 9.6,
+   "icon_seamless": 10.5,
+   "ukmo_seamless": 9.5,
+   "meteofrance_seamless": 7.8,
+   "gem_seamless": 9.4,
+   "jma_gsm": 8.5,
+   "ecmwf_aifs025_single": 9.0
   },
-  "mu": -4.648,
-  "sg": 2.3616
+  "mu": 9.4491,
+  "sg": 1.4728
  },
  {
   "istasyon": "M17812",
   "oncu": 3,
-  "saat_utc": 3,
+  "saat_utc": 15,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 3.3,
-   "gfs_seamless": 2.8,
-   "icon_seamless": 5.0,
-   "ukmo_seamless": 4.2,
-   "meteofrance_seamless": 7.1,
-   "gem_seamless": -2.0,
-   "jma_gsm": 8.4,
-   "ecmwf_aifs025_single": 7.0
+   "ecmwf_ifs": 6.6,
+   "gfs_seamless": 8.0,
+   "icon_seamless": 8.4,
+   "ukmo_seamless": 9.4,
+   "meteofrance_seamless": 8.1,
+   "gem_seamless": 5.5,
+   "jma_gsm": 10.2,
+   "ecmwf_aifs025_single": 9.2
   },
-  "mu": 2.4759,
-  "sg": 2.079
+  "mu": 6.4448,
+  "sg": 2.546
  },
  {
   "istasyon": "M18077",
   "oncu": 2,
-  "saat_utc": 15,
+  "saat_utc": 21,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 14.0,
-   "gfs_seamless": 15.4,
-   "icon_seamless": 16.6,
-   "ukmo_seamless": 15.2,
-   "meteofrance_seamless": 14.4,
-   "gem_seamless": 15.0,
-   "jma_gsm": 19.5,
-   "ecmwf_aifs025_single": 16.9
+   "ecmwf_ifs": 12.3,
+   "gfs_seamless": 14.5,
+   "icon_seamless": 14.8,
+   "ukmo_seamless": 14.5,
+   "meteofrance_seamless": 11.4,
+   "gem_seamless": 13.4,
+   "jma_gsm": 16.4,
+   "ecmwf_aifs025_single": 12.9
   },
-  "mu": 17.2745,
-  "sg": 1.435
+  "mu": 14.9115,
+  "sg": 1.4539
  },
  {
   "istasyon": "M18369",
   "oncu": 0,
-  "saat_utc": 12,
+  "saat_utc": 8,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -1.1,
-   "gfs_seamless": -2.3,
-   "icon_seamless": 0.6,
-   "ukmo_seamless": 0.6,
-   "meteofrance_seamless": 4.1,
-   "gem_seamless": -0.1,
-   "jma_gsm": 0.0,
-   "ecmwf_aifs025_single": -2.8
+   "ecmwf_ifs": 5.8,
+   "gfs_seamless": 5.0,
+   "icon_seamless": 7.7,
+   "ukmo_seamless": 5.2,
+   "meteofrance_seamless": 7.0,
+   "gem_seamless": 7.4,
+   "jma_gsm": 4.4,
+   "ecmwf_aifs025_single": 1.9
   },
-  "mu": 0.5059,
-  "sg": 1.3625
+  "mu": 7.1544,
+  "sg": 1.1875
  },
  {
   "istasyon": "M17908",
   "oncu": 6,
-  "saat_utc": 15,
+  "saat_utc": 1,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 10.3,
-   "gfs_seamless": 10.5,
-   "icon_seamless": 12.8,
-   "ukmo_seamless": 14.3,
-   "gem_seamless": 8.5,
-   "jma_gsm": 14.3,
-   "ecmwf_aifs025_single": 11.3
+   "ecmwf_ifs": 7.3,
+   "gfs_seamless": 3.0,
+   "icon_seamless": 7.3,
+   "ukmo_seamless": 6.0,
+   "gem_seamless": 4.4,
+   "jma_gsm": 2.0,
+   "ecmwf_aifs025_single": 6.1
   },
-  "mu": 12.1763,
-  "sg": 1.9704
+  "mu": 7.0127,
+  "sg": 2.202
  },
  {
   "istasyon": "M17642",
   "oncu": 3,
-  "saat_utc": 7,
+  "saat_utc": 3,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": -0.9,
-   "gfs_seamless": 0.4,
-   "icon_seamless": -0.1,
-   "ukmo_seamless": -1.3,
-   "meteofrance_seamless": 1.2,
-   "gem_seamless": -1.1,
-   "jma_gsm": -0.9,
-   "ecmwf_aifs025_single": 0.9
+   "ecmwf_ifs": -11.4,
+   "gfs_seamless": -11.4,
+   "icon_seamless": -10.4,
+   "ukmo_seamless": -17.2,
+   "meteofrance_seamless": -6.3,
+   "gem_seamless": -12.4,
+   "jma_gsm": -8.1,
+   "ecmwf_aifs025_single": -7.2
   },
-  "mu": 1.4914,
-  "sg": 1.0497
+  "mu": -9.2532,
+  "sg": 1.8544
  },
  {
   "istasyon": "M17642",
   "oncu": 6,
-  "saat_utc": 2,
+  "saat_utc": 7,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -5.3,
-   "gfs_seamless": -1.7,
-   "icon_seamless": -3.5,
-   "ukmo_seamless": -4.3,
-   "gem_seamless": -3.3,
-   "jma_gsm": -4.3,
-   "ecmwf_aifs025_single": -2.1
+   "ecmwf_ifs": 1.9,
+   "gfs_seamless": 4.2,
+   "icon_seamless": 2.5,
+   "ukmo_seamless": 1.8,
+   "gem_seamless": 1.7,
+   "jma_gsm": 0.3,
+   "ecmwf_aifs025_single": 3.2
   },
-  "mu": -2.4478,
-  "sg": 1.6993
+  "mu": 3.5162,
+  "sg": 1.5514
  },
  {
   "istasyon": "M18906",
   "oncu": 3,
-  "saat_utc": 22,
+  "saat_utc": 13,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": -5.5,
-   "gfs_seamless": -4.7,
-   "icon_seamless": -1.8,
-   "ukmo_seamless": -2.5,
-   "meteofrance_seamless": -4.4,
-   "gem_seamless": -3.1,
-   "jma_gsm": -3.9,
-   "ecmwf_aifs025_single": -5.7
+   "ecmwf_ifs": -11.2,
+   "gfs_seamless": -10.8,
+   "icon_seamless": -9.6,
+   "ukmo_seamless": -10.8,
+   "meteofrance_seamless": -9.3,
+   "gem_seamless": -11.4,
+   "jma_gsm": -10.4,
+   "ecmwf_aifs025_single": -12.1
   },
-  "mu": -2.77,
-  "sg": 1.4477
+  "mu": -11.0257,
+  "sg": 1.3526
  },
  {
   "istasyon": "M18917",
   "oncu": 1,
-  "saat_utc": 10,
+  "saat_utc": 12,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 17.9,
-   "gfs_seamless": 18.5,
-   "icon_seamless": 17.2,
-   "ukmo_seamless": 17.4,
-   "meteofrance_seamless": 16.9,
-   "gem_seamless": 16.7,
-   "jma_gsm": 16.6,
-   "ecmwf_aifs025_single": 18.2
+   "ecmwf_ifs": 19.5,
+   "gfs_seamless": 16.8,
+   "icon_seamless": 20.8,
+   "ukmo_seamless": 19.9,
+   "meteofrance_seamless": 21.6,
+   "gem_seamless": 17.1,
+   "jma_gsm": 18.2,
+   "ecmwf_aifs025_single": 19.6
   },
-  "mu": 16.8075,
-  "sg": 0.9551
+  "mu": 20.226,
+  "sg": 1.6856
  },
  {
   "istasyon": "M18917",
   "oncu": 3,
-  "saat_utc": 21,
+  "saat_utc": 12,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 6.5,
-   "gfs_seamless": 3.6,
-   "icon_seamless": 5.6,
-   "ukmo_seamless": 6.5,
-   "meteofrance_seamless": 7.9,
-   "gem_seamless": 6.2,
-   "jma_gsm": 6.7,
-   "ecmwf_aifs025_single": 6.0
+   "ecmwf_ifs": 5.2,
+   "gfs_seamless": 4.1,
+   "icon_seamless": 4.8,
+   "ukmo_seamless": 4.3,
+   "meteofrance_seamless": 6.2,
+   "gem_seamless": 4.7,
+   "jma_gsm": 4.7,
+   "ecmwf_aifs025_single": 6.1
   },
-  "mu": 6.3989,
-  "sg": 1.6685
+  "mu": 4.9378,
+  "sg": 1.1894
  },
  {
   "istasyon": "M17902",
   "oncu": 2,
-  "saat_utc": 12,
+  "saat_utc": 15,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 13.6,
-   "gfs_seamless": 13.1,
-   "icon_seamless": 12.8,
-   "ukmo_seamless": 12.3,
-   "meteofrance_seamless": 14.5,
-   "gem_seamless": 14.4,
-   "jma_gsm": 13.2,
-   "ecmwf_aifs025_single": 13.2
+   "ecmwf_ifs": 14.1,
+   "gfs_seamless": 13.2,
+   "icon_seamless": 14.4,
+   "ukmo_seamless": 13.9,
+   "meteofrance_seamless": 16.5,
+   "gem_seamless": 14.9,
+   "jma_gsm": 16.8,
+   "ecmwf_aifs025_single": 15.8
   },
-  "mu": 13.059,
-  "sg": 1.3098
+  "mu": 14.8336,
+  "sg": 1.5991
  },
  {
   "istasyon": "M17902",
   "oncu": 4,
-  "saat_utc": 11,
+  "saat_utc": 6,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 3.7,
-   "gfs_seamless": 2.3,
-   "icon_seamless": 3.5,
-   "ukmo_seamless": 3.0,
-   "gem_seamless": -1.2,
-   "jma_gsm": 3.6,
-   "ecmwf_aifs025_single": 2.4
+   "ecmwf_ifs": 1.7,
+   "gfs_seamless": 4.0,
+   "icon_seamless": 2.3,
+   "ukmo_seamless": 3.7,
+   "gem_seamless": -2.2,
+   "jma_gsm": 6.3,
+   "ecmwf_aifs025_single": 3.7
   },
-  "mu": 2.1101,
-  "sg": 1.8178
+  "mu": 2.1949,
+  "sg": 1.7517
  },
  {
   "istasyon": "M18921",
   "oncu": 2,
-  "saat_utc": 4,
+  "saat_utc": 15,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -2.5,
-   "gfs_seamless": -1.4,
-   "icon_seamless": -1.7,
-   "ukmo_seamless": -2.5,
-   "meteofrance_seamless": -2.2,
-   "gem_seamless": -2.2,
-   "jma_gsm": -1.6,
-   "ecmwf_aifs025_single": -0.7
+   "ecmwf_ifs": -5.9,
+   "gfs_seamless": -7.2,
+   "icon_seamless": -4.9,
+   "ukmo_seamless": -4.8,
+   "meteofrance_seamless": -3.9,
+   "gem_seamless": -5.8,
+   "jma_gsm": -3.6,
+   "ecmwf_aifs025_single": -2.4
   },
-  "mu": 0.6311,
-  "sg": 1.4931
+  "mu": -4.2981,
+  "sg": 1.2531
  },
  {
   "istasyon": "M18208",
   "oncu": 2,
-  "saat_utc": 17,
+  "saat_utc": 13,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 7.1,
-   "gfs_seamless": 8.4,
-   "icon_seamless": 7.6,
-   "ukmo_seamless": 5.5,
-   "meteofrance_seamless": 4.7,
-   "gem_seamless": 2.5,
-   "jma_gsm": 8.9,
-   "ecmwf_aifs025_single": 6.7
+   "ecmwf_ifs": 1.4,
+   "gfs_seamless": 1.3,
+   "icon_seamless": 0.5,
+   "ukmo_seamless": 0.9,
+   "meteofrance_seamless": 1.4,
+   "gem_seamless": 2.6,
+   "jma_gsm": 3.1,
+   "ecmwf_aifs025_single": 3.5
   },
-  "mu": 7.5341,
-  "sg": 1.2774
+  "mu": 2.4583,
+  "sg": 1.2165
  },
  {
   "istasyon": "M17897",
@@ -3502,244 +3502,244 @@
   "saat_utc": 22,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -2.7,
-   "gfs_seamless": -0.1,
-   "icon_seamless": 0.1,
-   "ukmo_seamless": -0.6,
-   "meteofrance_seamless": -3.5,
-   "gem_seamless": -2.9,
-   "jma_gsm": -0.4,
-   "ecmwf_aifs025_single": 0.3
+   "ecmwf_ifs": 4.6,
+   "gfs_seamless": 3.5,
+   "icon_seamless": 4.6,
+   "ukmo_seamless": 5.5,
+   "meteofrance_seamless": 4.1,
+   "gem_seamless": 4.3,
+   "jma_gsm": 6.1,
+   "ecmwf_aifs025_single": 5.6
   },
-  "mu": -0.0704,
-  "sg": 1.2986
+  "mu": 5.1155,
+  "sg": 1.3606
  },
  {
   "istasyon": "M17897",
   "oncu": 2,
-  "saat_utc": 5,
+  "saat_utc": 9,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 1.8,
-   "gfs_seamless": 4.5,
-   "icon_seamless": -1.0,
-   "ukmo_seamless": -1.2,
-   "meteofrance_seamless": 0.7,
-   "gem_seamless": -8.4,
-   "jma_gsm": 1.7,
-   "ecmwf_aifs025_single": -0.3
+   "ecmwf_ifs": 4.4,
+   "gfs_seamless": 5.8,
+   "icon_seamless": 6.2,
+   "ukmo_seamless": 4.4,
+   "meteofrance_seamless": 3.9,
+   "gem_seamless": 4.7,
+   "jma_gsm": 6.5,
+   "ecmwf_aifs025_single": 5.3
   },
-  "mu": -0.7149,
-  "sg": 1.9088
+  "mu": 6.344,
+  "sg": 1.1838
  },
  {
   "istasyon": "M18065",
   "oncu": 3,
-  "saat_utc": 15,
+  "saat_utc": 10,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 10.1,
-   "gfs_seamless": 11.1,
-   "icon_seamless": 11.8,
-   "ukmo_seamless": 10.1,
-   "meteofrance_seamless": 11.5,
-   "gem_seamless": 9.7,
-   "jma_gsm": 12.9,
-   "ecmwf_aifs025_single": 12.7
+   "ecmwf_ifs": 4.1,
+   "gfs_seamless": 1.0,
+   "icon_seamless": 5.0,
+   "ukmo_seamless": 2.9,
+   "meteofrance_seamless": 5.0,
+   "gem_seamless": 5.1,
+   "jma_gsm": 5.1,
+   "ecmwf_aifs025_single": 5.5
   },
-  "mu": 11.6438,
-  "sg": 1.4219
+  "mu": 5.881,
+  "sg": 1.8208
  },
  {
   "istasyon": "M17806",
   "oncu": 1,
-  "saat_utc": 18,
+  "saat_utc": 13,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 13.7,
-   "gfs_seamless": 13.2,
-   "icon_seamless": 16.3,
-   "ukmo_seamless": 15.1,
-   "meteofrance_seamless": 13.5,
-   "gem_seamless": 13.0,
-   "jma_gsm": 13.9,
-   "ecmwf_aifs025_single": 13.0
+   "ecmwf_ifs": 14.2,
+   "gfs_seamless": 8.3,
+   "icon_seamless": 12.2,
+   "ukmo_seamless": 13.1,
+   "meteofrance_seamless": 11.1,
+   "gem_seamless": 11.7,
+   "jma_gsm": 14.0,
+   "ecmwf_aifs025_single": 11.3
   },
-  "mu": 14.8536,
-  "sg": 1.5989
+  "mu": 11.5177,
+  "sg": 1.6255
  },
  {
   "istasyon": "M18246",
   "oncu": 4,
-  "saat_utc": 5,
+  "saat_utc": 21,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 0.7,
-   "gfs_seamless": 0.3,
-   "icon_seamless": -1.0,
-   "ukmo_seamless": 0.6,
-   "gem_seamless": -3.8,
-   "jma_gsm": 0.9,
-   "ecmwf_aifs025_single": 1.3
+   "ecmwf_ifs": -0.5,
+   "gfs_seamless": -0.3,
+   "icon_seamless": 1.2,
+   "ukmo_seamless": -3.9,
+   "gem_seamless": -2.6,
+   "jma_gsm": 0.6,
+   "ecmwf_aifs025_single": 3.1
   },
-  "mu": 0.1895,
-  "sg": 1.4063
+  "mu": 1.458,
+  "sg": 1.7988
  },
  {
   "istasyon": "M17948",
   "oncu": 0,
-  "saat_utc": 9,
+  "saat_utc": 5,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 15.9,
-   "gfs_seamless": 14.5,
-   "icon_seamless": 14.5,
-   "ukmo_seamless": 15.6,
-   "meteofrance_seamless": 14.3,
-   "gem_seamless": 15.7,
-   "jma_gsm": 12.6,
-   "ecmwf_aifs025_single": 12.9
+   "ecmwf_ifs": 11.0,
+   "gfs_seamless": 13.7,
+   "icon_seamless": 12.8,
+   "ukmo_seamless": 12.6,
+   "meteofrance_seamless": 11.8,
+   "gem_seamless": 11.7,
+   "jma_gsm": 11.0,
+   "ecmwf_aifs025_single": 10.1
   },
-  "mu": 15.6294,
-  "sg": 0.9054
+  "mu": 12.795,
+  "sg": 1.1009
  },
  {
   "istasyon": "M17948",
   "oncu": 4,
-  "saat_utc": 22,
+  "saat_utc": 8,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 14.3,
-   "gfs_seamless": 13.8,
-   "icon_seamless": 14.7,
-   "ukmo_seamless": 15.3,
-   "gem_seamless": 14.1,
-   "jma_gsm": 16.1,
-   "ecmwf_aifs025_single": 13.1
+   "ecmwf_ifs": 17.9,
+   "gfs_seamless": 15.7,
+   "icon_seamless": 16.6,
+   "ukmo_seamless": 16.9,
+   "gem_seamless": 17.3,
+   "jma_gsm": 16.6,
+   "ecmwf_aifs025_single": 16.3
   },
-  "mu": 14.5075,
-  "sg": 1.6362
+  "mu": 17.8863,
+  "sg": 1.4134
  },
  {
   "istasyon": "M17980",
   "oncu": 2,
-  "saat_utc": 5,
+  "saat_utc": 19,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 7.6,
-   "gfs_seamless": 10.9,
-   "icon_seamless": 6.2,
-   "ukmo_seamless": 9.2,
-   "meteofrance_seamless": 6.8,
-   "gem_seamless": 4.1,
-   "jma_gsm": 11.6,
-   "ecmwf_aifs025_single": 8.6
+   "ecmwf_ifs": 10.8,
+   "gfs_seamless": 11.2,
+   "icon_seamless": 12.3,
+   "ukmo_seamless": 11.7,
+   "meteofrance_seamless": 10.9,
+   "gem_seamless": 10.9,
+   "jma_gsm": 13.1,
+   "ecmwf_aifs025_single": 10.5
   },
-  "mu": 7.7175,
-  "sg": 0.9795
+  "mu": 10.7007,
+  "sg": 1.2262
  },
  {
   "istasyon": "M17980",
   "oncu": 4,
-  "saat_utc": 12,
+  "saat_utc": 6,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 18.7,
-   "gfs_seamless": 17.7,
-   "icon_seamless": 17.7,
-   "ukmo_seamless": 19.0,
-   "gem_seamless": 18.9,
-   "jma_gsm": 20.5,
-   "ecmwf_aifs025_single": 17.5
+   "ecmwf_ifs": 9.0,
+   "gfs_seamless": 12.7,
+   "icon_seamless": 11.8,
+   "ukmo_seamless": 12.0,
+   "gem_seamless": 11.9,
+   "jma_gsm": 9.4,
+   "ecmwf_aifs025_single": 9.6
   },
-  "mu": 17.7198,
-  "sg": 1.1947
+  "mu": 10.7497,
+  "sg": 1.7683
  },
  {
   "istasyon": "M17728",
   "oncu": 6,
-  "saat_utc": 20,
+  "saat_utc": 9,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -1.8,
-   "gfs_seamless": 4.9,
-   "icon_seamless": -0.9,
-   "ukmo_seamless": -1.4,
-   "gem_seamless": -8.3,
-   "jma_gsm": 1.3,
-   "ecmwf_aifs025_single": -2.0
+   "ecmwf_ifs": 8.9,
+   "gfs_seamless": 12.1,
+   "icon_seamless": 9.0,
+   "ukmo_seamless": 7.5,
+   "gem_seamless": 2.3,
+   "jma_gsm": 9.0,
+   "ecmwf_aifs025_single": 7.3
   },
-  "mu": 0.5432,
-  "sg": 2.0991
+  "mu": 9.173,
+  "sg": 1.8766
  },
  {
   "istasyon": "M17776",
   "oncu": 3,
-  "saat_utc": 22,
+  "saat_utc": 23,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 1.2,
-   "gfs_seamless": 3.3,
-   "icon_seamless": 1.0,
-   "ukmo_seamless": 1.1,
-   "meteofrance_seamless": 0.6,
-   "gem_seamless": -1.7,
-   "jma_gsm": 2.7,
-   "ecmwf_aifs025_single": -0.4
+   "ecmwf_ifs": 3.0,
+   "gfs_seamless": 2.7,
+   "icon_seamless": 4.5,
+   "ukmo_seamless": 3.5,
+   "meteofrance_seamless": 2.9,
+   "gem_seamless": 3.4,
+   "jma_gsm": 3.6,
+   "ecmwf_aifs025_single": 5.3
   },
-  "mu": -1.0717,
-  "sg": 1.8843
+  "mu": 2.8419,
+  "sg": 1.4623
  },
  {
   "istasyon": "M17776",
   "oncu": 5,
-  "saat_utc": 9,
+  "saat_utc": 19,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 5.2,
-   "gfs_seamless": 3.2,
-   "icon_seamless": 6.9,
-   "ukmo_seamless": 6.6,
-   "gem_seamless": 5.2,
-   "jma_gsm": 8.2,
-   "ecmwf_aifs025_single": 6.4
+   "ecmwf_ifs": -0.5,
+   "gfs_seamless": 0.8,
+   "icon_seamless": -2.1,
+   "ukmo_seamless": 1.4,
+   "gem_seamless": -1.2,
+   "jma_gsm": 0.5,
+   "ecmwf_aifs025_single": 2.0
   },
-  "mu": 5.5927,
-  "sg": 1.8232
+  "mu": -0.4314,
+  "sg": 1.9231
  },
  {
   "istasyon": "M18618",
   "oncu": 4,
-  "saat_utc": 15,
+  "saat_utc": 4,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -0.3,
-   "gfs_seamless": 2.2,
-   "icon_seamless": 0.7,
-   "ukmo_seamless": 1.6,
-   "gem_seamless": 0.0,
-   "jma_gsm": 2.4,
-   "ecmwf_aifs025_single": 1.6
+   "ecmwf_ifs": -11.4,
+   "gfs_seamless": -12.2,
+   "icon_seamless": -7.0,
+   "ukmo_seamless": -10.4,
+   "gem_seamless": -13.9,
+   "jma_gsm": -7.6,
+   "ecmwf_aifs025_single": -10.2
   },
-  "mu": 0.0739,
-  "sg": 1.6013
+  "mu": -8.2296,
+  "sg": 1.6442
  },
  {
   "istasyon": "M18618",
   "oncu": 5,
-  "saat_utc": 10,
+  "saat_utc": 17,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": -0.3,
-   "gfs_seamless": -2.1,
-   "icon_seamless": 1.4,
-   "ukmo_seamless": 3.8,
-   "gem_seamless": -1.9,
-   "jma_gsm": 2.2,
-   "ecmwf_aifs025_single": 3.4
+   "ecmwf_ifs": -1.1,
+   "gfs_seamless": -4.8,
+   "icon_seamless": -1.1,
+   "ukmo_seamless": -0.3,
+   "gem_seamless": -3.1,
+   "jma_gsm": 0.4,
+   "ecmwf_aifs025_single": -2.1
   },
-  "mu": 0.1563,
-  "sg": 2.0224
+  "mu": -2.6567,
+  "sg": 1.7236
  },
  {
   "istasyon": "M18278",
@@ -3747,831 +3747,831 @@
   "saat_utc": 14,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 15.6,
-   "gfs_seamless": 15.5,
-   "icon_seamless": 16.8,
-   "ukmo_seamless": 16.0,
-   "meteofrance_seamless": 17.8,
-   "gem_seamless": 18.1,
-   "jma_gsm": 18.0,
-   "ecmwf_aifs025_single": 18.6
+   "ecmwf_ifs": 12.6,
+   "gfs_seamless": 12.4,
+   "icon_seamless": 14.0,
+   "ukmo_seamless": 11.8,
+   "meteofrance_seamless": 14.0,
+   "gem_seamless": 15.6,
+   "jma_gsm": 15.3,
+   "ecmwf_aifs025_single": 15.1
   },
-  "mu": 17.6632,
-  "sg": 1.5485
+  "mu": 13.9219,
+  "sg": 1.6041
  },
  {
   "istasyon": "M18207",
   "oncu": 4,
-  "saat_utc": 22,
+  "saat_utc": 1,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 1.4,
-   "gfs_seamless": 4.0,
-   "icon_seamless": 2.1,
-   "ukmo_seamless": -2.0,
-   "gem_seamless": -0.7,
-   "jma_gsm": 3.0,
-   "ecmwf_aifs025_single": 3.3
+   "ecmwf_ifs": -6.2,
+   "gfs_seamless": -11.5,
+   "icon_seamless": -6.5,
+   "ukmo_seamless": -2.7,
+   "gem_seamless": -12.6,
+   "jma_gsm": -1.7,
+   "ecmwf_aifs025_single": -4.6
   },
-  "mu": 2.818,
-  "sg": 1.7922
+  "mu": -5.6175,
+  "sg": 2.5432
  },
  {
   "istasyon": "M18210",
   "oncu": 5,
-  "saat_utc": 21,
+  "saat_utc": 22,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 0.7,
-   "gfs_seamless": 0.8,
-   "icon_seamless": 0.9,
-   "ukmo_seamless": 1.5,
-   "gem_seamless": -4.3,
-   "jma_gsm": 2.2,
-   "ecmwf_aifs025_single": 1.1
+   "ecmwf_ifs": -3.7,
+   "gfs_seamless": -8.8,
+   "icon_seamless": -2.5,
+   "ukmo_seamless": -8.5,
+   "gem_seamless": -8.7,
+   "jma_gsm": -6.5,
+   "ecmwf_aifs025_single": -3.8
   },
-  "mu": 0.7828,
-  "sg": 1.7611
+  "mu": -5.3437,
+  "sg": 2.1299
  },
  {
   "istasyon": "M17782",
   "oncu": 3,
-  "saat_utc": 1,
+  "saat_utc": 5,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 7.1,
-   "gfs_seamless": 8.4,
-   "icon_seamless": 7.2,
-   "ukmo_seamless": 6.5,
-   "meteofrance_seamless": 9.4,
-   "gem_seamless": 9.6,
-   "jma_gsm": 9.3,
-   "ecmwf_aifs025_single": 8.1
+   "ecmwf_ifs": 7.6,
+   "gfs_seamless": 4.7,
+   "icon_seamless": 9.1,
+   "ukmo_seamless": 2.3,
+   "meteofrance_seamless": 5.8,
+   "gem_seamless": 7.0,
+   "jma_gsm": 12.1,
+   "ecmwf_aifs025_single": 4.4
   },
-  "mu": 7.7395,
-  "sg": 1.3161
+  "mu": 7.671,
+  "sg": 1.831
  },
  {
   "istasyon": "M17782",
   "oncu": 5,
-  "saat_utc": 17,
+  "saat_utc": 0,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 20.1,
-   "gfs_seamless": 19.7,
-   "icon_seamless": 20.8,
-   "ukmo_seamless": 20.7,
-   "gem_seamless": 21.3,
-   "jma_gsm": 19.4,
-   "ecmwf_aifs025_single": 22.1
+   "ecmwf_ifs": 19.1,
+   "gfs_seamless": 17.5,
+   "icon_seamless": 18.4,
+   "ukmo_seamless": 19.1,
+   "gem_seamless": 19.5,
+   "jma_gsm": 18.8,
+   "ecmwf_aifs025_single": 20.2
   },
-  "mu": 20.3547,
-  "sg": 1.3246
+  "mu": 19.1929,
+  "sg": 1.3872
  },
  {
   "istasyon": "M17968",
   "oncu": 4,
-  "saat_utc": 7,
+  "saat_utc": 14,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 8.2,
-   "gfs_seamless": 12.6,
-   "icon_seamless": 10.9,
-   "ukmo_seamless": 11.0,
-   "gem_seamless": 10.1,
-   "jma_gsm": 12.2,
-   "ecmwf_aifs025_single": 9.9
+   "ecmwf_ifs": 5.9,
+   "gfs_seamless": 6.3,
+   "icon_seamless": 6.2,
+   "ukmo_seamless": 4.4,
+   "gem_seamless": 2.7,
+   "jma_gsm": 4.5,
+   "ecmwf_aifs025_single": 5.4
   },
-  "mu": 10.9188,
-  "sg": 1.7843
+  "mu": 4.1987,
+  "sg": 1.4722
  },
  {
   "istasyon": "M17720",
   "oncu": 0,
-  "saat_utc": 8,
+  "saat_utc": 10,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 4.7,
-   "gfs_seamless": 6.4,
-   "icon_seamless": 6.2,
-   "ukmo_seamless": 7.1,
-   "meteofrance_seamless": 7.4,
-   "gem_seamless": 7.2,
-   "jma_gsm": 6.7,
-   "ecmwf_aifs025_single": 4.0
+   "ecmwf_ifs": 4.4,
+   "gfs_seamless": 3.8,
+   "icon_seamless": 4.0,
+   "ukmo_seamless": 3.2,
+   "meteofrance_seamless": 2.0,
+   "gem_seamless": 5.0,
+   "jma_gsm": 3.8,
+   "ecmwf_aifs025_single": 1.7
   },
-  "mu": 7.3263,
-  "sg": 1.2933
+  "mu": 3.0955,
+  "sg": 1.2322
  },
  {
   "istasyon": "M17720",
   "oncu": 4,
-  "saat_utc": 15,
+  "saat_utc": 11,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -0.8,
-   "gfs_seamless": 1.0,
-   "icon_seamless": -1.0,
-   "ukmo_seamless": 0.9,
-   "gem_seamless": -1.1,
-   "jma_gsm": -0.1,
-   "ecmwf_aifs025_single": -1.1
+   "ecmwf_ifs": -2.1,
+   "gfs_seamless": -2.2,
+   "icon_seamless": 1.6,
+   "ukmo_seamless": -0.6,
+   "gem_seamless": 0.2,
+   "jma_gsm": 2.7,
+   "ecmwf_aifs025_single": 0.7
   },
-  "mu": -0.2806,
-  "sg": 1.6685
+  "mu": 1.3291,
+  "sg": 1.8949
  },
  {
   "istasyon": "M17298",
   "oncu": 1,
-  "saat_utc": 9,
+  "saat_utc": 0,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 21.7,
-   "gfs_seamless": 21.8,
-   "icon_seamless": 22.4,
-   "ukmo_seamless": 20.8,
-   "meteofrance_seamless": 21.3,
-   "gem_seamless": 21.8,
-   "jma_gsm": 20.6,
-   "ecmwf_aifs025_single": 22.1
+   "ecmwf_ifs": 14.8,
+   "gfs_seamless": 15.2,
+   "icon_seamless": 14.4,
+   "ukmo_seamless": 12.0,
+   "meteofrance_seamless": 15.4,
+   "gem_seamless": 15.0,
+   "jma_gsm": 15.2,
+   "ecmwf_aifs025_single": 19.0
   },
-  "mu": 22.2386,
-  "sg": 1.1911
+  "mu": 15.5709,
+  "sg": 1.512
  },
  {
   "istasyon": "M18223",
   "oncu": 0,
-  "saat_utc": 4,
+  "saat_utc": 6,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 10.9,
-   "gfs_seamless": 13.0,
-   "icon_seamless": 13.9,
-   "ukmo_seamless": 10.8,
-   "meteofrance_seamless": 14.1,
-   "gem_seamless": 14.4,
-   "jma_gsm": 13.3,
-   "ecmwf_aifs025_single": 14.1
+   "ecmwf_ifs": 16.2,
+   "gfs_seamless": 16.7,
+   "icon_seamless": 17.9,
+   "ukmo_seamless": 12.9,
+   "meteofrance_seamless": 16.0,
+   "gem_seamless": 15.8,
+   "jma_gsm": 14.7,
+   "ecmwf_aifs025_single": 15.9
   },
-  "mu": 8.7776,
-  "sg": 2.057
+  "mu": 12.6315,
+  "sg": 2.3949
  },
  {
   "istasyon": "M18094",
   "oncu": 1,
-  "saat_utc": 0,
+  "saat_utc": 7,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 3.3,
-   "gfs_seamless": 5.4,
-   "icon_seamless": 4.8,
-   "ukmo_seamless": 3.3,
-   "meteofrance_seamless": 4.8,
-   "gem_seamless": 2.0,
-   "jma_gsm": 5.1,
-   "ecmwf_aifs025_single": 4.8
+   "ecmwf_ifs": 6.2,
+   "gfs_seamless": 4.1,
+   "icon_seamless": 4.9,
+   "ukmo_seamless": 5.6,
+   "meteofrance_seamless": 6.5,
+   "gem_seamless": 6.3,
+   "jma_gsm": 4.3,
+   "ecmwf_aifs025_single": 6.0
   },
-  "mu": 4.0873,
-  "sg": 1.2349
+  "mu": 6.117,
+  "sg": 1.4492
  },
  {
   "istasyon": "M17676",
   "oncu": 0,
-  "saat_utc": 5,
+  "saat_utc": 17,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -3.9,
-   "gfs_seamless": -4.0,
-   "icon_seamless": -3.5,
-   "ukmo_seamless": -4.4,
-   "meteofrance_seamless": -3.7,
-   "gem_seamless": -3.5,
-   "jma_gsm": -4.2,
-   "ecmwf_aifs025_single": 0.3
+   "ecmwf_ifs": -7.2,
+   "gfs_seamless": -7.6,
+   "icon_seamless": -5.7,
+   "ukmo_seamless": -6.1,
+   "meteofrance_seamless": -4.5,
+   "gem_seamless": -6.8,
+   "jma_gsm": -5.6,
+   "ecmwf_aifs025_single": -3.1
   },
-  "mu": -1.9098,
-  "sg": 1.8895
+  "mu": -3.7751,
+  "sg": 1.9345
  },
  {
   "istasyon": "M18127",
   "oncu": 4,
-  "saat_utc": 19,
+  "saat_utc": 4,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 16.5,
-   "gfs_seamless": 17.0,
-   "icon_seamless": 14.4,
-   "ukmo_seamless": 15.5,
-   "gem_seamless": 17.0,
-   "jma_gsm": 17.8,
-   "ecmwf_aifs025_single": 16.7
+   "ecmwf_ifs": 12.1,
+   "gfs_seamless": 12.8,
+   "icon_seamless": 12.4,
+   "ukmo_seamless": 12.9,
+   "gem_seamless": 12.8,
+   "jma_gsm": 14.8,
+   "ecmwf_aifs025_single": 14.0
   },
-  "mu": 16.5857,
-  "sg": 1.6595
+  "mu": 13.0977,
+  "sg": 1.5509
  },
  {
   "istasyon": "M18328",
   "oncu": 3,
-  "saat_utc": 22,
+  "saat_utc": 4,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 4.3,
-   "gfs_seamless": 7.4,
-   "icon_seamless": 8.0,
-   "ukmo_seamless": 7.6,
-   "meteofrance_seamless": 8.0,
-   "gem_seamless": 6.4,
-   "jma_gsm": 6.7,
-   "ecmwf_aifs025_single": 5.1
+   "ecmwf_ifs": 4.1,
+   "gfs_seamless": 4.8,
+   "icon_seamless": 5.4,
+   "ukmo_seamless": 5.5,
+   "meteofrance_seamless": 5.0,
+   "gem_seamless": 4.8,
+   "jma_gsm": 4.2,
+   "ecmwf_aifs025_single": 4.4
   },
-  "mu": 8.3273,
-  "sg": 1.4266
+  "mu": 5.5773,
+  "sg": 1.4663
  },
  {
   "istasyon": "M17608",
   "oncu": 3,
-  "saat_utc": 0,
+  "saat_utc": 3,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": -3.2,
-   "gfs_seamless": -0.4,
-   "icon_seamless": 0.3,
-   "ukmo_seamless": -2.7,
-   "meteofrance_seamless": -3.5,
-   "gem_seamless": -10.9,
+   "ecmwf_ifs": -1.1,
+   "gfs_seamless": 2.0,
+   "icon_seamless": 1.5,
+   "ukmo_seamless": 1.2,
+   "meteofrance_seamless": -2.6,
+   "gem_seamless": -10.4,
    "jma_gsm": -0.9,
-   "ecmwf_aifs025_single": -2.0
+   "ecmwf_aifs025_single": -0.8
   },
-  "mu": -2.7875,
-  "sg": 2.1474
+  "mu": -1.4872,
+  "sg": 2.4622
  },
  {
   "istasyon": "M18447",
   "oncu": 5,
-  "saat_utc": 12,
+  "saat_utc": 3,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 18.6,
-   "gfs_seamless": 20.1,
-   "icon_seamless": 18.4,
-   "ukmo_seamless": 16.8,
-   "gem_seamless": 18.7,
-   "jma_gsm": 17.9,
-   "ecmwf_aifs025_single": 18.6
+   "ecmwf_ifs": 10.4,
+   "gfs_seamless": 11.0,
+   "icon_seamless": 7.3,
+   "ukmo_seamless": 11.1,
+   "gem_seamless": 8.5,
+   "jma_gsm": 10.6,
+   "ecmwf_aifs025_single": 11.1
   },
-  "mu": 18.8389,
-  "sg": 1.9321
+  "mu": 9.3724,
+  "sg": 1.6192
  },
  {
   "istasyon": "M17018",
   "oncu": 1,
-  "saat_utc": 19,
+  "saat_utc": 15,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 2.6,
-   "gfs_seamless": 4.5,
-   "icon_seamless": 6.5,
-   "ukmo_seamless": 3.4,
-   "meteofrance_seamless": 1.7,
-   "gem_seamless": 2.3,
-   "jma_gsm": 1.1,
-   "ecmwf_aifs025_single": 4.1
+   "ecmwf_ifs": -0.5,
+   "gfs_seamless": -0.4,
+   "icon_seamless": -1.2,
+   "ukmo_seamless": -0.6,
+   "meteofrance_seamless": -0.8,
+   "gem_seamless": -1.3,
+   "jma_gsm": -1.3,
+   "ecmwf_aifs025_single": 1.4
   },
-  "mu": 6.9863,
-  "sg": 2.0012
+  "mu": 0.4767,
+  "sg": 1.984
  },
  {
   "istasyon": "M18296",
   "oncu": 1,
-  "saat_utc": 13,
+  "saat_utc": 1,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 7.6,
-   "gfs_seamless": 5.3,
-   "icon_seamless": 6.5,
-   "ukmo_seamless": 6.2,
-   "meteofrance_seamless": 7.6,
-   "gem_seamless": 6.5,
-   "jma_gsm": 5.9,
-   "ecmwf_aifs025_single": 5.8
+   "ecmwf_ifs": -4.9,
+   "gfs_seamless": -4.2,
+   "icon_seamless": -5.6,
+   "ukmo_seamless": -4.0,
+   "meteofrance_seamless": -4.5,
+   "gem_seamless": -10.7,
+   "jma_gsm": -1.9,
+   "ecmwf_aifs025_single": -4.4
   },
-  "mu": 6.4585,
-  "sg": 0.9822
+  "mu": -5.478,
+  "sg": 1.4574
  },
  {
   "istasyon": "M17285",
   "oncu": 0,
-  "saat_utc": 15,
+  "saat_utc": 13,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 4.8,
-   "gfs_seamless": 5.1,
-   "icon_seamless": 6.3,
-   "ukmo_seamless": 5.9,
-   "meteofrance_seamless": 10.2,
-   "gem_seamless": 4.1,
-   "jma_gsm": 7.1,
-   "ecmwf_aifs025_single": 7.7
+   "ecmwf_ifs": 3.4,
+   "gfs_seamless": 3.3,
+   "icon_seamless": 1.1,
+   "ukmo_seamless": 3.7,
+   "meteofrance_seamless": 9.0,
+   "gem_seamless": 4.9,
+   "jma_gsm": 3.6,
+   "ecmwf_aifs025_single": 5.7
   },
-  "mu": 7.8327,
-  "sg": 1.5856
+  "mu": 5.1997,
+  "sg": 1.5768
  },
  {
   "istasyon": "M17285",
   "oncu": 2,
-  "saat_utc": 20,
+  "saat_utc": 15,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 8.6,
-   "gfs_seamless": 7.8,
-   "icon_seamless": 8.6,
-   "ukmo_seamless": 8.6,
-   "meteofrance_seamless": 8.8,
-   "gem_seamless": 8.3,
-   "jma_gsm": 8.0,
-   "ecmwf_aifs025_single": 9.4
+   "ecmwf_ifs": 7.7,
+   "gfs_seamless": 7.2,
+   "icon_seamless": 9.0,
+   "ukmo_seamless": 8.7,
+   "meteofrance_seamless": 11.2,
+   "gem_seamless": 8.7,
+   "jma_gsm": 7.7,
+   "ecmwf_aifs025_single": 9.3
   },
-  "mu": 9.0738,
-  "sg": 1.6584
+  "mu": 7.9615,
+  "sg": 1.6491
  },
  {
   "istasyon": "M17285",
   "oncu": 3,
-  "saat_utc": 14,
+  "saat_utc": 5,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 2.8,
-   "gfs_seamless": 3.3,
-   "icon_seamless": 4.8,
-   "ukmo_seamless": 2.2,
-   "meteofrance_seamless": 6.9,
-   "gem_seamless": 4.2,
-   "jma_gsm": 5.1,
-   "ecmwf_aifs025_single": 5.2
+   "ecmwf_ifs": 0.2,
+   "gfs_seamless": 1.3,
+   "icon_seamless": 1.3,
+   "ukmo_seamless": 1.5,
+   "meteofrance_seamless": 0.2,
+   "gem_seamless": 1.4,
+   "jma_gsm": -0.1,
+   "ecmwf_aifs025_single": 0.9
   },
-  "mu": 4.0934,
-  "sg": 1.6056
+  "mu": -0.528,
+  "sg": 1.6545
  },
  {
   "istasyon": "M17285",
   "oncu": 4,
-  "saat_utc": 23,
+  "saat_utc": 10,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 3.6,
-   "gfs_seamless": 4.1,
-   "icon_seamless": 5.0,
-   "ukmo_seamless": 2.3,
-   "gem_seamless": 4.3,
-   "jma_gsm": 4.0,
-   "ecmwf_aifs025_single": 3.4
+   "ecmwf_ifs": 4.2,
+   "gfs_seamless": 2.8,
+   "icon_seamless": 1.6,
+   "ukmo_seamless": 3.7,
+   "gem_seamless": 7.2,
+   "jma_gsm": 6.0,
+   "ecmwf_aifs025_single": 5.1
   },
-  "mu": 5.1028,
-  "sg": 1.7216
+  "mu": 4.5559,
+  "sg": 1.7268
  },
  {
   "istasyon": "M17285",
   "oncu": 5,
-  "saat_utc": 5,
+  "saat_utc": 14,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 2.3,
-   "gfs_seamless": 2.7,
-   "icon_seamless": 3.6,
-   "ukmo_seamless": 3.2,
-   "gem_seamless": 4.0,
-   "jma_gsm": 5.3,
-   "ecmwf_aifs025_single": 3.6
+   "ecmwf_ifs": -0.5,
+   "gfs_seamless": 0.8,
+   "icon_seamless": -0.1,
+   "ukmo_seamless": 1.5,
+   "gem_seamless": 1.6,
+   "jma_gsm": 0.9,
+   "ecmwf_aifs025_single": 0.4
   },
-  "mu": 1.4892,
-  "sg": 1.8003
+  "mu": -0.3185,
+  "sg": 1.8556
  },
  {
   "istasyon": "M17810",
   "oncu": 0,
-  "saat_utc": 7,
+  "saat_utc": 14,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 1.8,
-   "gfs_seamless": 2.4,
-   "icon_seamless": 2.4,
-   "ukmo_seamless": 1.7,
-   "meteofrance_seamless": 1.5,
-   "gem_seamless": 1.7,
-   "jma_gsm": 3.4,
-   "ecmwf_aifs025_single": 2.3
+   "ecmwf_ifs": -8.2,
+   "gfs_seamless": -11.8,
+   "icon_seamless": -6.8,
+   "ukmo_seamless": -5.5,
+   "meteofrance_seamless": -5.6,
+   "gem_seamless": -7.1,
+   "jma_gsm": -5.9,
+   "ecmwf_aifs025_single": -5.9
   },
-  "mu": 3.7874,
-  "sg": 1.1228
+  "mu": -6.3601,
+  "sg": 1.3016
  },
  {
   "istasyon": "M17191",
   "oncu": 1,
-  "saat_utc": 23,
+  "saat_utc": 1,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 0.8,
-   "gfs_seamless": 5.4,
-   "icon_seamless": 0.8,
-   "ukmo_seamless": 1.1,
-   "meteofrance_seamless": 0.7,
-   "gem_seamless": -4.9,
-   "jma_gsm": 2.9,
-   "ecmwf_aifs025_single": -1.1
+   "ecmwf_ifs": 1.9,
+   "gfs_seamless": 4.1,
+   "icon_seamless": 4.0,
+   "ukmo_seamless": 3.0,
+   "meteofrance_seamless": 2.7,
+   "gem_seamless": 0.2,
+   "jma_gsm": 6.6,
+   "ecmwf_aifs025_single": 3.5
   },
-  "mu": -0.9218,
-  "sg": 1.5992
+  "mu": 2.5207,
+  "sg": 1.2225
  },
  {
   "istasyon": "M17191",
   "oncu": 2,
-  "saat_utc": 15,
+  "saat_utc": 22,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 16.1,
-   "gfs_seamless": 16.8,
-   "icon_seamless": 17.2,
-   "ukmo_seamless": 14.9,
-   "meteofrance_seamless": 19.9,
-   "gem_seamless": 18.9,
-   "jma_gsm": 19.9,
-   "ecmwf_aifs025_single": 19.7
+   "ecmwf_ifs": 13.6,
+   "gfs_seamless": 14.2,
+   "icon_seamless": 13.6,
+   "ukmo_seamless": 13.8,
+   "meteofrance_seamless": 14.6,
+   "gem_seamless": 15.5,
+   "jma_gsm": 15.0,
+   "ecmwf_aifs025_single": 14.5
   },
-  "mu": 19.0519,
-  "sg": 1.7734
+  "mu": 14.7494,
+  "sg": 1.8765
  },
  {
   "istasyon": "M17191",
   "oncu": 6,
-  "saat_utc": 16,
+  "saat_utc": 0,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 16.9,
-   "gfs_seamless": 14.7,
-   "icon_seamless": 14.4,
-   "ukmo_seamless": 15.6,
-   "gem_seamless": 18.4,
-   "jma_gsm": 14.3,
-   "ecmwf_aifs025_single": 17.0
+   "ecmwf_ifs": 10.8,
+   "gfs_seamless": 13.1,
+   "icon_seamless": 13.1,
+   "ukmo_seamless": 11.6,
+   "gem_seamless": 11.3,
+   "jma_gsm": 13.4,
+   "ecmwf_aifs025_single": 11.1
   },
-  "mu": 16.8783,
-  "sg": 2.5866
+  "mu": 11.9551,
+  "sg": 1.8067
  },
  {
   "istasyon": "M17297",
   "oncu": 2,
-  "saat_utc": 18,
+  "saat_utc": 0,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 15.2,
-   "gfs_seamless": 16.7,
-   "icon_seamless": 16.1,
-   "ukmo_seamless": 15.3,
-   "meteofrance_seamless": 16.9,
-   "gem_seamless": 18.8,
-   "jma_gsm": 19.4,
-   "ecmwf_aifs025_single": 19.8
+   "ecmwf_ifs": 11.7,
+   "gfs_seamless": 8.8,
+   "icon_seamless": 12.0,
+   "ukmo_seamless": 8.3,
+   "meteofrance_seamless": 11.6,
+   "gem_seamless": 13.5,
+   "jma_gsm": 14.3,
+   "ecmwf_aifs025_single": 13.9
   },
-  "mu": 17.3526,
-  "sg": 1.1482
+  "mu": 11.3231,
+  "sg": 1.1408
  },
  {
   "istasyon": "M17634",
   "oncu": 3,
-  "saat_utc": 10,
+  "saat_utc": 9,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 5.8,
-   "gfs_seamless": 7.8,
-   "icon_seamless": 6.1,
-   "ukmo_seamless": 7.6,
-   "meteofrance_seamless": 8.7,
-   "gem_seamless": 5.0,
-   "jma_gsm": 7.6,
-   "ecmwf_aifs025_single": 7.4
+   "ecmwf_ifs": 11.9,
+   "gfs_seamless": 11.0,
+   "icon_seamless": 10.8,
+   "ukmo_seamless": 11.7,
+   "meteofrance_seamless": 8.8,
+   "gem_seamless": 10.9,
+   "jma_gsm": 9.9,
+   "ecmwf_aifs025_single": 7.8
   },
-  "mu": 7.0611,
-  "sg": 1.4132
+  "mu": 9.7763,
+  "sg": 1.2744
  },
  {
   "istasyon": "M17634",
   "oncu": 6,
-  "saat_utc": 6,
+  "saat_utc": 1,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -1.6,
-   "gfs_seamless": -1.0,
-   "icon_seamless": -1.2,
-   "ukmo_seamless": -2.2,
-   "gem_seamless": -8.3,
-   "jma_gsm": -1.7,
-   "ecmwf_aifs025_single": -5.6
+   "ecmwf_ifs": 0.6,
+   "gfs_seamless": -1.7,
+   "icon_seamless": -2.0,
+   "ukmo_seamless": -1.5,
+   "gem_seamless": -7.0,
+   "jma_gsm": 2.8,
+   "ecmwf_aifs025_single": -0.9
   },
-  "mu": -3.237,
-  "sg": 2.0709
+  "mu": -0.5243,
+  "sg": 2.2254
  },
  {
   "istasyon": "M18329",
   "oncu": 2,
-  "saat_utc": 6,
+  "saat_utc": 3,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 9.4,
-   "gfs_seamless": 10.1,
-   "icon_seamless": 9.0,
-   "ukmo_seamless": 8.0,
-   "meteofrance_seamless": 7.5,
-   "gem_seamless": 8.5,
-   "jma_gsm": 8.6,
-   "ecmwf_aifs025_single": 5.8
+   "ecmwf_ifs": -3.3,
+   "gfs_seamless": 2.2,
+   "icon_seamless": 2.3,
+   "ukmo_seamless": -0.0,
+   "meteofrance_seamless": 1.6,
+   "gem_seamless": 1.1,
+   "jma_gsm": 1.7,
+   "ecmwf_aifs025_single": -3.0
   },
-  "mu": 10.1457,
-  "sg": 1.3677
+  "mu": 3.3194,
+  "sg": 1.5144
  },
  {
   "istasyon": "M17631",
   "oncu": 1,
-  "saat_utc": 7,
+  "saat_utc": 21,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 14.5,
-   "gfs_seamless": 13.9,
-   "icon_seamless": 14.4,
-   "ukmo_seamless": 15.6,
-   "meteofrance_seamless": 14.0,
-   "gem_seamless": 10.9,
-   "jma_gsm": 13.9,
-   "ecmwf_aifs025_single": 12.6
+   "ecmwf_ifs": 9.0,
+   "gfs_seamless": 12.6,
+   "icon_seamless": 11.1,
+   "ukmo_seamless": 10.2,
+   "meteofrance_seamless": 11.2,
+   "gem_seamless": 7.8,
+   "jma_gsm": 10.7,
+   "ecmwf_aifs025_single": 8.9
   },
-  "mu": 14.7261,
-  "sg": 1.403
+  "mu": 9.8253,
+  "sg": 1.4769
  },
  {
   "istasyon": "M17631",
   "oncu": 2,
-  "saat_utc": 4,
+  "saat_utc": 20,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -1.2,
-   "gfs_seamless": 0.3,
-   "icon_seamless": -0.0,
-   "ukmo_seamless": -0.4,
-   "meteofrance_seamless": -0.5,
-   "gem_seamless": -5.9,
-   "jma_gsm": 0.8,
-   "ecmwf_aifs025_single": -0.2
+   "ecmwf_ifs": 5.5,
+   "gfs_seamless": 9.1,
+   "icon_seamless": 7.8,
+   "ukmo_seamless": 6.4,
+   "meteofrance_seamless": 2.9,
+   "gem_seamless": 5.1,
+   "jma_gsm": 7.9,
+   "ecmwf_aifs025_single": 7.9
   },
-  "mu": -1.6241,
-  "sg": 1.447
+  "mu": 6.8125,
+  "sg": 1.639
  },
  {
   "istasyon": "M18922",
   "oncu": 0,
-  "saat_utc": 18,
+  "saat_utc": 12,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 3.1,
-   "gfs_seamless": 2.2,
-   "icon_seamless": 3.1,
-   "ukmo_seamless": 3.1,
-   "meteofrance_seamless": 2.2,
-   "gem_seamless": 2.6,
-   "jma_gsm": 3.8,
-   "ecmwf_aifs025_single": 4.3
+   "ecmwf_ifs": -1.4,
+   "gfs_seamless": -0.8,
+   "icon_seamless": 1.6,
+   "ukmo_seamless": -0.1,
+   "meteofrance_seamless": 1.3,
+   "gem_seamless": 0.7,
+   "jma_gsm": 0.6,
+   "ecmwf_aifs025_single": 1.5
   },
-  "mu": 2.7939,
-  "sg": 1.1035
+  "mu": -0.8352,
+  "sg": 1.1111
  },
  {
   "istasyon": "M18922",
   "oncu": 2,
-  "saat_utc": 5,
+  "saat_utc": 2,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 2.4,
-   "gfs_seamless": 2.4,
-   "icon_seamless": 3.4,
-   "ukmo_seamless": 3.0,
-   "meteofrance_seamless": 3.0,
-   "gem_seamless": 2.4,
-   "jma_gsm": 3.2,
-   "ecmwf_aifs025_single": 3.3
+   "ecmwf_ifs": -3.4,
+   "gfs_seamless": -1.2,
+   "icon_seamless": -1.9,
+   "ukmo_seamless": -2.6,
+   "meteofrance_seamless": -3.5,
+   "gem_seamless": -3.2,
+   "jma_gsm": -1.2,
+   "ecmwf_aifs025_single": -1.0
   },
-  "mu": 2.3598,
-  "sg": 1.2088
+  "mu": -2.3668,
+  "sg": 1.2162
  },
  {
   "istasyon": "M18491",
   "oncu": 0,
-  "saat_utc": 7,
+  "saat_utc": 10,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 10.9,
-   "gfs_seamless": 10.6,
-   "icon_seamless": 12.4,
-   "ukmo_seamless": 12.9,
-   "meteofrance_seamless": 11.4,
-   "gem_seamless": 11.1,
-   "jma_gsm": 10.9,
-   "ecmwf_aifs025_single": 13.2
+   "ecmwf_ifs": 15.4,
+   "gfs_seamless": 14.1,
+   "icon_seamless": 16.1,
+   "ukmo_seamless": 16.3,
+   "meteofrance_seamless": 15.9,
+   "gem_seamless": 15.9,
+   "jma_gsm": 13.7,
+   "ecmwf_aifs025_single": 15.3
   },
-  "mu": 12.4215,
-  "sg": 1.0497
+  "mu": 15.3663,
+  "sg": 1.0296
  },
  {
   "istasyon": "M17845",
   "oncu": 0,
-  "saat_utc": 17,
+  "saat_utc": 7,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 9.1,
-   "gfs_seamless": 11.2,
-   "icon_seamless": 10.5,
-   "ukmo_seamless": 9.0,
-   "meteofrance_seamless": 8.6,
-   "gem_seamless": 8.7,
-   "jma_gsm": 11.8,
-   "ecmwf_aifs025_single": 9.7
+   "ecmwf_ifs": -2.0,
+   "gfs_seamless": -2.9,
+   "icon_seamless": -0.2,
+   "ukmo_seamless": -2.0,
+   "meteofrance_seamless": -2.2,
+   "gem_seamless": -1.5,
+   "jma_gsm": -1.8,
+   "ecmwf_aifs025_single": -2.9
   },
-  "mu": 9.535,
-  "sg": 1.0025
+  "mu": -1.5372,
+  "sg": 1.0948
  },
  {
   "istasyon": "M17845",
   "oncu": 1,
-  "saat_utc": 5,
+  "saat_utc": 1,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 10.0,
-   "gfs_seamless": 9.3,
-   "icon_seamless": 12.8,
-   "ukmo_seamless": 7.6,
-   "meteofrance_seamless": 10.4,
-   "gem_seamless": 9.1,
-   "jma_gsm": 10.6,
-   "ecmwf_aifs025_single": 11.7
+   "ecmwf_ifs": 2.3,
+   "gfs_seamless": 3.0,
+   "icon_seamless": 3.9,
+   "ukmo_seamless": 0.4,
+   "meteofrance_seamless": 3.6,
+   "gem_seamless": -1.6,
+   "jma_gsm": 2.7,
+   "ecmwf_aifs025_single": 1.9
   },
-  "mu": 11.7574,
-  "sg": 1.2217
+  "mu": 2.3944,
+  "sg": 1.1538
  },
  {
   "istasyon": "M17845",
   "oncu": 4,
-  "saat_utc": 12,
+  "saat_utc": 2,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 16.4,
-   "gfs_seamless": 14.9,
-   "icon_seamless": 14.5,
-   "ukmo_seamless": 14.1,
-   "gem_seamless": 12.6,
-   "jma_gsm": 14.8,
-   "ecmwf_aifs025_single": 14.1
+   "ecmwf_ifs": 9.9,
+   "gfs_seamless": 8.6,
+   "icon_seamless": 10.5,
+   "ukmo_seamless": 5.1,
+   "gem_seamless": 8.6,
+   "jma_gsm": 8.7,
+   "ecmwf_aifs025_single": 8.1
   },
-  "mu": 13.2878,
-  "sg": 1.3288
+  "mu": 8.8592,
+  "sg": 1.5211
  },
  {
   "istasyon": "M17845",
   "oncu": 5,
-  "saat_utc": 21,
+  "saat_utc": 5,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 8.4,
-   "gfs_seamless": 5.3,
-   "icon_seamless": 9.4,
-   "ukmo_seamless": 8.9,
-   "gem_seamless": 5.5,
-   "jma_gsm": 8.1,
-   "ecmwf_aifs025_single": 8.5
+   "ecmwf_ifs": 5.2,
+   "gfs_seamless": 8.9,
+   "icon_seamless": 7.3,
+   "ukmo_seamless": 7.0,
+   "gem_seamless": 3.8,
+   "jma_gsm": 7.0,
+   "ecmwf_aifs025_single": 7.3
   },
-  "mu": 7.9715,
-  "sg": 1.5611
+  "mu": 6.0746,
+  "sg": 1.4593
  },
  {
   "istasyon": "M17716",
   "oncu": 4,
-  "saat_utc": 14,
+  "saat_utc": 10,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 1.0,
-   "gfs_seamless": 0.3,
-   "icon_seamless": 0.2,
-   "ukmo_seamless": -0.4,
-   "gem_seamless": -1.3,
-   "jma_gsm": 0.6,
-   "ecmwf_aifs025_single": -1.1
+   "ecmwf_ifs": 1.8,
+   "gfs_seamless": -1.6,
+   "icon_seamless": 1.9,
+   "ukmo_seamless": 1.6,
+   "gem_seamless": 1.1,
+   "jma_gsm": 1.2,
+   "ecmwf_aifs025_single": 0.9
   },
-  "mu": -1.3611,
-  "sg": 1.8921
+  "mu": 1.8115,
+  "sg": 1.881
  },
  {
   "istasyon": "M17793",
   "oncu": 0,
-  "saat_utc": 10,
+  "saat_utc": 2,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 10.5,
-   "gfs_seamless": 13.7,
-   "icon_seamless": 7.4,
-   "ukmo_seamless": 7.9,
-   "meteofrance_seamless": 9.3,
-   "gem_seamless": 11.8,
-   "jma_gsm": 11.4,
-   "ecmwf_aifs025_single": 11.8
+   "ecmwf_ifs": -0.3,
+   "gfs_seamless": -0.1,
+   "icon_seamless": -0.7,
+   "ukmo_seamless": -0.4,
+   "meteofrance_seamless": -1.1,
+   "gem_seamless": -0.9,
+   "jma_gsm": -0.1,
+   "ecmwf_aifs025_single": 2.2
   },
-  "mu": 8.33,
-  "sg": 1.7018
+  "mu": -0.8684,
+  "sg": 1.0579
  },
  {
   "istasyon": "M17694",
   "oncu": 1,
-  "saat_utc": 20,
+  "saat_utc": 22,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 0.0,
-   "gfs_seamless": 1.3,
-   "icon_seamless": 0.5,
-   "ukmo_seamless": -2.7,
-   "meteofrance_seamless": -1.7,
-   "gem_seamless": -5.0,
-   "jma_gsm": 0.6,
-   "ecmwf_aifs025_single": 1.8
+   "ecmwf_ifs": -6.6,
+   "gfs_seamless": -6.3,
+   "icon_seamless": -5.9,
+   "ukmo_seamless": -11.6,
+   "meteofrance_seamless": -8.0,
+   "gem_seamless": -12.3,
+   "jma_gsm": -8.0,
+   "ecmwf_aifs025_single": -6.7
   },
-  "mu": 1.3552,
-  "sg": 1.2054
+  "mu": -6.0488,
+  "sg": 1.336
  },
  {
   "istasyon": "M17694",
   "oncu": 2,
-  "saat_utc": 12,
+  "saat_utc": 13,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 2.0,
-   "gfs_seamless": 0.3,
-   "icon_seamless": 1.5,
-   "ukmo_seamless": -1.0,
-   "meteofrance_seamless": 1.2,
-   "gem_seamless": 1.2,
-   "jma_gsm": -0.0,
-   "ecmwf_aifs025_single": 1.5
+   "ecmwf_ifs": -0.9,
+   "gfs_seamless": -0.8,
+   "icon_seamless": -0.2,
+   "ukmo_seamless": -2.9,
+   "meteofrance_seamless": -0.9,
+   "gem_seamless": -3.0,
+   "jma_gsm": -1.6,
+   "ecmwf_aifs025_single": 0.0
   },
-  "mu": 0.9493,
-  "sg": 1.1837
+  "mu": -0.7084,
+  "sg": 1.1277
  },
  {
   "istasyon": "17072",
   "oncu": 0,
-  "saat_utc": 23,
+  "saat_utc": 14,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 1.1,
-   "gfs_seamless": 6.4,
-   "icon_seamless": -1.7,
-   "ukmo_seamless": 2.3,
-   "meteofrance_seamless": 2.6,
-   "gem_seamless": 0.1,
-   "jma_gsm": 1.5,
-   "ecmwf_aifs025_single": 0.3
+   "ecmwf_ifs": 14.6,
+   "gfs_seamless": 14.8,
+   "icon_seamless": 13.3,
+   "ukmo_seamless": 13.9,
+   "meteofrance_seamless": 11.6,
+   "gem_seamless": 13.1,
+   "jma_gsm": 13.9,
+   "ecmwf_aifs025_single": 14.2
   },
-  "mu": 1.4352,
-  "sg": 1.3143
+  "mu": 13.3068,
+  "sg": 1.1132
  },
  {
   "istasyon": "17072",
   "oncu": 1,
-  "saat_utc": 8,
+  "saat_utc": 11,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 18.5,
-   "gfs_seamless": 20.5,
-   "icon_seamless": 19.4,
-   "ukmo_seamless": 18.0,
-   "meteofrance_seamless": 21.5,
-   "gem_seamless": 21.2,
-   "jma_gsm": 19.9,
-   "ecmwf_aifs025_single": 18.1
+   "ecmwf_ifs": 24.6,
+   "gfs_seamless": 24.7,
+   "icon_seamless": 23.1,
+   "ukmo_seamless": 22.0,
+   "meteofrance_seamless": 24.4,
+   "gem_seamless": 22.9,
+   "jma_gsm": 23.2,
+   "ecmwf_aifs025_single": 21.6
   },
-  "mu": 19.3034,
-  "sg": 1.2485
+  "mu": 24.2182,
+  "sg": 1.1642
  },
  {
   "istasyon": "17099",
   "oncu": 2,
-  "saat_utc": 8,
+  "saat_utc": 11,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 8.3,
-   "gfs_seamless": 6.2,
-   "icon_seamless": 2.6,
-   "ukmo_seamless": 6.7,
-   "meteofrance_seamless": 3.0,
-   "gem_seamless": 2.6,
-   "jma_gsm": 6.8,
-   "ecmwf_aifs025_single": 2.4
+   "ecmwf_ifs": 5.1,
+   "gfs_seamless": 5.4,
+   "icon_seamless": 4.6,
+   "ukmo_seamless": 5.2,
+   "meteofrance_seamless": 3.8,
+   "gem_seamless": 5.0,
+   "jma_gsm": 6.3,
+   "ecmwf_aifs025_single": 1.7
   },
-  "mu": 5.363,
-  "sg": 1.6944
+  "mu": 4.6885,
+  "sg": 1.5287
  },
  {
   "istasyon": "17099",
@@ -4579,192 +4579,192 @@
   "saat_utc": 17,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 3.2,
-   "gfs_seamless": 2.2,
-   "icon_seamless": 3.1,
-   "ukmo_seamless": 3.5,
-   "gem_seamless": -2.9,
-   "jma_gsm": 3.4,
-   "ecmwf_aifs025_single": 0.8
+   "ecmwf_ifs": -19.8,
+   "gfs_seamless": -14.1,
+   "icon_seamless": -17.2,
+   "ukmo_seamless": -6.3,
+   "gem_seamless": -15.0,
+   "jma_gsm": -8.5,
+   "ecmwf_aifs025_single": -9.8
   },
-  "mu": 3.8295,
-  "sg": 2.1082
+  "mu": -7.5653,
+  "sg": 3.6796
  },
  {
   "istasyon": "17115",
   "oncu": 0,
-  "saat_utc": 14,
+  "saat_utc": 9,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 13.8,
-   "gfs_seamless": 13.1,
-   "icon_seamless": 14.3,
-   "ukmo_seamless": 13.9,
-   "meteofrance_seamless": 14.1,
-   "gem_seamless": 14.7,
-   "jma_gsm": 14.5,
-   "ecmwf_aifs025_single": 15.1
+   "ecmwf_ifs": 3.3,
+   "gfs_seamless": 5.3,
+   "icon_seamless": 3.1,
+   "ukmo_seamless": 4.0,
+   "meteofrance_seamless": 5.4,
+   "gem_seamless": 5.6,
+   "jma_gsm": 7.8,
+   "ecmwf_aifs025_single": 4.2
   },
-  "mu": 14.7489,
-  "sg": 1.0301
+  "mu": 4.5251,
+  "sg": 1.6129
  },
  {
   "istasyon": "17115",
   "oncu": 4,
-  "saat_utc": 16,
+  "saat_utc": 11,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 12.8,
-   "gfs_seamless": 13.8,
-   "icon_seamless": 13.2,
-   "ukmo_seamless": 13.9,
-   "gem_seamless": 12.9,
-   "jma_gsm": 15.5,
-   "ecmwf_aifs025_single": 13.6
+   "ecmwf_ifs": 5.1,
+   "gfs_seamless": 3.8,
+   "icon_seamless": 5.2,
+   "ukmo_seamless": 4.9,
+   "gem_seamless": 6.9,
+   "jma_gsm": 7.4,
+   "ecmwf_aifs025_single": 5.8
   },
-  "mu": 12.4467,
-  "sg": 1.3262
+  "mu": 5.7729,
+  "sg": 1.8068
  },
  {
   "istasyon": "17127",
   "oncu": 1,
-  "saat_utc": 3,
+  "saat_utc": 17,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 0.1,
-   "gfs_seamless": 7.4,
-   "icon_seamless": 0.0,
-   "ukmo_seamless": 2.7,
-   "meteofrance_seamless": 1.3,
-   "gem_seamless": -2.1,
-   "jma_gsm": 2.4,
-   "ecmwf_aifs025_single": 1.3
+   "ecmwf_ifs": 1.7,
+   "gfs_seamless": 0.5,
+   "icon_seamless": 2.4,
+   "ukmo_seamless": 1.2,
+   "meteofrance_seamless": 2.5,
+   "gem_seamless": 0.9,
+   "jma_gsm": 2.5,
+   "ecmwf_aifs025_single": 1.4
   },
-  "mu": -1.717,
-  "sg": 1.7556
+  "mu": 2.0567,
+  "sg": 1.3553
  },
  {
   "istasyon": "17127",
   "oncu": 2,
-  "saat_utc": 14,
+  "saat_utc": 12,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 3.9,
-   "gfs_seamless": 4.2,
-   "icon_seamless": 7.1,
-   "ukmo_seamless": 5.2,
-   "meteofrance_seamless": 6.2,
-   "gem_seamless": 4.3,
-   "jma_gsm": 8.0,
-   "ecmwf_aifs025_single": 5.3
+   "ecmwf_ifs": -0.0,
+   "gfs_seamless": 1.0,
+   "icon_seamless": 0.5,
+   "ukmo_seamless": -0.5,
+   "meteofrance_seamless": 1.9,
+   "gem_seamless": -1.9,
+   "jma_gsm": 0.5,
+   "ecmwf_aifs025_single": -1.0
   },
-  "mu": 6.6306,
-  "sg": 1.3823
+  "mu": -0.052,
+  "sg": 1.3754
  },
  {
   "istasyon": "17127",
   "oncu": 6,
-  "saat_utc": 18,
+  "saat_utc": 21,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -0.8,
-   "gfs_seamless": 0.1,
-   "icon_seamless": 1.5,
-   "ukmo_seamless": 0.5,
-   "gem_seamless": 0.1,
-   "jma_gsm": 6.5,
+   "ecmwf_ifs": -0.6,
+   "gfs_seamless": -3.0,
+   "icon_seamless": -1.8,
+   "ukmo_seamless": -0.9,
+   "gem_seamless": -11.4,
+   "jma_gsm": -0.6,
    "ecmwf_aifs025_single": -0.6
   },
-  "mu": 0.4712,
-  "sg": 2.2905
+  "mu": -2.0925,
+  "sg": 2.4489
  },
  {
   "istasyon": "17131",
   "oncu": 0,
-  "saat_utc": 20,
+  "saat_utc": 8,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 1.8,
-   "gfs_seamless": 2.4,
-   "icon_seamless": 1.2,
-   "ukmo_seamless": 3.0,
-   "meteofrance_seamless": 1.5,
-   "gem_seamless": -1.7,
-   "jma_gsm": 2.2,
-   "ecmwf_aifs025_single": 1.4
+   "ecmwf_ifs": 1.9,
+   "gfs_seamless": 1.4,
+   "icon_seamless": 0.7,
+   "ukmo_seamless": 1.7,
+   "meteofrance_seamless": 2.0,
+   "gem_seamless": 3.3,
+   "jma_gsm": 3.0,
+   "ecmwf_aifs025_single": 1.7
   },
-  "mu": 1.8422,
-  "sg": 0.7337
+  "mu": 2.9113,
+  "sg": 1.3433
  },
  {
   "istasyon": "17131",
   "oncu": 1,
-  "saat_utc": 9,
+  "saat_utc": 14,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 17.0,
-   "gfs_seamless": 18.1,
-   "icon_seamless": 17.8,
-   "ukmo_seamless": 16.0,
-   "meteofrance_seamless": 17.1,
-   "gem_seamless": 16.4,
-   "jma_gsm": 16.3,
-   "ecmwf_aifs025_single": 15.5
+   "ecmwf_ifs": 16.7,
+   "gfs_seamless": 17.7,
+   "icon_seamless": 17.7,
+   "ukmo_seamless": 19.0,
+   "meteofrance_seamless": 17.4,
+   "gem_seamless": 18.1,
+   "jma_gsm": 19.5,
+   "ecmwf_aifs025_single": 19.0
   },
-  "mu": 17.2029,
-  "sg": 1.0264
+  "mu": 18.6158,
+  "sg": 1.2649
  },
  {
   "istasyon": "17131",
   "oncu": 5,
-  "saat_utc": 7,
+  "saat_utc": 2,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 3.0,
-   "gfs_seamless": 2.0,
-   "icon_seamless": 1.4,
-   "ukmo_seamless": 2.9,
-   "gem_seamless": -7.5,
-   "jma_gsm": 0.7,
-   "ecmwf_aifs025_single": 2.3
+   "ecmwf_ifs": -4.8,
+   "gfs_seamless": -4.7,
+   "icon_seamless": -4.0,
+   "ukmo_seamless": -4.1,
+   "gem_seamless": -13.7,
+   "jma_gsm": -2.2,
+   "ecmwf_aifs025_single": -5.1
   },
-  "mu": 1.7857,
-  "sg": 2.4841
+  "mu": -5.7847,
+  "sg": 2.1334
  },
  {
   "istasyon": "17180",
   "oncu": 6,
-  "saat_utc": 21,
+  "saat_utc": 5,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 10.3,
-   "gfs_seamless": 5.4,
-   "icon_seamless": 10.9,
-   "ukmo_seamless": 8.1,
-   "gem_seamless": 10.2,
-   "jma_gsm": 10.9,
-   "ecmwf_aifs025_single": 8.0
+   "ecmwf_ifs": 3.4,
+   "gfs_seamless": 3.7,
+   "icon_seamless": 6.6,
+   "ukmo_seamless": 1.1,
+   "gem_seamless": 3.1,
+   "jma_gsm": 3.9,
+   "ecmwf_aifs025_single": 5.6
   },
-  "mu": 10.2858,
-  "sg": 1.9577
+  "mu": 4.9724,
+  "sg": 1.6374
  },
  {
   "istasyon": "17193",
   "oncu": 0,
-  "saat_utc": 8,
+  "saat_utc": 9,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 9.1,
-   "gfs_seamless": 9.2,
-   "icon_seamless": 7.9,
-   "ukmo_seamless": 7.9,
-   "meteofrance_seamless": 7.8,
-   "gem_seamless": 8.6,
-   "jma_gsm": 7.7,
-   "ecmwf_aifs025_single": 9.5
+   "ecmwf_ifs": 14.7,
+   "gfs_seamless": 13.0,
+   "icon_seamless": 13.3,
+   "ukmo_seamless": 11.1,
+   "meteofrance_seamless": 12.2,
+   "gem_seamless": 12.4,
+   "jma_gsm": 10.3,
+   "ecmwf_aifs025_single": 12.3
   },
-  "mu": 8.1771,
-  "sg": 0.837
+  "mu": 13.0955,
+  "sg": 1.0652
  },
  {
   "istasyon": "17193",
@@ -4772,121 +4772,121 @@
   "saat_utc": 10,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": -0.7,
-   "gfs_seamless": 0.5,
-   "icon_seamless": -0.3,
-   "ukmo_seamless": 3.2,
-   "gem_seamless": 0.5,
-   "jma_gsm": 5.0,
+   "ecmwf_ifs": 0.2,
+   "gfs_seamless": -0.9,
+   "icon_seamless": -1.4,
+   "ukmo_seamless": -2.1,
+   "gem_seamless": -0.3,
+   "jma_gsm": 0.6,
    "ecmwf_aifs025_single": 1.7
   },
-  "mu": -2.6371,
-  "sg": 2.1055
+  "mu": -2.1253,
+  "sg": 1.4348
  },
  {
   "istasyon": "17350",
   "oncu": 0,
-  "saat_utc": 10,
+  "saat_utc": 15,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 21.4,
-   "gfs_seamless": 20.8,
-   "icon_seamless": 22.3,
-   "ukmo_seamless": 19.7,
-   "meteofrance_seamless": 19.3,
-   "gem_seamless": 18.5,
-   "jma_gsm": 20.5,
-   "ecmwf_aifs025_single": 20.6
+   "ecmwf_ifs": 19.1,
+   "gfs_seamless": 19.6,
+   "icon_seamless": 20.4,
+   "ukmo_seamless": 18.9,
+   "meteofrance_seamless": 19.7,
+   "gem_seamless": 18.3,
+   "jma_gsm": 20.4,
+   "ecmwf_aifs025_single": 20.7
   },
-  "mu": 21.4651,
-  "sg": 1.1971
+  "mu": 20.2515,
+  "sg": 0.8126
  },
  {
   "istasyon": "17350",
   "oncu": 3,
-  "saat_utc": 3,
+  "saat_utc": 19,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 8.7,
-   "gfs_seamless": 9.0,
-   "icon_seamless": 10.9,
-   "ukmo_seamless": 8.0,
-   "meteofrance_seamless": 7.6,
-   "gem_seamless": 5.2,
-   "jma_gsm": 8.5,
-   "ecmwf_aifs025_single": 7.3
+   "ecmwf_ifs": 16.5,
+   "gfs_seamless": 13.9,
+   "icon_seamless": 16.1,
+   "ukmo_seamless": 15.3,
+   "meteofrance_seamless": 15.2,
+   "gem_seamless": 12.2,
+   "jma_gsm": 16.4,
+   "ecmwf_aifs025_single": 15.2
   },
-  "mu": 7.8968,
-  "sg": 1.3949
+  "mu": 15.686,
+  "sg": 1.2188
  },
  {
   "istasyon": "17350",
   "oncu": 4,
-  "saat_utc": 8,
+  "saat_utc": 10,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 16.2,
-   "gfs_seamless": 13.2,
-   "icon_seamless": 15.2,
-   "ukmo_seamless": 15.2,
-   "gem_seamless": 15.9,
-   "jma_gsm": 14.9,
-   "ecmwf_aifs025_single": 15.8
+   "ecmwf_ifs": 12.4,
+   "gfs_seamless": 16.8,
+   "icon_seamless": 15.3,
+   "ukmo_seamless": 16.3,
+   "gem_seamless": 14.4,
+   "jma_gsm": 14.1,
+   "ecmwf_aifs025_single": 14.4
   },
-  "mu": 17.8782,
-  "sg": 1.5077
+  "mu": 15.3623,
+  "sg": 1.5856
  },
  {
   "istasyon": "17350",
   "oncu": 5,
-  "saat_utc": 14,
+  "saat_utc": 1,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 17.7,
-   "gfs_seamless": 18.4,
-   "icon_seamless": 16.4,
-   "ukmo_seamless": 17.6,
-   "gem_seamless": 12.1,
-   "jma_gsm": 15.0,
-   "ecmwf_aifs025_single": 18.9
+   "ecmwf_ifs": 13.0,
+   "gfs_seamless": 12.9,
+   "icon_seamless": 13.4,
+   "ukmo_seamless": 13.0,
+   "gem_seamless": 8.8,
+   "jma_gsm": 11.0,
+   "ecmwf_aifs025_single": 10.7
   },
-  "mu": 17.5487,
-  "sg": 2.3317
+  "mu": 11.1402,
+  "sg": 1.769
  },
  {
   "istasyon": "17370",
   "oncu": 0,
-  "saat_utc": 3,
+  "saat_utc": 19,
   "ay": 12,
   "modeller": {
-   "ecmwf_ifs": 9.7,
-   "gfs_seamless": 11.3,
-   "icon_seamless": 16.2,
-   "ukmo_seamless": 8.8,
-   "meteofrance_seamless": 14.8,
-   "gem_seamless": 13.5,
-   "jma_gsm": 15.6,
-   "ecmwf_aifs025_single": 14.1
+   "ecmwf_ifs": 15.9,
+   "gfs_seamless": 15.6,
+   "icon_seamless": 21.3,
+   "ukmo_seamless": 14.7,
+   "meteofrance_seamless": 20.4,
+   "gem_seamless": 18.6,
+   "jma_gsm": 17.9,
+   "ecmwf_aifs025_single": 17.1
   },
-  "mu": 13.6204,
-  "sg": 1.2732
+  "mu": 18.5969,
+  "sg": 1.6177
  },
  {
   "istasyon": "17370",
   "oncu": 3,
-  "saat_utc": 2,
+  "saat_utc": 14,
   "ay": 1,
   "modeller": {
-   "ecmwf_ifs": 18.3,
-   "gfs_seamless": 18.5,
-   "icon_seamless": 19.1,
-   "ukmo_seamless": 17.3,
-   "meteofrance_seamless": 20.1,
-   "gem_seamless": 20.3,
-   "jma_gsm": 21.2,
-   "ecmwf_aifs025_single": 21.3
+   "ecmwf_ifs": 20.7,
+   "gfs_seamless": 20.6,
+   "icon_seamless": 20.6,
+   "ukmo_seamless": 20.2,
+   "meteofrance_seamless": 21.5,
+   "gem_seamless": 21.5,
+   "jma_gsm": 22.1,
+   "ecmwf_aifs025_single": 25.0
   },
-  "mu": 20.0767,
-  "sg": 1.2863
+  "mu": 22.876,
+  "sg": 1.251
  }
 ]
