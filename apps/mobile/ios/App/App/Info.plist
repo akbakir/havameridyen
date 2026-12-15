@@ -24,6 +24,8 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Konumunuz yalnız bulunduğunuz yerin hava tahminini getirmek için kullanılır.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Konumunuz yalnız uygulama açıkken, bulunduğunuz yerin hava tahminini getirmek için kullanılır; arka planda konum kullanılmaz.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
