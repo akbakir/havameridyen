@@ -537,6 +537,9 @@ body::after{bottom:0;height:env(safe-area-inset-bottom,0px)}
 .f4-mm{font:500 11px var(--f-mono);white-space:nowrap}.f4-mm .mn{color:#A9D4FF}.f4-mm .mx{color:#FFB09F}
 .f4-p{font:400 9.5px var(--f-mono)!important;opacity:.95;min-height:13px}
 .search.after{margin-top:10px}
+/* iOS (WKWebView): 16 px'ten küçük yazılı kutuya dokununca sayfa kendiliğinden yakınlaşıyor ve arama sonrası öyle kalıyordu
+   (ana sayfada yatay taşma, 18 Ara 2026). Yalnız iOS'ta 16 px; Android görünümü değişmez. */
+@supports (-webkit-touch-callout:none){.search input{font-size:16px}}
 .loc .intro{margin-top:22px}
 .loc .intro h2{font-size:min(20px,4.8vw);white-space:nowrap;letter-spacing:-.02em;margin:0 0 8px} /* 12 Kas 2026: her telefonda tek satır; telefonun yazı boyutu büyük olsa da sığsın diye pay bırakıldı (Ali Kemal) */
 .loc .intro p{margin:0 0 10px;line-height:1.6} /* "Üç adımda" listesi kadar ferah */
