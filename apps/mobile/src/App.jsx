@@ -383,7 +383,7 @@ export default function App() {
         {view === "fc" && (
           <div className="ab-r">
             <button type="button" className="placebtn" onClick={() => setView("loc")}>
-              📍 {place.name} <small>değiştir</small>
+              📍 <span className="pn">{place.name}</span> <small>değiştir</small>
             </button>
             <button type="button" className={"favstar" + (favPulse && !isFav ? " pulse" : "")} aria-pressed={isFav} aria-label={isFav ? `${place.name} favorilerden çıkar` : `${place.name} favorilere ekle`} onClick={toggleFav}>
               <svg viewBox="0 0 24 24">

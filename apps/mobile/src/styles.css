@@ -341,6 +341,14 @@ body::after{bottom:0;height:env(safe-area-inset-bottom,0px)}
 /* Üst çubuk: konum + favori yıldızı (28 Ekim) */
 .ab-r{display:flex;align-items:center;gap:6px;min-width:0}
 .ab-r .placebtn{max-width:none;min-width:0}
+/* Uzun konum adı ("Konumum · İzmit") düğmeyi ekrandan taşırıyordu; iOS bunun üzerine bütün sayfayı genişletip yana kaydırılabilir
+   yapıyordu (18 Ara 2026). Ad kendi kutusunda kısalır ve "…" ile kesilir; marka ve yıldız küçülmez. */
+.ab-l,.favstar{flex-shrink:0}
+.ab-r{flex:1;justify-content:flex-end}
+.placebtn .pn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.placebtn small{flex-shrink:0}
+/* Güvenlik ağı: ileride bir öğe yine taşarsa iOS bütün sayfayı genişletmesin (clip kaydırma kabı yaratmaz, sticky bozulmaz). */
+#root{overflow-x:clip}
 .favstar{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--s-line);background:var(--s-card);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .favstar svg{width:18px;height:18px;fill:none;stroke:var(--s-soft);stroke-width:1.8;stroke-linejoin:round}
 .favstar[aria-pressed="true"] svg{fill:#F5B83D;stroke:#B9801A}
