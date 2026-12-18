@@ -123,7 +123,10 @@ export default function Loc({ place, favorites, onPick, onMove, onRemove, onAddF
     if (q.trim().length < 2) return setToast("En az iki harf yaz.");
     try {
       const r = await searchLocations(q);
-      setResults(r);
+      // Türkiye'deki yerler başa (18 Ara 2026: "Ankara" aramasında Ankaran/Slovenya ve Madagaskar köyleri Ankara'nın hemen
+      // ardından geliyordu). Kendi içlerinde arama servisinin sırası korunur (sort kararlıdır).
+      const tr = (x) => (/^Türkiye/.test(x.country || "") ? 0 : 1);
+      setResults([...r].sort((a, b) => tr(a) - tr(b)));
       if (!r.length) setToast("Sonuç bulunamadı.");
     } catch {
       setToast("Arama yapılamadı — bağlantını kontrol et.");

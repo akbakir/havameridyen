@@ -18,6 +18,9 @@ body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset
 .results{display:grid;gap:4px;margin-top:6px}
 .results button{display:flex;justify-content:space-between;gap:8px;text-align:left;border:1px solid var(--s-line);background:var(--s-card);border-radius:10px;padding:8px 10px;font:500 13.5px var(--f-body);color:var(--s-ink);cursor:pointer}
 .results button small{font:400 11px var(--f-mono);color:var(--s-faint)}
+/* Uzun il/ülke metni ("Ankara, Türkiye Cumhuriyeti") satırı ekrandan taşırıyordu (18 Ara 2026): ad sabit, ek bilgi "…" ile kısalır. */
+.results button span{flex-shrink:0;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.results button small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;align-self:center}
 .favrow{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:stretch}
 .favrow + .favrow{margin-top:6px}
 .favdel{border:1px solid var(--s-line);background:var(--s-card);border-radius:14px;width:38px;color:var(--s-faint);font-size:16px;cursor:pointer}
