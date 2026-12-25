@@ -3,7 +3,7 @@
 //   node --no-warnings scripts/gen_widget_icons.mjs android/app/src/main/res
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { WX_ICONS, pathDataOf } from "../../../lib/wxicons.js";
+import { pathDataOf, wxNodes } from "../../../lib/wxicons.js";
 import { NAMES } from "./gen_widget_icons_names.mjs";
 
 const OUT = process.argv[2];
@@ -37,7 +37,7 @@ function node(n, ind, op) {
 }
 
 for (const [ic, name] of Object.entries(NAMES)) {
-  const body = WX_ICONS[ic].map((n) => node(n, 4, null)).join("");
+  const body = wxNodes(ic, "vivid").map((n) => node(n, 4, null)).join("");
   const xml =
     HDR +
     '<vector xmlns:android="http://schemas.android.com/apk/res/android"\n    android:width="36dp"\n    android:height="36dp"\n' +

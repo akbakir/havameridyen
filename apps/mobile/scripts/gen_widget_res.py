@@ -54,21 +54,21 @@ MOON = fill("M25,7 a13,13 0 1,0 9,22 a11,11 0 0,1 -9,-22 Z", "#EEF1F6")
 # Hava ikonları 26 Ekim'den beri lib/wxicons.js'ten (site, uygulama, widget ortak): scripts/gen_widget_icons.mjs
 ICONS = {}
 
-# src/icons.jsx SKY: üstten alta renkler
-# Şafak ve akşam kızıllığı 26 Ekim'de bir-iki ton azaltıldı (Ali Kemal): orta ve alt renklerde doygunluk % 35 düşük
+# src/icons.jsx SKY: üstten alta renkler (25 Ara 2026: canlı mavi tonlar, iOS widget'larıyla aynı; ışıma ve gece
+# yağış / kapalı tonları Android widget tasarımı yenilenince)
 SKY = {
-    "day_clear": ("#1E6F8C", "#4E9DB0", "#E3C58E"),
-    "day_cloud": ("#4F6A75", "#7C939A", "#BDB8A2"),
-    "dawn_clear": ("#34466E", "#A67B69", "#D4B282"),
-    "dawn_cloud": ("#3B4760", "#86736E", "#BAA28B"),
-    "dusk_clear": ("#2C3560", "#966A68", "#CC9D75"),
-    "dusk_cloud": ("#343B55", "#75656A", "#A68F82"),
-    "night_clear": ("#0E1A24", "#1B3040", "#34495A"),
-    "night_cloud": ("#171D22", "#2B343B", "#454E55"),
-    "rain": ("#2F3F4C", "#4E6170", "#7F919B"),
-    "nodata": ("#3A423E", "#4A524E", "#59625D"),
-    "snow": ("#4D6070", "#8395A5", "#C3CFD8"),
-    "overcast": ("#3E4A50", "#5E6B71", "#8E989B"),
+    "day_clear": ("#0A5CB8", "#1A76CC", "#2A8FE0"),
+    "day_cloud": ("#1D60AE", "#2C70BA", "#3A80C6"),
+    "dawn_clear": ("#2A7BD0", "#4F8BD2", "#8088CC"),
+    "dawn_cloud": ("#2A6FBE", "#4A7FC4", "#747FC0"),
+    "dusk_clear": ("#2F62BD", "#5B78C8", "#9480C4"),
+    "dusk_cloud": ("#2C58A8", "#5068B4", "#7C72B4"),
+    "night_clear": ("#050F33", "#112B6A", "#1C46A0"),
+    "night_cloud": ("#0A1740", "#19336F", "#274F9E"),
+    "rain": ("#0D3F86", "#1E5EA7", "#2F7CC8"),
+    "nodata": ("#24507F", "#326294", "#3F74A8"),
+    "snow": ("#2459AE", "#326ABD", "#3F7CCC"),
+    "overcast": ("#1F5590", "#2F6AA6", "#3F7FBC"),
 }
 
 

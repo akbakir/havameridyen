@@ -25,7 +25,7 @@ for (const [ic, name] of Object.entries(NAMES)) {
   const dir = join(OUT, name + ".imageset");
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
-  execFileSync("rsvg-convert", ["-f", "pdf", "-o", join(dir, name + ".pdf"), svgPath]);
+  execFileSync("rsvg-convert", ["-f", "pdf", "-o", join(dir, name + ".pdf"), svgPath], { env: { ...process.env, SOURCE_DATE_EPOCH: "0" } }); // tarih sabit: değişmeyen ikon Git'te değişmiş görünmesin
   writeFileSync(
     join(dir, "Contents.json"),
     JSON.stringify(

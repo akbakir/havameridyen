@@ -5,8 +5,8 @@
     <corners android:radius="@dimen/hm_widget_radius" />
     <gradient
         android:angle="270"
-        android:startColor="#34466E"
-        android:centerColor="#A67B69"
-        android:endColor="#D4B282"
+        android:startColor="#2A7BD0"
+        android:centerColor="#4F8BD2"
+        android:endColor="#8088CC"
         android:type="linear" />
 </shape>

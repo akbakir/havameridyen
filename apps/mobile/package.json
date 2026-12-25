@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "android": "vite build && cap sync android && cap open android",
-    "ios": "vite build && cap sync ios"
+    "ios": "vite build && cap sync ios",
+    "ikonlar": "node --no-warnings scripts/gen_widget_icons.mjs android/app/src/main/res && node --no-warnings scripts/gen_ios_widget_icons.mjs ios/App/HavameridyenWidget/Assets.xcassets"
   },
   "dependencies": {
     "@capacitor/android": "8.5.2",
