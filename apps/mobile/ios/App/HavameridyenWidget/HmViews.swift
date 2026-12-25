@@ -238,7 +238,7 @@ struct MinMaxPill: View {
                 .lineLimit(1)
                 .fixedSize()
                 .padding(.horizontal, 7 * k).padding(.vertical, 1.5 * k)
-                .background(Capsule().fill(Color(hex: HmSky.of(c.look.sky).band, alpha: 0.6)))
+                .background(Capsule().fill(Color(hex: HmSky.of(c.look.sky).band, alpha: 0.3)))
         }
     }
 }

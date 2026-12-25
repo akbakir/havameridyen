@@ -51,7 +51,7 @@ for s, (tl, tr, bl, br, a) in SHAPE.items():
               f'    <solid android:color="#{round(a * 255):02X}{c}" />\n</shape>\n')
 for n, c in BAND.items():
     write(f"drawable/hm_pill_{n}.xml", HDR + f'<shape {NS}\n    android:shape="rectangle">\n    <corners android:radius="12dp" />\n'
-          f'    <solid android:color="#99{c}" />\n</shape>\n')
+          f'    <solid android:color="#4D{c}" />\n</shape>\n')
 
 
 # --- düzenler ---
