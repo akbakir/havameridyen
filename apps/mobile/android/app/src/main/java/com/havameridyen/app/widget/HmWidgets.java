@@ -603,14 +603,14 @@ public final class HmWidgets {
 
     private static boolean isDayHour(int h) {
         if (sunRise < 0 || sunSet < 0) return h >= 6 && h < 20;
-        return h >= sunRise - 0.5 && h < sunSet + 0.5;
+        return h + 0.5 >= sunRise - 0.25 && h + 0.5 < sunSet + 0.25; // lib/sun.js ile aynı
     }
 
     private static String phase(int h) {
         if (sunRise < 0 || sunSet < 0) return h >= 8 && h <= 17 ? "day" : (h == 6 || h == 7) ? "dawn" : (h == 18 || h == 19) ? "dusk" : "night";
         if (!isDayHour(h)) return "night";
-        if (h < sunRise + 1) return "dawn";
-        if (h >= sunSet - 1) return "dusk";
+        if (h + 0.5 < sunRise + 0.75) return "dawn";
+        if (h + 0.5 >= sunSet - 0.75) return "dusk";
         return "day";
     }
 

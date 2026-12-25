@@ -319,15 +319,15 @@ struct HmSun {
 
     func isDay(_ h: Int) -> Bool {
         if riseH < 0 || setH < 0 { return h >= 6 && h < 20 }
-        let x = Double(h)
-        return x >= riseH - 0.5 && x < setH + 0.5
+        let x = Double(h) + 0.5 // dilimin ortası; lib/sun.js ile aynı
+        return x >= riseH - 0.25 && x < setH + 0.25
     }
 
     func phase(_ h: Int) -> String {
         if riseH < 0 || setH < 0 { return h >= 8 && h <= 17 ? "day" : (h == 6 || h == 7) ? "dawn" : (h == 18 || h == 19) ? "dusk" : "night" }
         if !isDay(h) { return "night" }
-        if Double(h) < riseH + 1 { return "dawn" }
-        if Double(h) >= setH - 1 { return "dusk" }
+        if Double(h) + 0.5 < riseH + 0.75 { return "dawn" }
+        if Double(h) + 0.5 >= setH - 0.75 { return "dusk" }
         return "day"
     }
 }

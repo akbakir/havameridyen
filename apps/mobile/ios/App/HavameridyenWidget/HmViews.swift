@@ -59,12 +59,12 @@ struct HmSky {
     static func of(_ key: String) -> HmSky { table[key] ?? table["nodata"]! }
 }
 
-/// iOS 26 ana ekranda widget zeminine beyaz karıştırıyor: üstte %13, altta %5,5 (iki ekran görüntüsünden ölçüldü,
+/// iOS 26 ana ekranda widget zeminine beyaz karıştırıyor: üstte %12, altta %4,5 (beş boyun ekran görüntüsünden ölçüldü,
 /// 25 Ara 2026). Renk, karışımdan sonra tasarımdaki değere gelecek şekilde önceden koyulaştırılır. y: 0 üst, 1 alt.
 enum HmGlass {
     static func undo(_ hex: UInt32, y: Double) -> Color {
         guard #available(iOS 26.0, *) else { return Color(hex: hex) }
-        let a = 0.13 - 0.075 * y
+        let a = 0.122 - 0.078 * y
         func fix(_ shift: UInt32) -> Double {
             let v = Double((hex >> shift) & 0xFF) / 255
             return Swift.max(0, (v - a) / (1 - a))
@@ -149,7 +149,7 @@ enum HmGeo {
     static let header: CGFloat = 62 // Günler, Sonraki saatler: üst gökyüzü şeridi
     static let mixLeft: CGFloat = 94 // Günler ve saatler: soldaki gökyüzü sütunu
     static let mixDays: CGFloat = 87
-    static let largeTop: CGFloat = 122
+    static let largeTop: CGFloat = 116
 }
 
 // MARK: - Ortak parçalar
@@ -491,7 +491,7 @@ struct LargeView: View {
                             DayRow(c: c, d: d, k: k).frame(maxHeight: .infinity)
                         }
                     }
-                    .padding(.horizontal, 18 * k).padding(.vertical, 5 * k)
+                    .padding(.horizontal, 18 * k).padding(.top, 4 * k).padding(.bottom, 11 * k)
                 }
             }
         }
