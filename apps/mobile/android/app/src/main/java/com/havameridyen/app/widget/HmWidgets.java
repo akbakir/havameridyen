@@ -305,7 +305,7 @@ public final class HmWidgets {
             v.setTextViewText(R.id.w_temp, "—");
             v.setTextViewText(R.id.w_cond, d == null ? "Veri bekleniyor" : "Veri eski");
             if (hasTime(kind)) v.setTextViewText(R.id.w_time, "");
-            if (hasMinmax(kind)) v.setTextViewText(R.id.w_minmax, "");
+            if (hasMinmax(kind)) v.setViewVisibility(R.id.w_minmax, View.INVISIBLE);
             if (hasDot(kind)) v.setViewVisibility(R.id.w_dot, View.GONE);
             if (hasNowBar(kind)) v.setViewVisibility(R.id.w_bar, View.INVISIBLE);
             if (hasAgree(kind)) v.setTextViewText(R.id.w_agree, "");
@@ -328,8 +328,11 @@ public final class HmWidgets {
 
         JSONArray days = d.optJSONArray("d");
         JSONObject today = dayOf(days, now.optString("t"));
-        // en düşük açık mavi, en yüksek beyaz (25 Ara, iPhone ile aynı; kırmızı ve hale kalktı)
-        if (hasMinmax(kind)) v.setTextViewText(R.id.w_minmax, minmaxText(today, null));
+        // en düşük mavi, en yüksek kırmızı; gökyüzünün üstünde koyu hap içinde (paintSky; 25 Ara, iPhone ile aynı)
+        if (hasMinmax(kind)) {
+            v.setViewVisibility(R.id.w_minmax, today == null ? View.INVISIBLE : View.VISIBLE);
+            v.setTextViewText(R.id.w_minmax, minmaxText(today, null));
+        }
 
         String level = now.optString("level", "na");
         if (hasDot(kind)) {
@@ -443,7 +446,7 @@ public final class HmWidgets {
         v.setViewVisibility(D_P[k], View.INVISIBLE);
     }
 
-    private static final int COL_MAX = 0xFFFFFFFF, COL_MIN = 0xFFB5DCFF; // values/hm_widget.xml hm_w_max / hm_w_min
+    private static final int COL_MAX = 0xFFFF9580, COL_MIN = 0xFF8CCBFF; // values/hm_widget.xml hm_w_max / hm_w_min
 
     private static CharSequence minmaxText(JSONObject day, String suffix) {
         SpannableStringBuilder b = new SpannableStringBuilder();
@@ -574,6 +577,7 @@ public final class HmWidgets {
     }
 
     private static final int B_DAY = 0, B_DUSK = 1, B_NIGHT = 2, B_FOG = 3;
+    private static final int[] PILL = {R.drawable.hm_pill_day, R.drawable.hm_pill_dusk, R.drawable.hm_pill_night, R.drawable.hm_pill_fog};
     private static final int[] BAND_R = {R.drawable.hm_band_r_day, R.drawable.hm_band_r_dusk, R.drawable.hm_band_r_night, R.drawable.hm_band_r_fog};
     private static final int[] BAND_TR = {R.drawable.hm_band_tr_day, R.drawable.hm_band_tr_dusk, R.drawable.hm_band_tr_night, R.drawable.hm_band_tr_fog};
     private static final int[] BAND_BR = {R.drawable.hm_band_br_day, R.drawable.hm_band_br_dusk, R.drawable.hm_band_br_night, R.drawable.hm_band_br_fog};
@@ -605,6 +609,7 @@ public final class HmWidgets {
         v.setInt(R.id.w_root, "setBackgroundResource", s.bg);
         v.setViewVisibility(R.id.w_glow, s.glow == 0 ? View.GONE : View.VISIBLE);
         if (s.glow != 0) v.setInt(R.id.w_glow, "setColorFilter", s.glow);
+        if (hasMinmax(kind)) v.setInt(R.id.w_minmax, "setBackgroundResource", PILL[s.band]);
         if (kind == KIND_G1 || kind == KIND_G2) v.setInt(R.id.w_band, "setBackgroundResource", BAND_R[s.band]);
         if (kind == KIND_B) v.setInt(R.id.w_band, "setBackgroundResource", BAND_B[s.band]);
         if (kind == KIND_GS) {

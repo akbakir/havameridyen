@@ -17,7 +17,8 @@ enum HmColor {
     static let text = Color.white
     static let hour = Color(hex: 0xCFE6FF)
     static let rain = Color(hex: 0x9ED8FF)
-    static let min = Color(hex: 0xB5DCFF) // en düşük; en yüksek beyaz
+    static let min = Color(hex: 0x8CCBFF) // en düşük mavi
+    static let max = Color(hex: 0xFF9580) // en yüksek kırmızı
 
     // Uyum: hemfikir beyaz, kısmen sarı, ayrışıyor turuncu
     static func level(_ l: String) -> Color? {
@@ -182,7 +183,6 @@ struct HmCtx {
 
     var rainToday: String { snap.now != nil && snap.today?.wet == true ? HmFmt.mm(snap.today?.mm) : "" }
     var condTime: String { [cond, time].filter { !$0.isEmpty }.joined(separator: " · ") }
-    var condMinMaxTime: String { [cond, minMax, time].filter { !$0.isEmpty }.joined(separator: " · ") }
 
     func dayIcon(_ d: HmDay) -> String {
         d.ic.isEmpty ? "wx_cloud" : HmLook.look(ic: d.ic, wet: d.wet, hour: 12, sun: sun).icon
@@ -212,16 +212,34 @@ extension Text {
     }
 }
 
-/// Önce en düşük (açık mavi), sonra en yüksek (beyaz)
+/// Önce en düşük (mavi), sonra en yüksek (kırmızı)
 struct MinMax: View {
     let min: Double?
     let max: Double?
     let size: CGFloat
     var body: some View {
-        (Text(HmFmt.deg(min)).foregroundColor(HmColor.min) + Text(" ") + Text(HmFmt.deg(max)).foregroundColor(.white))
+        (Text(HmFmt.deg(min)).foregroundColor(HmColor.min) + Text(" ") + Text(HmFmt.deg(max)).foregroundColor(HmColor.max))
             .font(.system(size: size, weight: .bold))
             .lineLimit(1)
             .minimumScaleFactor(0.65)
+    }
+}
+
+/// Gökyüzünün üstündeki en düşük / en yüksek: her zeminde okunsun diye koyu hap içinde (rengi tahmin bandınınki)
+struct MinMaxPill: View {
+    let c: HmCtx
+    let k: CGFloat
+    let size: CGFloat
+    var body: some View {
+        if c.snap.now != nil, let t = c.snap.today {
+            (Text(HmFmt.deg(t.min)).foregroundColor(HmColor.min) + Text(" / ").foregroundColor(.white)
+                + Text(HmFmt.deg(t.max)).foregroundColor(HmColor.max))
+                .font(.system(size: size * k, weight: .bold))
+                .lineLimit(1)
+                .fixedSize()
+                .padding(.horizontal, 7 * k).padding(.vertical, 1.5 * k)
+                .background(Capsule().fill(Color(hex: HmSky.of(c.look.sky).band, alpha: 0.6)))
+        }
     }
 }
 
@@ -329,7 +347,7 @@ struct SmallView: View {
                 Spacer(minLength: 0)
                 Text(c.cond).hm(15 * k, weight: .bold).minimumScaleFactor(0.7)
                 HStack(alignment: .firstTextBaseline, spacing: 4 * k) {
-                    Text(c.minMax).hm(14 * k, weight: .bold)
+                    MinMaxPill(c: c, k: k, size: 13.5).padding(.leading, -2 * k)
                     Spacer(minLength: 0)
                     Text(c.rainToday).hm(12 * k)
                 }
@@ -346,11 +364,15 @@ struct HeaderRow: View {
     let c: HmCtx
     let k: CGFloat
     let sub: String
+    var minMax = false // Sonraki saatler: yer adının yanında günün en düşük / en yüksek sıcaklığı
     var body: some View {
         HStack(spacing: 8 * k) {
             Text(c.temp).hm(42 * k).fixedSize()
             VStack(alignment: .leading, spacing: 1 * k) {
-                Text(c.snap.place).hm(15 * k, weight: .bold)
+                HStack(spacing: 7 * k) {
+                    Text(c.snap.place).hm(15 * k, weight: .bold).minimumScaleFactor(0.7)
+                    if minMax { MinMaxPill(c: c, k: k, size: 12.5) }
+                }
                 Text(sub).hm(12.5 * k).minimumScaleFactor(0.7)
             }
             Spacer(minLength: 0)
@@ -393,7 +415,7 @@ struct MediumHoursView: View {
             let k = Swift.min(g.size.width / HmGeo.wide, g.size.height / HmGeo.small)
             let top = g.size.height * HmGeo.header / HmGeo.small
             VStack(spacing: 0) {
-                HeaderRow(c: c, k: k, sub: c.condMinMaxTime).frame(height: top)
+                HeaderRow(c: c, k: k, sub: c.condTime, minMax: true).frame(height: top)
                 Group {
                     if c.snap.slots.isEmpty {
                         HmEmpty(k: k)
@@ -470,7 +492,7 @@ struct LargeView: View {
                             VStack(alignment: .leading, spacing: 2 * k) {
                                 Text(c.cond).font(.system(size: 16 * k, weight: .bold)).foregroundColor(.white)
                                     .lineLimit(2).minimumScaleFactor(0.7)
-                                Text(c.minMax).hm(14 * k, weight: .bold)
+                                MinMaxPill(c: c, k: k, size: 13.5).padding(.leading, -2 * k)
                                 if !c.rainToday.isEmpty { Text("bugün " + c.rainToday).hm(12 * k) }
                             }
                         }
@@ -511,7 +533,7 @@ struct DayRow: View {
             Spacer(minLength: 0)
             Text(HmFmt.deg(d.min)).hm(15 * k, HmColor.min, weight: .bold).frame(width: 38 * k, alignment: .trailing)
             AgreeBar(level: d.level, k: k, width: 34).padding(.horizontal, 9 * k)
-            Text(HmFmt.deg(d.max)).hm(15 * k, weight: .bold).frame(width: 38 * k, alignment: .leading)
+            Text(HmFmt.deg(d.max)).hm(15 * k, HmColor.max, weight: .bold).frame(width: 38 * k, alignment: .leading)
         }
     }
 }

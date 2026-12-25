@@ -236,7 +236,7 @@ export default function P1({ models, cons, times, days, idx, nowIdx, unit, onUni
           </div>
           <Bar p={H.temp} title="Sıcaklık · eşik 2 °C" u="°" onInfo={showInfo} />
           <div className="v" style={{ font: "500 13px var(--f-mono)" }}>
-            Min <span className="mn">{fmt(D.temp_min.v)}°</span> &nbsp; Maks <span className="mx">{fmt(D.temp_max.v)}°</span>
+            <span className="mmp">Min <span className="mn">{fmt(D.temp_min.v)}°</span> &nbsp; Maks <span className="mx">{fmt(D.temp_max.v)}°</span></span>
           </div>
           <div className="astack">
             <Bar p={D.temp_min} thin title="Günlük minimum sıcaklık · eşik 2 °C" u="°" onInfo={showInfo} />

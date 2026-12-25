@@ -223,7 +223,7 @@ export default function Single({ m, times, days, idx, nowIdx, unit, onUnit, onId
           <span className="deg">°C</span>
         </div>
         <div className="sub">
-          Min <span className="mn">{fmt(dayMin(m, day))}°</span> · Maks <span className="mx">{fmt(dayMax(m, day))}°</span>
+          <span className="mmp">Min <span className="mn">{fmt(dayMin(m, day))}°</span> · Maks <span className="mx">{fmt(dayMax(m, day))}°</span></span>
         </div>
         <div className="sub hs">
           Hissedilen<span className="lbv">{fmt(val(m, "feels_like", i), 1)} °C</span>

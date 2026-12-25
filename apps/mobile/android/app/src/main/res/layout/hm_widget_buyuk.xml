@@ -101,13 +101,19 @@
                             android:layout_height="wrap_content" />
                         <TextView
                             android:id="@+id/w_minmax"
-                            android:textSize="13.5dp"
+                            android:textSize="13dp"
                             android:textColor="@color/hm_w_text"
                             android:ellipsize="end"
                             android:includeFontPadding="false"
                             android:maxLines="1"
                             android:textStyle="bold"
+                            android:background="@drawable/hm_pill_day"
+                            android:paddingStart="7dp"
+                            android:paddingEnd="7dp"
+                            android:paddingTop="1dp"
+                            android:paddingBottom="2dp"
                             android:layout_marginTop="2dp"
+                            android:layout_marginStart="-3dp"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content" />
                         <TextView
@@ -492,7 +498,7 @@
                     <TextView
                         android:id="@+id/w_d0_max"
                         android:textSize="14dp"
-                        android:textColor="@color/hm_w_text"
+                        android:textColor="@color/hm_w_max"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
@@ -558,7 +564,7 @@
                     <TextView
                         android:id="@+id/w_d1_max"
                         android:textSize="14dp"
-                        android:textColor="@color/hm_w_text"
+                        android:textColor="@color/hm_w_max"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
@@ -624,7 +630,7 @@
                     <TextView
                         android:id="@+id/w_d2_max"
                         android:textSize="14dp"
-                        android:textColor="@color/hm_w_text"
+                        android:textColor="@color/hm_w_max"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
@@ -690,7 +696,7 @@
                     <TextView
                         android:id="@+id/w_d3_max"
                         android:textSize="14dp"
-                        android:textColor="@color/hm_w_text"
+                        android:textColor="@color/hm_w_max"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
@@ -756,7 +762,7 @@
                     <TextView
                         android:id="@+id/w_d4_max"
                         android:textSize="14dp"
-                        android:textColor="@color/hm_w_text"
+                        android:textColor="@color/hm_w_max"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"

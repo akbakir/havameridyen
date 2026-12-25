@@ -74,14 +74,20 @@
                 android:layout_height="wrap_content" />
             <TextView
                 android:id="@+id/w_minmax"
-                android:textSize="13.5dp"
+                android:textSize="13dp"
                 android:textColor="@color/hm_w_text"
                 android:ellipsize="end"
                 android:includeFontPadding="false"
                 android:maxLines="1"
                 android:textStyle="bold"
-                android:layout_width="match_parent"
+                android:background="@drawable/hm_pill_day"
+                android:paddingStart="7dp"
+                android:paddingEnd="7dp"
+                android:paddingTop="1dp"
+                android:paddingBottom="2dp"
                 android:layout_marginTop="2dp"
+                android:layout_marginStart="-3dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content" />
         </LinearLayout>
         <LinearLayout

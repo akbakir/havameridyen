@@ -260,7 +260,7 @@ export default function Gunluk({ src, cons, times, models, dayKey, onDay, onHour
           <WxIcon vivid name={view.icon} className="gd-ic" />
           <span>
             <b>{view.text}</b>
-            <span className="gd-t">
+            <span className="gd-t mmp">
               <span className="mn">{pv(D.temp_min) == null ? "—" : `${Math.round(pv(D.temp_min))}°`}</span>
               <span className="sl"> / </span>
               <span className="mx">{pv(D.temp_max) == null ? "—" : `${Math.round(pv(D.temp_max))}°`}</span>

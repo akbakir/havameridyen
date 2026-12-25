@@ -590,7 +590,7 @@ body::after{bottom:0;height:env(safe-area-inset-bottom,0px)}
 .f4-d small{font:600 11px var(--f-body);opacity:1}
 .f4-dic{width:32px;height:32px}
 .f4-mm{font:600 13px var(--f-body)}
-.f4-mm .mn,.gday .mn,.hero .mn{color:#B5DCFF}.f4-mm .mx,.gday .mx,.hero .mx{color:#fff}
+.f4-mm .mn,.gday .mn,.hero .mn{color:#8CCBFF}.f4-mm .mx,.gday .mx,.hero .mx{color:#FF9580}
 .f4-mm .mn,.f4-mm .mx{text-shadow:none}
 .f4-p{font:600 10px var(--f-body)!important;color:#9ED8FF;opacity:1!important}
 .gday{padding-bottom:0;overflow:hidden}
@@ -608,3 +608,7 @@ body:has(.sheet)::before{background:#8290A1}
 #root{min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 .loc{min-height:calc(100dvh - 60px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 .gustv{color:#FFC44D;text-shadow:none}
+/* 25 Ara 2026 akşam (Ali Kemal): en düşük mavi, en yüksek kırmızı — widget'larla aynı. Gökyüzünün üstünde duran değerler
+   her renkte okunsun diye koyu bir hap içinde; koyu bantta (gün sütunları) hap yok. */
+.mmp{display:inline-block;background:rgba(4,26,66,.55);border-radius:99px;padding:2px 11px}
+.gd-t.mmp{margin-top:4px;padding:1px 11px}
