@@ -161,23 +161,23 @@ struct SmallView: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text(c.snap.place).hm(14 * k, weight: .bold)
                     Spacer(minLength: 4)
-                    Text(c.time).hm(10 * k, HmColor.faint)
+                    Text(c.time).hm(11 * k, HmColor.faint)
                 }
-                HStack(spacing: 6 * k) {
+                HStack(spacing: 4 * k) {
                     WxIcon(name: c.look.icon, size: 38 * k)
                     Text(c.temp).hm(34 * k, weight: .semibold).minimumScaleFactor(0.7)
                 }
                 .padding(.top, 4 * k)
                 Text(c.cond).hm(13 * k, HmColor.soft).minimumScaleFactor(0.8).padding(.top, 2 * k)
                 let rain = c.snap.today?.wet == true ? HmFmt.mm(c.snap.today?.mm, prefix: "bugün ") : ""
-                Text(rain.isEmpty ? " " : rain).hm(11 * k, HmColor.rain).padding(.top, 1 * k)
+                Text(rain.isEmpty ? " " : rain).hm(11.5 * k, HmColor.rain, weight: .semibold).padding(.top, 1 * k)
                 Spacer(minLength: 0)
                 HStack(spacing: 4 * k) {
                     if c.snap.now != nil { MinMax(min: c.snap.today?.min, max: c.snap.today?.max, size: 14 * k) }
                     Spacer(minLength: 2)
                     if let col = HmColor.level(c.level) {
                         Circle().fill(col).frame(width: 6 * k, height: 6 * k)
-                        Text(HmFmt.levelText(c.level)).hm(10 * k, HmColor.soft)
+                        Text(HmFmt.levelText(c.level)).hm(11 * k, HmColor.soft)
                     }
                 }
             }
@@ -288,7 +288,7 @@ struct HeaderRow: View {
         HStack(spacing: 5 * k) {
             WxIcon(name: c.look.icon, size: icon * k)
             Text(c.temp).hm(temp * k, weight: .semibold)
-            Text(c.cond).hm(11 * k, HmColor.soft).minimumScaleFactor(0.8)
+            Text(c.cond).hm(12.5 * k, HmColor.soft).minimumScaleFactor(0.8)
             Spacer(minLength: 4)
             VStack(alignment: .trailing, spacing: 1) {
                 Text(c.snap.place).hm(14 * k, weight: .bold)
@@ -330,14 +330,14 @@ struct LargeView: View {
             VStack(alignment: .leading, spacing: 8 * k) {
                 HStack(alignment: .top) {
                     VStack(alignment: .leading, spacing: 2 * k) {
-                        Text(c.snap.place).hm(16 * k, weight: .semibold)
-                        Text(c.time.isEmpty ? " " : "\(c.time) · 5 modelin ortancası").hm(10 * k, HmColor.faint)
+                        Text(c.snap.place).hm(17 * k, weight: .bold)
+                        Text(c.time.isEmpty ? " " : "\(c.time) · 5 modelin ortancası").hm(11 * k, HmColor.faint)
                     }
                     Spacer()
                     if let col = HmColor.level(c.level) {
                         HStack(spacing: 4) {
                             Circle().fill(col).frame(width: 7 * k, height: 7 * k)
-                            Text(HmFmt.levelText(c.level)).hm(11 * k, HmColor.soft)
+                            Text(HmFmt.levelText(c.level)).hm(12 * k, HmColor.soft)
                         }
                     }
                 }
@@ -345,10 +345,10 @@ struct LargeView: View {
                     WxIcon(name: c.look.icon, size: 52 * k)
                     Text(c.temp).hm(46 * k, weight: .semibold)
                     VStack(alignment: .leading, spacing: 3 * k) {
-                        Text(c.cond).hm(14 * k, HmColor.soft).minimumScaleFactor(0.8)
-                        if c.snap.now != nil { MinMax(min: c.snap.today?.min, max: c.snap.today?.max, size: 13 * k) }
+                        Text(c.cond).hm(15 * k, HmColor.soft).minimumScaleFactor(0.8)
+                        if c.snap.now != nil { MinMax(min: c.snap.today?.min, max: c.snap.today?.max, size: 15 * k) }
                         let rain = c.snap.today?.wet == true ? HmFmt.mm(c.snap.today?.mm, prefix: "bugün ") : ""
-                        if !rain.isEmpty { Text(rain).hm(11 * k, HmColor.rain) }
+                        if !rain.isEmpty { Text(rain).hm(12 * k, HmColor.rain, weight: .semibold) }
                     }
                 }
                 if c.snap.now == nil {
@@ -358,7 +358,7 @@ struct LargeView: View {
                         ForEach(Array(c.snap.slots.prefix(6).enumerated()), id: \.offset) { SlotCell(s: $0.element, k: k) }
                     }
                     Rectangle().fill(HmColor.line).frame(height: 1)
-                    VStack(spacing: 4 * k) {
+                    VStack(spacing: 2 * k) {
                         ForEach(Array(c.snap.days.prefix(5).enumerated()), id: \.offset) { DayRow(c: c, d: $0.element, k: k) }
                     }
                     Spacer(minLength: 0)
@@ -374,16 +374,16 @@ struct DayRow: View {
     let d: HmDay
     let k: CGFloat
     var body: some View {
-        HStack(spacing: 8 * k) {
-            Text(c.dayName(d)).hm(13 * k, weight: .medium).frame(width: 48 * k, alignment: .leading)
-            WxIcon(name: c.dayIcon(d), size: 26 * k)
-            Text(d.wet ? HmFmt.mm(d.mm) : "").hm(10 * k, HmColor.rain).frame(width: 46 * k, alignment: .leading)
+        HStack(spacing: 6 * k) {
+            Text(c.dayName(d)).hm(15 * k, weight: .semibold).frame(width: 52 * k, alignment: .leading)
+            WxIcon(name: c.dayIcon(d), size: 28 * k)
+            Text(d.wet ? HmFmt.mm(d.mm) : "").hm(12 * k, HmColor.rain, weight: .semibold).frame(width: 54 * k, alignment: .leading)
             Spacer(minLength: 0)
-            Text(HmFmt.deg(d.min)).hm(13 * k, HmColor.min, weight: .semibold).shadow(color: HmColor.halo, radius: 2)
-                .frame(width: 34 * k, alignment: .trailing)
+            Text(HmFmt.deg(d.min)).hm(16 * k, HmColor.min, weight: .bold).shadow(color: HmColor.halo, radius: 2)
+                .frame(width: 40 * k, alignment: .trailing)
             AgreeBar(level: d.level, width: 30 * k)
-            Text(HmFmt.deg(d.max)).hm(13 * k, HmColor.max, weight: .semibold).shadow(color: HmColor.halo, radius: 2)
-                .frame(width: 34 * k, alignment: .leading)
+            Text(HmFmt.deg(d.max)).hm(16 * k, HmColor.max, weight: .bold).shadow(color: HmColor.halo, radius: 2)
+                .frame(width: 40 * k, alignment: .leading)
         }
     }
 }
@@ -398,12 +398,12 @@ struct LockRectView: View {
             HStack(spacing: 4) {
                 Image(systemName: c.symbol)
                 Text(c.temp).fontWeight(.semibold)
-                Text(c.cond).lineLimit(1)
+                Text(c.cond).fontWeight(.medium).lineLimit(1).minimumScaleFactor(0.8)
             }
             .font(.body)
             if let t = c.snap.today, c.snap.now != nil {
                 let rain = t.wet ? " · " + HmFmt.mm(t.mm) : ""
-                Text("\(HmFmt.deg(t.min)) / \(HmFmt.deg(t.max))\(rain)").font(.caption).lineLimit(1)
+                Text("\(HmFmt.deg(t.min)) / \(HmFmt.deg(t.max))\(rain)").font(.caption.weight(.semibold)).lineLimit(1)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
