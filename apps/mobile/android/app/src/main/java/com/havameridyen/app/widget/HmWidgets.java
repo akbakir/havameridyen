@@ -137,12 +137,48 @@ public final class HmWidgets {
                 r = new JSONObject(new String(b.toByteArray(), StandardCharsets.UTF_8));
             }
             JSONObject s = summarize(r);
+            JSONObject old = cached(ctx);
+            if (old != null && old.optString("gen", "").compareTo(s.optString("gen", "")) > 0) {
+                old.put("fetched", System.currentTimeMillis()); // eldeki daha yeni: sunucunun eski kopyası yerine geçmesin
+                s = old;
+            }
+            // Sunucu süresi dolmuş kopya verdiyse (yenisini o sırada hazırlar) 2 dakika sonra bir kez daha istenir
+            boolean retry = isOldCopy(s) && (old == null || !old.optBoolean("retry", false));
+            s.put("retry", retry);
+            if (retry) s.put("fetched", System.currentTimeMillis() - STALE_MS + 60000L);
             p.edit().putString(K_DATA, s.toString()).apply();
             return true;
         } catch (Exception e) {
             return false;
         } finally {
             if (c != null) c.disconnect();
+        }
+    }
+
+    /** Uygulamanın verdiği tahmin eldekinden yeniyse saklanır (konum widget'ınkiyle aynıysa). */
+    public static boolean adopt(Context ctx, double lat, double lon, String json) {
+        try {
+            SharedPreferences p = prefs(ctx);
+            double la = Double.longBitsToDouble(p.getLong(K_LAT, Double.doubleToLongBits(40.77)));
+            double lo = Double.longBitsToDouble(p.getLong(K_LON, Double.doubleToLongBits(29.94)));
+            if (Math.abs(la - lat) >= 0.005 || Math.abs(lo - lon) >= 0.005) return false;
+            JSONObject s = summarize(new JSONObject(json));
+            JSONObject old = cached(ctx);
+            if (old != null && old.optString("gen", "").compareTo(s.optString("gen", "")) >= 0) return false;
+            p.edit().putString(K_DATA, s.toString()).apply();
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private static boolean isOldCopy(JSONObject s) {
+        try {
+            SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
+            f.setTimeZone(TimeZone.getTimeZone("UTC"));
+            return System.currentTimeMillis() - f.parse(s.optString("gen", "")).getTime() > 65L * 60L * 1000L;
+        } catch (Exception e) {
+            return false;
         }
     }
 
@@ -187,6 +223,7 @@ public final class HmWidgets {
         JSONObject s = new JSONObject();
         s.put("tz", r.optString("timezone", "Europe/Istanbul"));
         s.put("fetched", System.currentTimeMillis());
+        s.put("gen", r.optString("generated_at", "")); // sunucunun tahmini hazırladığı an (ISO, UTC); büyük olan yenidir
         s.put("h", h);
         s.put("d", d);
         if (sd.length() > 0) s.put("s", sd);
@@ -229,7 +266,7 @@ public final class HmWidgets {
             any = true;
             m.updateAppWidget(ids, build(ctx, k, d));
         }
-        if (any) scheduleTick(ctx);
+        if (any) scheduleTick(ctx, d != null && d.optBoolean("retry", false));
         else cancelTick(ctx);
     }
 
@@ -245,7 +282,7 @@ public final class HmWidgets {
         return PendingIntent.getBroadcast(ctx, 1, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    private static void scheduleTick(Context ctx) {
+    private static void scheduleTick(Context ctx, boolean soon) {
         AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
         if (am == null) return;
         Calendar c = Calendar.getInstance();
@@ -253,7 +290,9 @@ public final class HmWidgets {
         c.set(Calendar.MINUTE, 0);
         c.set(Calendar.SECOND, 30);
         c.set(Calendar.MILLISECOND, 0);
-        am.setWindow(AlarmManager.RTC, c.getTimeInMillis(), 5L * 60L * 1000L, tickIntent(ctx));
+        long at = c.getTimeInMillis();
+        if (soon) at = Math.min(at, System.currentTimeMillis() + 2L * 60L * 1000L);
+        am.setWindow(AlarmManager.RTC, at, 5L * 60L * 1000L, tickIntent(ctx));
     }
 
     private static void cancelTick(Context ctx) {

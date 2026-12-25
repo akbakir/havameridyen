@@ -87,7 +87,33 @@ export const fetchLi = (lat, lon, days = FORECAST_DAYS, fresh = false) => getJso
 
 // Favori kartı: beş modelin ortak tahmini (site favorileri ve widget'la aynı adres: 5 gün, varsayılan 5 model)
 export const FAV_MODEL_IDS = ["ecmwf_ifs", "gfs_seamless", "icon_seamless", "ukmo_seamless", "meteofrance_seamless"];
-export const fetchFavorite = (lat, lon) => getJson(forecastPath(lat, lon, 5, FAV_MODEL_IDS));
+export const fetchFavorite = (lat, lon, fresh = false) => getJson(forecastPath(lat, lon, 5, FAV_MODEL_IDS), fresh);
+
+// Sunucu (CDN) 1 saati dolan yanıtı ilk isteyene eski haliyle verip yenisini arka planda hazırlar (stale-while-
+// revalidate). 25 Ara 2026: favori kartı ile widget bu yüzden farklı yağış gösterdi. Eski kopya hemen gösterilir,
+// birkaç saniye sonra bir kez daha istenir. cb(yanıt) bir ya da iki kez çağrılır; iptal işlevi döner.
+const OLD_COPY = 65 * 60 * 1000;
+export const isOldCopy = (r) => !r?._stale && Date.now() - Date.parse(r?.generated_at || 0) > OLD_COPY;
+export function watchFavorite(lat, lon, cb, onError) {
+  let live = true;
+  let timer = null;
+  fetchFavorite(lat, lon)
+    .then((r) => {
+      if (!live) return;
+      cb(r);
+      if (!isOldCopy(r)) return;
+      timer = setTimeout(() => {
+        fetchFavorite(lat, lon, true)
+          .then((n) => live && !n._stale && Date.parse(n.generated_at) > Date.parse(r.generated_at) && cb(n))
+          .catch(() => {});
+      }, 6000);
+    })
+    .catch(() => live && onError && onError());
+  return () => {
+    live = false;
+    clearTimeout(timer);
+  };
+}
 
 export async function searchLocations(q) {
   const d = await getJson(`/api/v1/locations?q=${encodeURIComponent(q.trim())}`);

@@ -12,7 +12,7 @@ import { FAV_MODEL_IDS, fetchForecast, fetchForecast16, fetchLi } from "./api";
 import { parseT, tsiNowHour } from "./format";
 import { dayIndexOf, daysOf, mergeLi, nowIndex, toModels } from "./data";
 import { loadPrefs, placeKey, savePrefs } from "./store";
-import { syncWidgetPlace } from "./widget";
+import { syncWidgetData, syncWidgetPlace } from "./widget";
 import { setSunPlace } from "./icons";
 import { TabBar } from "./views/common";
 import Loc from "./views/Loc";
@@ -59,6 +59,13 @@ export default function App() {
 
   // Ana ekran widget'ı son bakılan konumu gösterir
   useEffect(() => syncWidgetPlace(place), [place]);
+  // Ön plana gelince widget'ın verisi de tazelenir (25 Ara)
+  useEffect(() => {
+    const h = CapApp.addListener("appStateChange", ({ isActive }) => isActive && syncWidgetData(place));
+    return () => {
+      Promise.resolve(h).then((x) => x.remove()).catch(() => {});
+    };
+  }, [place]);
 
   // Konum değişince tahmin (8 model) bir kerede alınır. Hız (5 Kas): temel tahmin ve hesaplanan LI (part=li) aynı anda
   // istenir; temel gelince ekranlar hemen çizilir, LI gelince modellere eklenir (Kararsızlık satırı sonradan dolar).

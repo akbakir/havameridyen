@@ -5,7 +5,7 @@
 import { useEffect, useState } from "react";
 import { Geolocation } from "@capacitor/geolocation";
 import { HOME_CITIES } from "@lib/slugify";
-import { fetchFavorite, reverseName, searchLocations } from "../api";
+import { watchFavorite, reverseName, searchLocations } from "../api";
 import { parseT, tsiNowHour } from "../format";
 import { SKY, WxIcon, condView, sunOf } from "../icons";
 import { nowIndex } from "../data";
@@ -27,10 +27,10 @@ function mmShort(x) {
 function useFav(place) {
   const [st, setSt] = useState({ status: "loading" });
   useEffect(() => {
-    let live = true;
-    fetchFavorite(place.lat, place.lon)
-      .then((r) => {
-        if (!live) return;
+    return watchFavorite(
+      place.lat,
+      place.lon,
+      (r) => {
         const times = r.time || [];
         const cons = r.consensus || {};
         const i = nowIndex(times, tsiNowHour());
@@ -39,11 +39,9 @@ function useFav(place) {
         const today = String(times[i]).slice(0, 10);
         const daily = (cons.daily || []).filter((d) => d.date >= today).slice(0, 4);
         setSt({ status: "ok", t: pv(h.temp), cond: h.cond || null, h: parseT(times[i]).h, today, daily });
-      })
-      .catch(() => live && setSt({ status: "error" }));
-    return () => {
-      live = false;
-    };
+      },
+      () => setSt({ status: "error" })
+    );
   }, [place.lat, place.lon]);
   return st;
 }

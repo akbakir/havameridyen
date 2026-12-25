@@ -12,6 +12,7 @@ public class HmWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
     public let jsName = "HmWidget"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "setPlace", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "setData", returnType: CAPPluginReturnPromise),
     ]
 
     // HavameridyenWidget/HmModel.swift HmStore ile aynı
@@ -35,8 +36,30 @@ public class HmWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         d.set(name.isEmpty ? "Konum" : name, forKey: "place_name")
         d.set(lat, forKey: "place_lat")
         d.set(lon, forKey: "place_lon")
-        if changed { d.removeObject(forKey: "data") }
+        if changed {
+            d.removeObject(forKey: "data")
+            d.removeObject(forKey: "app_data")
+            d.removeObject(forKey: "app_gen")
+        }
         if changed || oldName != d.string(forKey: "place_name") {
+            WidgetCenter.shared.reloadAllTimelines()
+        }
+        call.resolve()
+    }
+
+    /// Uygulamadaki güncel tahmini widget'a verir (src/widget.js syncWidgetData). Aynı ya da daha eski veri yazılmaz;
+    /// widget elindekiyle karşılaştırıp yenisini kullanır (HmModel.swift HmStore.adopt).
+    @objc func setData(_ call: CAPPluginCall) {
+        guard let lat = call.getDouble("lat"), let lon = call.getDouble("lon"),
+              let gen = call.getString("generatedAt"), let json = call.getString("json"),
+              let d = UserDefaults(suiteName: HmWidgetPlugin.group) else {
+            call.reject("eksik veri")
+            return
+        }
+        let same = abs(d.double(forKey: "place_lat") - lat) < 0.005 && abs(d.double(forKey: "place_lon") - lon) < 0.005
+        if same, gen > (d.string(forKey: "app_gen") ?? "") {
+            d.set(json, forKey: "app_data")
+            d.set(gen, forKey: "app_gen")
             WidgetCenter.shared.reloadAllTimelines()
         }
         call.resolve()

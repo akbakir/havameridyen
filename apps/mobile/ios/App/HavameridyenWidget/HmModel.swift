@@ -38,19 +38,50 @@ enum HmStore {
         if let s = try? JSONEncoder().encode(d) { defaults.set(s, forKey: kData) }
     }
 
-    /// Önbellek eskiyse sunucudan yeni veri çeker; çekilemezse önbellektekini döndürür.
+    /// Uygulamanın verdiği tahmin (HmWidgetPlugin.setData) eldekinden yeniyse onu kullanır.
+    private static func adopt() {
+        guard let s = defaults.string(forKey: "app_data") else { return }
+        defaults.removeObject(forKey: "app_data")
+        guard let b = s.data(using: .utf8), let r = try? JSONSerialization.jsonObject(with: b) as? [String: Any],
+              let d = summarize(r) else { return }
+        if (d.gen ?? "") > (cached()?.gen ?? "") { save(d) }
+    }
+
+    /// Önbellek eskiyse sunucudan yeni veri çeker; çekilemezse önbellektekini döndürür. Sunucu süresi dolmuş kopya
+    /// verdiyse (yenisini o sırada hazırlar) birkaç saniye sonra bir kez daha istenir.
     static func load() async -> HmData? {
+        adopt()
         let c = cached()
         if let c, Date().timeIntervalSince1970 - c.fetched < staleSeconds { return c }
-        if let f = await fetch() { return f }
-        return c
+        let p0 = place()
+        guard var f = await fetch() else { return c }
+        if isOldCopy(f) {
+            try? await Task.sleep(nanoseconds: 6_000_000_000)
+            if let n = await fetch(), (n.gen ?? "") > (f.gen ?? "") { f = n }
+        }
+        if var c, (c.gen ?? "") > (f.gen ?? "") {
+            c.fetched = f.fetched // eldeki daha yeni: sunucunun eski kopyası onun yerine geçmesin
+            f = c
+        }
+        // Bu arada konum değiştiyse eski konumun verisi yazılmasın
+        let p1 = place()
+        guard abs(p0.lat - p1.lat) < 0.005, abs(p0.lon - p1.lon) < 0.005 else { return nil }
+        save(f)
+        return f
+    }
+
+    private static func isOldCopy(_ d: HmData) -> Bool {
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        guard let g = d.gen, let t = f.date(from: g) else { return false }
+        return Date().timeIntervalSince(t) > 65 * 60
     }
 
     static func fetch() async -> HmData? {
         let p = place()
         let s = String(format: "https://havameridyen.com/api/v1/forecast?lat=%.2f&lon=%.2f&days=5&models=%@", locale: Locale(identifier: "en_US_POSIX"), p.lat, p.lon, models)
         guard let url = URL(string: s) else { return nil }
-        var req = URLRequest(url: url, timeoutInterval: 15)
+        var req = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 12)
         req.setValue("application/json", forHTTPHeaderField: "Accept")
         do {
             let (body, resp) = try await URLSession.shared.data(for: req)
@@ -60,7 +91,6 @@ enum HmStore {
             // Bu arada konum değiştiyse eski konumun verisi yazılmasın
             let now = place()
             guard abs(now.lat - p.lat) < 0.005, abs(now.lon - p.lon) < 0.005 else { return nil }
-            save(d)
             return d
         } catch {
             return nil
@@ -89,7 +119,8 @@ enum HmStore {
         for x in (cons["slots3"] as? [[String: Any]] ?? []).prefix(keepHours / 3) {
             s.append(HmPoint(t: x["start"] as? String ?? "", mm: val(x["precip"]), cond: x["cond"] as? [String: Any]))
         }
-        return HmData(tz: r["timezone"] as? String ?? "Europe/Istanbul", fetched: Date().timeIntervalSince1970, h: h, d: d, s: s)
+        return HmData(tz: r["timezone"] as? String ?? "Europe/Istanbul", fetched: Date().timeIntervalSince1970, h: h, d: d, s: s,
+                      gen: r["generated_at"] as? String)
     }
 
     private static func val(_ p: Any?) -> Double? {
@@ -153,6 +184,7 @@ struct HmData: Codable {
     var h: [HmPoint]
     var d: [HmDay]
     var s: [HmPoint]
+    var gen: String? // sunucunun tahmini hazırladığı an (ISO, UTC); büyük olan yenidir
 }
 
 // MARK: - Bir an için hazır görünüm verisi
