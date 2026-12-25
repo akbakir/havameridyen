@@ -95,7 +95,11 @@ private struct HomeView: View {
             default: SmallView(c: c)
             }
         }
-        .containerBackground(for: .widget) { HmSky.gradient(c.look.sky) }
+        .containerBackground(for: .widget) {
+            // iOS'un cam efekti zemini açıyor (25 Ara ölçümü: üstte #1E6F8C yerine ~#3F859D); üstte daha çok koyulaştırılır
+            HmSky.gradient(c.look.sky)
+                .overlay(LinearGradient(colors: [.black.opacity(0.20), .black.opacity(0.08)], startPoint: .top, endPoint: .bottom))
+        }
     }
 }
 
