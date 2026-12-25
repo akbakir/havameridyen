@@ -540,8 +540,14 @@ struct LockRectView: View {
 
 struct LockInlineView: View {
     let c: HmCtx
+    // Satırda tarihle birlikte 20 kadar harf sığıyor (iPhone 11, 25 Ara): yer adı yazılmaz; uzun durum ifadesi yerine
+    // en düşük / en yüksek (durumu simge gösterir)
+    private var line: String {
+        guard let text = c.snap.now?.text, !text.isEmpty else { return "\(c.snap.place) \(c.temp)" }
+        return text.count <= 16 ? "\(c.temp) \(text)" : "\(c.temp) · \(c.minMax)"
+    }
     var body: some View {
-        Label("\(c.snap.place) \(c.temp) \(c.snap.now?.text ?? "")", systemImage: c.symbol)
+        Label(line, systemImage: c.symbol)
     }
 }
 
