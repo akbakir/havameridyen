@@ -24,8 +24,8 @@
             android:orientation="horizontal"
             android:gravity="center_vertical"
             android:layout_width="match_parent"
-            android:paddingStart="18dp"
-            android:paddingEnd="14dp"
+            android:paddingStart="17dp"
+            android:paddingEnd="10dp"
             android:paddingTop="10dp"
             android:paddingBottom="8dp"
             android:layout_height="wrap_content">
@@ -74,7 +74,7 @@
 
                     <TextView
                         android:id="@+id/w_temp"
-                        android:textSize="50dp"
+                        android:textSize="48dp"
                         android:textColor="@color/hm_w_text"
                         android:fontFamily="sans-serif-medium"
                         android:includeFontPadding="false"
@@ -86,7 +86,7 @@
                         android:orientation="vertical"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:layout_marginStart="12dp"
+                        android:layout_marginStart="9dp"
                         android:layout_height="wrap_content">
 
                         <TextView
@@ -113,7 +113,6 @@
                             android:paddingTop="1dp"
                             android:paddingBottom="2dp"
                             android:layout_marginTop="2dp"
-                            android:layout_marginStart="-3dp"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content" />
                         <TextView
@@ -132,12 +131,12 @@
             </LinearLayout>
             <ImageView
                 android:id="@+id/w_icon"
-                android:layout_width="84dp"
-                android:layout_height="84dp"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
                 android:importantForAccessibility="no"
                 android:scaleType="fitCenter"
                 android:src="@drawable/wx_cloud"
-                android:layout_marginStart="4dp" />
+                android:layout_marginStart="2dp" />
         </LinearLayout>
         <LinearLayout
             android:id="@+id/w_band"
@@ -455,7 +454,7 @@
                         android:includeFontPadding="false"
                         android:maxLines="1"
                         android:textStyle="bold"
-                        android:layout_width="56dp"
+                        android:layout_width="50dp"
                         android:layout_height="wrap_content" />
                     <ImageView
                         android:id="@+id/w_d0_i"
@@ -473,7 +472,7 @@
                         android:fontFamily="sans-serif-medium"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:layout_marginStart="12dp"
+                        android:layout_marginStart="8dp"
                         android:layout_height="wrap_content" />
                     <TextView
                         android:id="@+id/w_d0_min"
@@ -483,18 +482,18 @@
                         android:includeFontPadding="false"
                         android:maxLines="1"
                         android:textStyle="bold"
-                        android:layout_width="32dp"
+                        android:layout_width="30dp"
                         android:gravity="end"
                         android:layout_height="wrap_content" />
                     <ImageView
                         android:id="@+id/w_d0_bar"
-                        android:layout_width="34dp"
+                        android:layout_width="26dp"
                         android:layout_height="2dp"
                         android:importantForAccessibility="no"
                         android:scaleType="fitXY"
                         android:src="@drawable/w_bar"
-                        android:layout_marginStart="9dp"
-                        android:layout_marginEnd="9dp" />
+                        android:layout_marginStart="7dp"
+                        android:layout_marginEnd="7dp" />
                     <TextView
                         android:id="@+id/w_d0_max"
                         android:textSize="14dp"
@@ -503,7 +502,7 @@
                         android:includeFontPadding="false"
                         android:maxLines="1"
                         android:textStyle="bold"
-                        android:layout_width="32dp"
+                        android:layout_width="30dp"
                         android:layout_height="wrap_content" />
                 </LinearLayout>
                 <LinearLayout
@@ -521,7 +520,7 @@
                         android:includeFontPadding="false"
                         android:maxLines="1"
                         android:textStyle="bold"
-                        android:layout_width="56dp"
+                        android:layout_width="50dp"
                         android:layout_height="wrap_content" />
                     <ImageView
                         android:id="@+id/w_d1_i"
@@ -539,7 +538,7 @@
                         android:fontFamily="sans-serif-medium"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:layout_marginStart="12dp"
+                        android:layout_marginStart="8dp"
                         android:layout_height="wrap_content" />
                     <TextView
                         android:id="@+id/w_d1_min"
@@ -549,18 +548,18 @@
                         android:includeFontPadding="false"
                         android:maxLines="1"
                         android:textStyle="bold"
-                        android:layout_width="32dp"
+                        android:layout_width="30dp"
                         android:gravity="end"
                         android:layout_height="wrap_content" />
                     <ImageView
                         android:id="@+id/w_d1_bar"
-                        android:layout_width="34dp"
+                        android:layout_width="26dp"
                         android:layout_height="2dp"
                         android:importantForAccessibility="no"
                         android:scaleType="fitXY"
                         android:src="@drawable/w_bar"
-                        android:layout_marginStart="9dp"
-                        android:layout_marginEnd="9dp" />
+                        android:layout_marginStart="7dp"
+                        android:layout_marginEnd="7dp" />
                     <TextView
                         android:id="@+id/w_d1_max"
                         android:textSize="14dp"
@@ -569,7 +568,7 @@
                         android:includeFontPadding="false"
                         android:maxLines="1"
                         android:textStyle="bold"
-                        android:layout_width="32dp"
+                        android:layout_width="30dp"
                         android:layout_height="wrap_content" />
                 </LinearLayout>
                 <LinearLayout
@@ -587,7 +586,7 @@
                         android:includeFontPadding="false"
                         android:maxLines="1"
                         android:textStyle="bold"
-                        android:layout_width="56dp"
+                        android:layout_width="50dp"
                         android:layout_height="wrap_content" />
                     <ImageView
                         android:id="@+id/w_d2_i"
@@ -605,7 +604,7 @@
                         android:fontFamily="sans-serif-medium"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:layout_marginStart="12dp"
+                        android:layout_marginStart="8dp"
                         android:layout_height="wrap_content" />
                     <TextView
                         android:id="@+id/w_d2_min"
@@ -615,18 +614,18 @@
                         android:includeFontPadding="false"
                         android:maxLines="1"
                         android:textStyle="bold"
-                        android:layout_width="32dp"
+                        android:layout_width="30dp"
                         android:gravity="end"
                         android:layout_height="wrap_content" />
                     <ImageView
                         android:id="@+id/w_d2_bar"
-                        android:layout_width="34dp"
+                        android:layout_width="26dp"
                         android:layout_height="2dp"
                         android:importantForAccessibility="no"
                         android:scaleType="fitXY"
                         android:src="@drawable/w_bar"
-                        android:layout_marginStart="9dp"
-                        android:layout_marginEnd="9dp" />
+                        android:layout_marginStart="7dp"
+                        android:layout_marginEnd="7dp" />
                     <TextView
                         android:id="@+id/w_d2_max"
                         android:textSize="14dp"
@@ -635,7 +634,7 @@
                         android:includeFontPadding="false"
                         android:maxLines="1"
                         android:textStyle="bold"
-                        android:layout_width="32dp"
+                        android:layout_width="30dp"
                         android:layout_height="wrap_content" />
                 </LinearLayout>
                 <LinearLayout
@@ -653,7 +652,7 @@
                         android:includeFontPadding="false"
                         android:maxLines="1"
                         android:textStyle="bold"
-                        android:layout_width="56dp"
+                        android:layout_width="50dp"
                         android:layout_height="wrap_content" />
                     <ImageView
                         android:id="@+id/w_d3_i"
@@ -671,7 +670,7 @@
                         android:fontFamily="sans-serif-medium"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:layout_marginStart="12dp"
+                        android:layout_marginStart="8dp"
                         android:layout_height="wrap_content" />
                     <TextView
                         android:id="@+id/w_d3_min"
@@ -681,18 +680,18 @@
                         android:includeFontPadding="false"
                         android:maxLines="1"
                         android:textStyle="bold"
-                        android:layout_width="32dp"
+                        android:layout_width="30dp"
                         android:gravity="end"
                         android:layout_height="wrap_content" />
                     <ImageView
                         android:id="@+id/w_d3_bar"
-                        android:layout_width="34dp"
+                        android:layout_width="26dp"
                         android:layout_height="2dp"
                         android:importantForAccessibility="no"
                         android:scaleType="fitXY"
                         android:src="@drawable/w_bar"
-                        android:layout_marginStart="9dp"
-                        android:layout_marginEnd="9dp" />
+                        android:layout_marginStart="7dp"
+                        android:layout_marginEnd="7dp" />
                     <TextView
                         android:id="@+id/w_d3_max"
                         android:textSize="14dp"
@@ -701,7 +700,7 @@
                         android:includeFontPadding="false"
                         android:maxLines="1"
                         android:textStyle="bold"
-                        android:layout_width="32dp"
+                        android:layout_width="30dp"
                         android:layout_height="wrap_content" />
                 </LinearLayout>
                 <LinearLayout
@@ -719,7 +718,7 @@
                         android:includeFontPadding="false"
                         android:maxLines="1"
                         android:textStyle="bold"
-                        android:layout_width="56dp"
+                        android:layout_width="50dp"
                         android:layout_height="wrap_content" />
                     <ImageView
                         android:id="@+id/w_d4_i"
@@ -737,7 +736,7 @@
                         android:fontFamily="sans-serif-medium"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:layout_marginStart="12dp"
+                        android:layout_marginStart="8dp"
                         android:layout_height="wrap_content" />
                     <TextView
                         android:id="@+id/w_d4_min"
@@ -747,18 +746,18 @@
                         android:includeFontPadding="false"
                         android:maxLines="1"
                         android:textStyle="bold"
-                        android:layout_width="32dp"
+                        android:layout_width="30dp"
                         android:gravity="end"
                         android:layout_height="wrap_content" />
                     <ImageView
                         android:id="@+id/w_d4_bar"
-                        android:layout_width="34dp"
+                        android:layout_width="26dp"
                         android:layout_height="2dp"
                         android:importantForAccessibility="no"
                         android:scaleType="fitXY"
                         android:src="@drawable/w_bar"
-                        android:layout_marginStart="9dp"
-                        android:layout_marginEnd="9dp" />
+                        android:layout_marginStart="7dp"
+                        android:layout_marginEnd="7dp" />
                     <TextView
                         android:id="@+id/w_d4_max"
                         android:textSize="14dp"
@@ -767,7 +766,7 @@
                         android:includeFontPadding="false"
                         android:maxLines="1"
                         android:textStyle="bold"
-                        android:layout_width="32dp"
+                        android:layout_width="30dp"
                         android:layout_height="wrap_content" />
                 </LinearLayout>
             </LinearLayout>

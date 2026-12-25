@@ -162,14 +162,14 @@ L["kucuk"] = root("kucuk", "Küçük · 2×1: şimdiki saat", col(
     row(icon(32, ms=-3), temp(27, ms=2),
         col(place(12), text("w_time", 10, mt=1), w=0, wt=1, ms=4, gravity="end"), w=M),
     row(text("w_cond", 12, bold=True, w=0, wt=1), text("w_p", 10, "rain", ms=4), w=M, mt=2),
-    row(col(pill(11), w=0, wt=1, ms=-3), img("w_dot", 6, src="@drawable/w_dot", visibility="gone"),
+    row(col(pill(11), w=0, wt=1), img("w_dot", 6, src="@drawable/w_dot", visibility="gone"),
         text("w_agree", 9.5, ms=3), w=M, mt=2),
     w=M, h=M, gravity="center_vertical", ps=12, pe=12, pt=6, pb=6))
 L["ince"] = root("ince", "İnce · 4×1: şimdi; sağda yer, saat, uyum çubuğu", row(
-    icon(48), temp(36, ms=6),
+    icon(44), temp(34, ms=4),
     col(two(text("w_cond", 14, bold=True, w=M)), text("w_p", 11.5, "rain", w=M, mt=2, visibility="gone"),
-        pill(13, mt=2, ms=-3), w=0, wt=1, ms=10),
-    col(place(14, maxWidth=96), text("w_time", 11, mt=2), bar("w_bar", 30, mt=6, visibility="invisible"), ms=8, gravity="end"),
+        pill(13, mt=2), w=0, wt=1, ms=10),
+    col(place(13.5, maxWidth=78), text("w_time", 11, mt=2), bar("w_bar", 30, mt=6, visibility="invisible"), ms=8, gravity="end"),
     w=M, h=M, ps=12, pe=16, pt=6, pb=6))
 L["gun"] = root("satir", "Günler · 4×1: şimdi + 4 gün", row(
     side(84, 27, 23), band("w_band", "r", *[day(i, 26) for i in range(4)], w=0, h=M, wt=1, ps=4, pe=6), w=M, h=M))
@@ -183,15 +183,15 @@ L["birlesik"] = root("gs", "Günler ve saatler · 4×2: solda şimdi, sağda gü
 
 
 def dayrow(i):
-    return row(text(f"w_d{i}_n", 14, bold=True, w=56), img(f"w_d{i}_i", 28), text(f"w_d{i}_p", 11.5, "rain", w=0, wt=1, ms=12),
-               text(f"w_d{i}_min", 14, "min", True, w=32, gravity="end"), bar(f"w_d{i}_bar", 34, ms=9, me=9),
-               text(f"w_d{i}_max", 14, "max", True, w=32), w=M, h=0, wt=1)
+    return row(text(f"w_d{i}_n", 14, bold=True, w=50), img(f"w_d{i}_i", 28), text(f"w_d{i}_p", 11.5, "rain", w=0, wt=1, ms=8),
+               text(f"w_d{i}_min", 14, "min", True, w=30, gravity="end"), bar(f"w_d{i}_bar", 26, ms=7, me=7),
+               text(f"w_d{i}_max", 14, "max", True, w=30), w=M, h=0, wt=1)
 
 
 L["buyuk"] = root("buyuk", "Büyük · 4×4: şimdi, sonraki 18 saat ve 5 gün", col(
     row(col(row(place(16, maxWidth=150), text("w_time", 12, ms=6)),
-            row(temp(50), col(two(text("w_cond", 15, bold=True, w=M)), pill(13, mt=2, ms=-3), text("w_p", 11.5, mt=2), w=0, wt=1, ms=12), w=M),
-            w=0, wt=1), icon(84, ms=4), w=M, ps=18, pe=14, pt=10, pb=8),
+            row(temp(48), col(two(text("w_cond", 15, bold=True, w=M)), pill(13, mt=2), text("w_p", 11.5, mt=2), w=0, wt=1, ms=9), w=M),
+            w=0, wt=1), icon(72, ms=2), w=M, ps=17, pe=10, pt=10, pb=8),
     col(row(*[slot(i, 30, 12, 14.5, 10) for i in range(6)], w=M, gravity="top"),
         tag("ImageView", id="w_line", w=M, h=1, mt=5, ms=10, me=10, importantForAccessibility="no", bg="@color/hm_w_line"),
         col(*[dayrow(i) for i in range(5)], w=M, h=0, wt=1, ps=10, pe=10, pt=3),
