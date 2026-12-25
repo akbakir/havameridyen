@@ -85,9 +85,14 @@ workflows:
           agvtool new-version -all "$BUILD_NUMBER"
       - name: IPA derlemesi
         script: |
-          xcode-project build-ipa \
+          if ! xcode-project build-ipa \
             --project "$XCODE_PROJECT" \
-            --scheme "$XCODE_SCHEME"
+            --scheme "$XCODE_SCHEME"; then
+            # Codemagic özetinde sebep görünmüyor: Xcode kaydındaki hata satırlarını buraya yaz
+            echo "=== Xcode hataları ==="
+            grep -hE "error:|requires a provisioning profile|doesn.t (include|support|match)" /tmp/xcodebuild_logs/*.log | sort -u | head -40
+            exit 65
+          fi
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
