@@ -1,9 +1,9 @@
 // Hava durumu ikonları — Hava durumu matrisi, Model detayları tablosu ve favori kartları kullanır. Durum ifadesinin
 // kuralları (yağış / sağanak yağış / kar / bulut sınıfı, dilimde en belirgin durum, uyum) lib/agreement.js içinde.
-// Çizimler 26 Ekim'den beri lib/wxicons.js'te: site, uygulama ve widget'lar aynı ikonları kullanır; damla ve kar
+// Çizimler 26 Ekim'den beri lib/wxicons.js'te: site, uygulama ve widget'lar aynı çizimleri kullanır (site rengi: web teması); damla ve kar
 // tanelerinin hareketi styles/globals.css (.wx-dr, .wx-sh, .wx-fl).
 
-import { wxBody } from "../lib/wxicons";
+import { wxBodyWeb } from "../lib/wxicons";
 
 // HTML içinde: <WxIcon ic="rain" size={22} /> · SVG içinde: <WxIcon ic="rain" size={26} x={..} y={..} />
 export function WxIcon({ ic, size = 22, x, y }) {
@@ -17,7 +17,7 @@ export function WxIcon({ ic, size = 22, x, y }) {
       className="wx"
       aria-hidden="true"
       style={x == null ? { flexShrink: 0 } : undefined}
-      dangerouslySetInnerHTML={{ __html: wxBody(ic) }}
+      dangerouslySetInnerHTML={{ __html: wxBodyWeb(ic) }}
     />
   );
 }
