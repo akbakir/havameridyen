@@ -18,7 +18,7 @@ enum HmColor {
     static let hour = Color(hex: 0xCFE6FF)
     static let rain = Color(hex: 0x9ED8FF)
     static let min = Color(hex: 0x8CCBFF) // en düşük mavi
-    static let max = Color(hex: 0xFF9580) // en yüksek kırmızı
+    static let max = Color(hex: 0xFF5252) // en yüksek kırmızı
 
     // Uyum: hemfikir beyaz, kısmen sarı, ayrışıyor turuncu
     static func level(_ l: String) -> Color? {

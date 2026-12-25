@@ -446,7 +446,7 @@ public final class HmWidgets {
         v.setViewVisibility(D_P[k], View.INVISIBLE);
     }
 
-    private static final int COL_MAX = 0xFFFF9580, COL_MIN = 0xFF8CCBFF; // values/hm_widget.xml hm_w_max / hm_w_min
+    private static final int COL_MAX = 0xFFFF5252, COL_MIN = 0xFF8CCBFF; // values/hm_widget.xml hm_w_max / hm_w_min
 
     private static CharSequence minmaxText(JSONObject day, String suffix) {
         SpannableStringBuilder b = new SpannableStringBuilder();
