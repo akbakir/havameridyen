@@ -1,6 +1,6 @@
 // Uygulama ikonları ve gökyüzü renkleri (Prototip 9). Durum ifadesinin kuralları web ile ortak
 // (lib/agreement.js condAt / consensusCond); burada yalnız o sonucun ekrandaki görünüşü seçilir.
-import { wxSvg } from "@lib/wxicons";
+import { wxSvg, wxSvgVivid } from "@lib/wxicons";
 import { skyPhase, sunTimes } from "@lib/sun";
 
 // Gökyüzü evresi ve ay ikonu (31 Ekim): bakılan konumun bugünkü gün doğumu / batımından (lib/sun.js). App konum
@@ -23,21 +23,21 @@ export function setSunPlace(lat, lon) {
 // (clear, few, part + gece "N"; cloud, over; rain, rainL, shower, showerL, storm, snow, snowshower, snowstorm;
 // 30 Ekim: fog, haze, hazeN; 31 Ekim: hazeC — puslu ve kapalı);
 // wxSvg(ad) tam SVG metnini verir, bilinmeyen ad → Çok Bulutlu.
+// 25 Ara 2026: iOS widget'larıyla aynı canlı renkler (gri ve kum rengi yok); ışıma ikonun arkasında (solda)
 export const SKY = {
-  "day-clear": "linear-gradient(172deg,#1E6F8C 0%,#4E9DB0 52%,#E3C58E 100%)",
-  "day-cloud": "linear-gradient(172deg,#4F6A75 0%,#7C939A 55%,#BDB8A2 100%)",
-  "dawn-clear": "linear-gradient(172deg,#34466E 0%,#A67B69 60%,#D4B282 100%)",
-  "dawn-cloud": "linear-gradient(172deg,#3B4760 0%,#86736E 60%,#BAA28B 100%)",
-  "dusk-clear": "linear-gradient(172deg,#2C3560 0%,#966A68 58%,#CC9D75 100%)",
-  "dusk-cloud": "linear-gradient(172deg,#343B55 0%,#75656A 60%,#A68F82 100%)",
-  "night-clear": "linear-gradient(172deg,#0E1A24 0%,#1B3040 58%,#34495A 100%)",
-  "night-cloud": "linear-gradient(172deg,#171D22 0%,#2B343B 58%,#454E55 100%)",
-  rain: "linear-gradient(172deg,#2F3F4C 0%,#4E6170 55%,#7F919B 100%)",
-  nodata: "linear-gradient(172deg,#3A423E 0%,#59625D 100%)",
-  snow: "linear-gradient(172deg,#4D6070 0%,#8395A5 55%,#C3CFD8 100%)",
-  overcast: "linear-gradient(172deg,#3E4A50 0%,#5E6B71 55%,#8E989B 100%)",
-  // Sis / pus (30 Ekim): soluk gri-mavi gökyüzü
-  fog: "linear-gradient(172deg,#55636B 0%,#7E8C93 55%,#AEB7B9 100%)",
+  "day-clear": "radial-gradient(circle at 14% 34%,rgba(120,215,255,.62) 0%,rgba(120,215,255,0) 46%),linear-gradient(180deg,#0A5CB8,#2A8FE0)",
+  "day-cloud": "radial-gradient(circle at 14% 34%,rgba(150,205,255,.62) 0%,rgba(150,205,255,0) 46%),linear-gradient(180deg,#1D60AE,#3A80C6)",
+  "dawn-clear": "radial-gradient(circle at 14% 34%,rgba(255,176,226,.62) 0%,rgba(255,176,226,0) 46%),linear-gradient(180deg,#2A7BD0,#4F8BD2 55%,#8088CC)",
+  "dawn-cloud": "radial-gradient(circle at 14% 34%,rgba(255,176,226,.62) 0%,rgba(255,176,226,0) 46%),linear-gradient(180deg,#2A6FBE,#4A7FC4 55%,#747FC0)",
+  "dusk-clear": "radial-gradient(circle at 14% 34%,rgba(255,158,214,.62) 0%,rgba(255,158,214,0) 46%),linear-gradient(180deg,#2F62BD,#5B78C8 55%,#9480C4)",
+  "dusk-cloud": "radial-gradient(circle at 14% 34%,rgba(255,158,214,.62) 0%,rgba(255,158,214,0) 46%),linear-gradient(180deg,#2C58A8,#5068B4 55%,#7C72B4)",
+  "night-clear": "radial-gradient(circle at 14% 34%,rgba(120,150,255,.62) 0%,rgba(120,150,255,0) 46%),linear-gradient(180deg,#050F33,#1C46A0)",
+  "night-cloud": "linear-gradient(180deg,#0A1740,#274F9E)",
+  "rain": "linear-gradient(180deg,#0D3F86,#2F7CC8)",
+  "nodata": "linear-gradient(180deg,#24507F,#3F74A8)",
+  "snow": "radial-gradient(circle at 14% 34%,rgba(190,225,255,.62) 0%,rgba(190,225,255,0) 46%),linear-gradient(180deg,#2459AE,#3F7CCC)",
+  "overcast": "linear-gradient(180deg,#1F5590,#3F7FBC)",
+  "fog": "radial-gradient(circle at 14% 34%,rgba(170,230,250,.62) 0%,rgba(170,230,250,0) 46%),linear-gradient(180deg,#1F6388,#3B84A6)",
 };
 
 export const CLS_TXT = ["Açık", "Az Bulutlu", "Parçalı Bulutlu", "Çok Bulutlu", "Kapalı"];
@@ -70,32 +70,33 @@ const DRY_ICON = ["clear", "few", "part", "cloud", "over"];
 
 // Sayfa 3 hava durumu satırı: gökyüzü renginin düz karşılığı (SVG içinde degrade yerine) ve SVG içine yerleştirilen ikon
 export const SKY_SOLID = {
-  "day-clear": "#4E9DB0",
-  "day-cloud": "#7C939A",
-  "dawn-clear": "#A67B69",
-  "dawn-cloud": "#86736E",
-  "dusk-clear": "#966A68",
-  "dusk-cloud": "#75656A",
-  "night-clear": "#1B3040",
-  "night-cloud": "#2B343B",
-  rain: "#4E6170",
-  nodata: "#59625D",
-  snow: "#8395A5",
-  overcast: "#5E6B71",
-  fog: "#7E8C93",
+  "day-clear": "#1C78CE",
+  "day-cloud": "#2C70BA",
+  "dawn-clear": "#4F8BD2",
+  "dawn-cloud": "#4A7FC4",
+  "dusk-clear": "#5B78C8",
+  "dusk-cloud": "#5068B4",
+  "night-clear": "#10296A",
+  "night-cloud": "#183272",
+  "rain": "#1E5EA8",
+  "nodata": "#32628F",
+  "snow": "#326ABD",
+  "overcast": "#2F6AA6",
+  "fog": "#2D7497",
 };
 export function iconSvgAt(name, x, y, size) {
-  return wxSvg(name).replace("<svg ", `<svg x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${size}" height="${size}" `);
+  return wxSvgVivid(name).replace("<svg ", `<svg x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${size}" height="${size}" `);
 }
 
-export function WxIcon({ name, className, style }) {
-  return <span className={className} style={style} aria-hidden="true" dangerouslySetInnerHTML={{ __html: wxSvg(name) }} />;
+// vivid: renkli gökyüzü zemininde (kenarsız, beyaz bulut)
+export function WxIcon({ name, className, style, vivid }) {
+  return <span className={className} style={style} aria-hidden="true" dangerouslySetInnerHTML={{ __html: (vivid ? wxSvgVivid : wxSvg)(name) }} />;
 }
 
 // Saat şeridindeki küçük ikon: gökyüzü renginde kare
 export function HourIcon({ view }) {
   return (
-    <span className="hic" style={{ background: SKY[view.sky] }} aria-hidden="true" dangerouslySetInnerHTML={{ __html: wxSvg(view.icon) }} />
+    <span className="hic" style={{ background: SKY[view.sky] }} aria-hidden="true" dangerouslySetInnerHTML={{ __html: wxSvgVivid(view.icon) }} />
   );
 }
 

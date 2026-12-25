@@ -44,12 +44,12 @@ const DAY3 = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
 const DASHED = Object.fromEntries(MODELS.map((m) => [m.id, !!m.dashed]));
 
 const AG_TXT = { ok: "hemfikir", partial: "kısmen", split: "ayrışıyor", na: "veri yok" };
-const AG_COL = { ok: "#C9CEC6", partial: "#F0C98A", split: "#D98E2B" };
+const AG_COL = { ok: "#C7DDF2", partial: "#FFC44D", split: "#E8602C" };
 const TR = {
   fastDown: { c: "#C2622A", ink: "#fff", tx: "hızlı düşüş" },
-  down: { c: "#E0B080", ink: "#1F2A24", tx: "düşüş" },
-  flat: { c: "#DDE0DB", ink: "#1F2A24", tx: "sabit" },
-  up: { c: "#9CBFB6", ink: "#1F2A24", tx: "yükseliş" },
+  down: { c: "#E0B080", ink: "#0B2A4F", tx: "düşüş" },
+  flat: { c: "#C7DDF2", ink: "#0B2A4F", tx: "sabit" },
+  up: { c: "#9CBFB6", ink: "#0B2A4F", tx: "yükseliş" },
   fastUp: { c: "#1E7A6B", ink: "#fff", tx: "hızlı yükseliş" },
 };
 const SP_U = { temp: ["°", 1], humidity: [" puan", 0], pressure: [" hPa", 1] };
@@ -194,18 +194,18 @@ function buildChart({ ms, times, n, px, step, rainTh, unit, nowIdx, off = new Se
     const st = SUN_NOW() ? SUN_NOW().set : 19;
     const a = Math.max(0, x(day.h0 + Math.max(0, r - h0)) - px / 2);
     const b = Math.min(x(day.h0 + st - h0) - px / 2, W);
-    if (b > a) svg += `<rect x="${a}" y="0" width="${b - a}" height="${H}" fill="#F4F1DC" opacity=".7"/>`;
-    svg += `<line x1="${day.h0 * px}" y1="0" x2="${day.h0 * px}" y2="${H}" stroke="#C9D0C6"/>`;
+    if (b > a) svg += `<rect x="${a}" y="0" width="${b - a}" height="${H}" fill="#E3F0FD" opacity=".7"/>`;
+    svg += `<line x1="${day.h0 * px}" y1="0" x2="${day.h0 * px}" y2="${H}" stroke="#BFD3E8"/>`;
   }
   // yapışkan zaman ekseni
   let ax = `<svg width="${W}" height="22" viewBox="0 0 ${W} 22" font-family="IBM Plex Mono,monospace">`;
   days.forEach((day, k) => {
     const X = day.h0 * px;
     const t = parseT(times[day.h0]);
-    ax += `<line x1="${X}" y1="0" x2="${X}" y2="22" stroke="#C9D0C6"/><text x="${X + 4}" y="10" font-size="10" font-weight="600" fill="#1F2A24">${k === today ? "Bugün" : DAY3[t.w]} ${t.d}</text>`;
+    ax += `<line x1="${X}" y1="0" x2="${X}" y2="22" stroke="#BFD3E8"/><text x="${X + 4}" y="10" font-size="10" font-weight="600" fill="#0B2A4F">${k === today ? "Bugün" : DAY3[t.w]} ${t.d}</text>`;
     for (const hh of px >= 9 ? [6, 12, 18] : [12]) {
       const j = day.h0 + hh - t.h;
-      if (j >= day.h0 && j < day.h1) ax += `<text x="${x(j)}" y="20" font-size="8" fill="#8B948B" text-anchor="middle">${pad(hh)}</text>`;
+      if (j >= day.h0 && j < day.h1) ax += `<text x="${x(j)}" y="20" font-size="8" fill="#6F869E" text-anchor="middle">${pad(hh)}</text>`;
     }
   });
   ax += `<line data-cur2="1" x1="0" x2="0" y1="12" y2="22" stroke="#1E7A6B" stroke-width="2"/></svg>`;
@@ -216,8 +216,8 @@ function buildChart({ ms, times, n, px, step, rainTh, unit, nowIdx, off = new Se
   const lineSet = (p, key, lo, hi, ticks, withMed, map = (v) => v) => {
     const yy = (v) => p.y + p.h - ((v - lo) / (hi - lo)) * (p.h - 10) - 4;
     for (const tk of ticks) {
-      svg += `<line x1="0" x2="${W}" y1="${yy(tk)}" y2="${yy(tk)}" stroke="#E1E6DE" stroke-dasharray="2 3"/>`;
-      axes.push(`<text x="32" y="${yy(tk) + 3}" text-anchor="end" font-size="8.5" fill="#5B665D">${tkTxt(tk)}</text>`);
+      svg += `<line x1="0" x2="${W}" y1="${yy(tk)}" y2="${yy(tk)}" stroke="#DCE8F4" stroke-dasharray="2 3"/>`;
+      axes.push(`<text x="32" y="${yy(tk) + 3}" text-anchor="end" font-size="8.5" fill="#46607C">${tkTxt(tk)}</text>`);
     }
     for (const m of ms) {
       let d = "";
@@ -278,9 +278,9 @@ function buildChart({ ms, times, n, px, step, rainTh, unit, nowIdx, off = new Se
       const x0 = b.from * step * px + 0.5;
       const w = Math.min(n, (b.to + 1) * step) * px - b.from * step * px - 1;
       segs.push({ kind: "agree", name, b, step });
-      svg += block(x0, w, p.y + 1, p.h - 2, AG_COL[b.L], 1, AG_TXT[b.L], b.L === "split" ? "#fff" : "#1F2A24", segs.length - 1);
+      svg += block(x0, w, p.y + 1, p.h - 2, AG_COL[b.L], 1, AG_TXT[b.L], b.L === "split" ? "#fff" : "#0B2A4F", segs.length - 1);
     }
-    axes.push(`<text x="32" y="${p.y + p.h - 3}" text-anchor="end" font-size="7.5" fill="#8B948B">uyum</text>`);
+    axes.push(`<text x="32" y="${p.y + p.h - 3}" text-anchor="end" font-size="7.5" fill="#6F869E">uyum</text>`);
   };
   const trendStrip = (p) => {
     const sl = [];
@@ -307,9 +307,9 @@ function buildChart({ ms, times, n, px, step, rainTh, unit, nowIdx, off = new Se
       const x0 = b.from * step * px;
       const w = Math.min(n, (b.to + 1) * step) * px - x0 - 0.5;
       segs.push({ kind: "trend", b, step });
-      svg += block(x0, w, p.y + 1, p.h - 2, T.c, b.pk.same ? 1 : 0.45, T.tx, b.pk.same ? T.ink : "#1F2A24", segs.length - 1);
+      svg += block(x0, w, p.y + 1, p.h - 2, T.c, b.pk.same ? 1 : 0.45, T.tx, b.pk.same ? T.ink : "#0B2A4F", segs.length - 1);
     }
-    axes.push(`<text x="32" y="${p.y + p.h - 3}" text-anchor="end" font-size="7.5" fill="#8B948B">eğilim</text>`);
+    axes.push(`<text x="32" y="${p.y + p.h - 3}" text-anchor="end" font-size="7.5" fill="#6F869E">eğilim</text>`);
   };
   const range = (key, pd, map = (v) => v) => {
     let lo = 1e9;
@@ -340,8 +340,8 @@ function buildChart({ ms, times, n, px, step, rainTh, unit, nowIdx, off = new Se
     return a;
   };
   const yTick = (yy, tk, txt = String(tk)) => {
-    svg += `<line x1="0" x2="${W}" y1="${yy}" y2="${yy}" stroke="#E1E6DE" stroke-dasharray="2 3"/>`;
-    axes.push(`<text x="32" y="${yy + 3}" text-anchor="end" font-size="8.5" fill="#5B665D">${txt}</text>`);
+    svg += `<line x1="0" x2="${W}" y1="${yy}" y2="${yy}" stroke="#DCE8F4" stroke-dasharray="2 3"/>`;
+    axes.push(`<text x="32" y="${yy + 3}" text-anchor="end" font-size="8.5" fill="#46607C">${txt}</text>`);
   };
   const bars = (p, key, opacity, titleOf, nice = null) => {
     const sums = [];
@@ -415,7 +415,7 @@ function buildChart({ ms, times, n, px, step, rainTh, unit, nowIdx, off = new Se
     if (p.id === "h") {
       const yy = (v) => p.y + p.h - (v / 100) * (p.h - 10) - 4;
       const dw = 24 * px;
-      svg += `<rect x="0" y="${yy(100)}" width="${W}" height="${yy(85) - yy(100)}" fill="#2C4A6E" opacity=".09"/><rect x="0" y="${yy(30)}" width="${W}" height="${yy(0) - yy(30)}" fill="#D98E2B" opacity=".09"/>`;
+      svg += `<rect x="0" y="${yy(100)}" width="${W}" height="${yy(85) - yy(100)}" fill="#2C4A6E" opacity=".09"/><rect x="0" y="${yy(30)}" width="${W}" height="${yy(0) - yy(30)}" fill="#E8602C" opacity=".09"/>`;
       for (let d = 0; d * 24 < n; d += dw < 80 ? 2 : 1)
         svg += `<text x="${d * dw + 3}" y="${yy(85) - 2}" font-size="6.8" fill="#2C4A6E" opacity=".85">doygunluğa yakın</text><text x="${d * dw + 3}" y="${yy(0) - 2}" font-size="6.8" fill="#B06F17">kuru</text>`;
       lineSet(p, "humidity", 0, 100, [25, 50, 75, 100], true);
@@ -427,8 +427,8 @@ function buildChart({ ms, times, n, px, step, rainTh, unit, nowIdx, off = new Se
       if (1013.25 > lo && 1013.25 < hi) {
         const yy = (v) => p.y + p.h - ((v - lo) / (hi - lo)) * (p.h - 10) - 4;
         const dw = 24 * px;
-        svg += `<line x1="0" x2="${W}" y1="${yy(1013.25)}" y2="${yy(1013.25)}" stroke="#5B665D" stroke-width="1.1" opacity=".7"/>`;
-        for (let d = 0; d * 24 < n; d += dw < 80 ? 2 : 1) svg += `<text x="${d * dw + 3}" y="${yy(1013.25) - 2}" font-size="6.8" fill="#5B665D">1013,25 standart</text>`;
+        svg += `<line x1="0" x2="${W}" y1="${yy(1013.25)}" y2="${yy(1013.25)}" stroke="#46607C" stroke-width="1.1" opacity=".7"/>`;
+        for (let d = 0; d * 24 < n; d += dw < 80 ? 2 : 1) svg += `<text x="${d * dw + 3}" y="${yy(1013.25) - 2}" font-size="6.8" fill="#46607C">1013,25 standart</text>`;
       }
     }
     if (p.id === "pt") trendStrip(p);
@@ -493,7 +493,7 @@ function buildChart({ ms, times, n, px, step, rainTh, unit, nowIdx, off = new Se
       const [, hi] = range("cape", 0);
       const top = Math.max(600, Math.ceil(hi / 200) * 200);
       const yy = (v) => p.y + p.h - (v / top) * (p.h - 10) - 4;
-      svg += `<line x1="0" x2="${W}" y1="${yy(500)}" y2="${yy(500)}" stroke="#D98E2B" stroke-dasharray="4 3" opacity=".7"/>`;
+      svg += `<line x1="0" x2="${W}" y1="${yy(500)}" y2="${yy(500)}" stroke="#E8602C" stroke-dasharray="4 3" opacity=".7"/>`;
       if (top >= 1000) svg += `<line x1="0" x2="${W}" y1="${yy(1000)}" y2="${yy(1000)}" stroke="#C2622A" stroke-dasharray="4 3" opacity=".7"/>`;
       lineSet(p, "cape", 0, top, top >= 1000 && top !== 1000 ? [0, 500, 1000, top] : [0, 500, top], true);
     }
@@ -530,7 +530,7 @@ function buildChart({ ms, times, n, px, step, rainTh, unit, nowIdx, off = new Se
           svg += `<rect x="${si * step * px + 0.5}" y="${rs.y + 1}" width="${step * px - 1}" height="${rs.h - 2}" rx="2" fill="${col}"><title>${got.length} modelin ${wet}'${tsuf(wet)} ≥ ${String(rainTh).replace(".", ",")} mm</title></rect>`;
         }
       });
-      if (rs) axes.push(`<text x="32" y="${rs.y + 8}" text-anchor="end" font-size="7.5" fill="#8B948B">uzlaşı</text>`);
+      if (rs) axes.push(`<text x="32" y="${rs.y + 8}" text-anchor="end" font-size="7.5" fill="#6F869E">uzlaşı</text>`);
     }
     if (p.id === "sn") bars(p, "snowfall", ".85", (m, v) => `${m.label}: ${fmt(v, 2)} cm`, { min: 0.5 });
     if (p.id === "sd") {
@@ -588,7 +588,7 @@ function buildChart({ ms, times, n, px, step, rainTh, unit, nowIdx, off = new Se
   }
   const nowX = nowIdx < n ? x(nowIdx) : null;
   svg += `<rect data-cur="1" x="0" y="0" width="${px}" height="${H}" fill="rgba(30,122,107,.10)" stroke="#1E7A6B" stroke-width="1.2" pointer-events="none"/>`;
-  if (nowX != null) svg += `<line x1="${nowX}" x2="${nowX}" y1="0" y2="${H}" stroke="#1F2A24" stroke-width="1" stroke-dasharray="3 3" opacity=".5" pointer-events="none"/>`;
+  if (nowX != null) svg += `<line x1="${nowX}" x2="${nowX}" y1="0" y2="${H}" stroke="#0B2A4F" stroke-width="1" stroke-dasharray="3 3" opacity=".5" pointer-events="none"/>`;
   svg += "</svg>";
   return { svg, ax: ax, axes: `<svg width="36" height="${H}">${axes.join("")}</svg>`, titles, panels, H, segs, x };
 }

@@ -74,7 +74,7 @@ function FavCard({ place, label, onOpen, action }) {
       </div>
       <div className="f4-b">
         <div className="f4-now">
-          <WxIcon name={now ? now.icon : "cloud"} className={"f4-ic" + (now ? "" : " off")} />
+          <WxIcon vivid name={now ? now.icon : "cloud"} className={"f4-ic" + (now ? "" : " off")} />
           <span className="f4-t">{st.status === "ok" ? deg(st.t) : "—"}</span>
           <span className="f4-c">{now ? now.text : st.status === "loading" ? "yükleniyor…" : "veri alınamadı"}</span>
         </div>
@@ -85,7 +85,7 @@ function FavCard({ place, label, onOpen, action }) {
             return (
               <span key={d.date} className="f4-d">
                 <small>{d.date === st.today ? "Bugün" : DAY3[parseT(d.date + "T12:00").w]}</small>
-                <WxIcon name={v.icon} className="f4-dic" />
+                <WxIcon vivid name={v.icon} className="f4-dic" />
                 <span className="f4-mm">
                   <span className="mn">{deg(pv(d.temp_min))}</span> <span className="mx">{deg(pv(d.temp_max))}</span>
                 </span>

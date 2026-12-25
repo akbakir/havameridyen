@@ -214,7 +214,7 @@ export default function Single({ m, times, days, idx, nowIdx, unit, onUnit, onId
           <span>{m.label}</span>
         </div>
         <div className="cond">
-          <WxIcon name={view.icon} className="ic" />
+          <WxIcon vivid name={view.icon} className="ic" />
           <span>{view.text}</span>
         </div>
         <div style={{ height: 11 }} aria-hidden="true" />

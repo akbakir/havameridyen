@@ -257,7 +257,7 @@ export default function Gunluk({ src, cons, times, models, dayKey, onDay, onHour
           <span>{single ? src.models[0]?.label : `${nModels} model`}</span>
         </div>
         <div className="gd-main">
-          <WxIcon name={view.icon} className="gd-ic" />
+          <WxIcon vivid name={view.icon} className="gd-ic" />
           <span>
             <b>{view.text}</b>
             <span className="gd-t">
@@ -305,7 +305,7 @@ export default function Gunluk({ src, cons, times, models, dayKey, onDay, onHour
                 return (
                   <span key={s.start} className="gs">
                     <small>{String(h).padStart(2, "0")}</small>
-                    <WxIcon name={condView(s.cond, h + 1).icon} className="gs-ic" />
+                    <WxIcon vivid name={condView(s.cond, h + 1).icon} className="gs-ic" />
                     <b>{t == null ? "—" : `${Math.round(t)}°`}</b>
                     <small className="gs-mm">{mm ? `${mm} mm` : ""}</small>
                   </span>

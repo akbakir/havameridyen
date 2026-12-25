@@ -15,7 +15,7 @@ function MiniRose({ deg, color }) {
   const p = (a) => `${(12 + 10 * Math.sin((a * Math.PI) / 180)).toFixed(1)},${(12 - 10 * Math.cos((a * Math.PI) / 180)).toFixed(1)}`;
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" style={{ verticalAlign: -5, marginRight: 4 }} aria-hidden="true">
-      <circle cx="12" cy="12" r="10.5" fill="none" stroke="#C9D0C6" />
+      <circle cx="12" cy="12" r="10.5" fill="none" stroke="#BFD3E8" />
       {deg != null && <path d={`M12,12 L${p(deg - 22.5)} A10,10 0 0 1 ${p(deg + 22.5)} Z`} fill={color} fillOpacity=".7" />}
     </svg>
   );
@@ -50,7 +50,7 @@ function Card({ m, day, i, times, unit, vrbOpen, onVrb }) {
         </small>
       </div>
       <div className="cd">
-        <WxIcon name={view.icon} className="tile" style={{ background: SKY[view.sky] }} />
+        <WxIcon vivid name={view.icon} className="tile" style={{ background: SKY[view.sky] }} />
         <span>{view.text}</span>
       </div>
       <div className="btr">

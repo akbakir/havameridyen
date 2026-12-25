@@ -8,7 +8,7 @@ import { dir16, fmt, heroTitle, mmTxt, pad, parseT, speed, tsuf, unitLabel, visT
 import { dayIndexOf, gust, val } from "../data";
 import { HourStrip, UnitToggle, useDaySwipe } from "./common";
 
-const AG_COL = { ok: "#DDE0DB", partial: "#F0C98A", split: "#D98E2B" };
+const AG_COL = { ok: "#FFFFFF", partial: "#FFC44D", split: "#FF8A50" };
 const STORM_KMH = 62;
 
 const pctOf = (p) => (p && p.n >= 2 ? p.in / p.n : null);
@@ -196,7 +196,7 @@ export default function P1({ models, cons, times, days, idx, nowIdx, unit, onUni
           <span className="hd">uyum</span>
           <div className="v">
             <div className="cond" style={{ marginTop: 0 }}>
-              <WxIcon name={view.icon} className="ic" />
+              <WxIcon vivid name={view.icon} className="ic" />
               <span>{view.text}</span>
             </div>
           </div>
