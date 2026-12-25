@@ -5,7 +5,7 @@
 
 import { useState } from "react";
 import { condAt } from "@lib/agreement";
-import { SKY, WxIcon, condView } from "../icons";
+import { SKY_S, WxIcon, condView } from "../icons";
 import { MON, fmt, mmTxt, pad, parseT, speed, unitLabel, visTxt } from "../format";
 import { avg, dayGust, dayIndexOf, dayMax, dayMin, dayVals, hakim, hasDay, hasField, val } from "../data";
 import { HourStrip, UnitToggle } from "./common";
@@ -50,7 +50,7 @@ function Card({ m, day, i, times, unit, vrbOpen, onVrb }) {
         </small>
       </div>
       <div className="cd">
-        <WxIcon vivid name={view.icon} className="tile" style={{ background: SKY[view.sky] }} />
+        <WxIcon vivid name={view.icon} className="tile" style={{ background: SKY_S[view.sky] }} />
         <span>{view.text}</span>
       </div>
       <div className="btr">
