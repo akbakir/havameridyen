@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- havameridyen: uygulamanın zemini ve marka yeşili (web: bg ve teal) -->
-    <color name="hm_bg">#EEF1EC</color>
+    <color name="hm_bg">#E8F2FC</color>
     <color name="hm_teal">#168BA0</color> <!-- ikon ve açılış zemini, renk R2 -->
 </resources>

@@ -587,7 +587,7 @@ function buildChart({ ms, times, n, px, step, rainTh, unit, nowIdx, off = new Se
     if (p.id === "cs") stripX(p, (i) => classInfo(ms, "cloud_cover", i), "Bulutluluk", (s0, st) => cloudSlotInfo(ms, s0, st));
   }
   const nowX = nowIdx < n ? x(nowIdx) : null;
-  svg += `<rect data-cur="1" x="0" y="0" width="${px}" height="${H}" fill="rgba(30,122,107,.10)" stroke="#1E7A6B" stroke-width="1.2" pointer-events="none"/>`;
+  svg += `<rect data-cur="1" x="0" y="0" width="${px}" height="${H}" fill="rgba(10,92,184,.07)" stroke="#1E7A6B" stroke-width="1.2" pointer-events="none"/>`;
   if (nowX != null) svg += `<line x1="${nowX}" x2="${nowX}" y1="0" y2="${H}" stroke="#0B2A4F" stroke-width="1" stroke-dasharray="3 3" opacity=".5" pointer-events="none"/>`;
   svg += "</svg>";
   return { svg, ax: ax, axes: `<svg width="36" height="${H}">${axes.join("")}</svg>`, titles, panels, H, segs, x };

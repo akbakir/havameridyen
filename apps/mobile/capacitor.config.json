@@ -2,7 +2,7 @@
   "appId": "com.havameridyen.app",
   "appName": "havameridyen",
   "webDir": "dist",
-  "backgroundColor": "#EEF1EC",
+  "backgroundColor": "#E8F2FC",
   "android": {
     "allowMixedContent": false
   },
