@@ -7,6 +7,9 @@
 #      adı tam olarak "havameridyen-asc" olacak (aşağıdaki integrations satırı bu adı arar).
 #   3. App Store Connect'te com.havameridyen.app kaydı açılmış olmalı.
 # Sertifika ve profil Codemagic tarafından anahtarla otomatik oluşturulur (ios_signing → xcode-project use-profiles).
+# v1.1'den beri (25 Ara 2026) uygulamada bir widget uzantısı var (ios/App/HavameridyenWidget, com.havameridyen.app.widget):
+# ios_signing com.havameridyen.app ile birlikte com.havameridyen.app.* profillerini de getirir; iki App Store profili
+# (uygulama + widget, ikisinde de App Group group.com.havameridyen.app) Codemagic'e yüklenmiş olmalı.
 # Derleme numarası Codemagic'in BUILD_NUMBER'ıdır (her derlemede bir artar); sürüm adı Xcode projesindeki MARKETING_VERSION.
 
 workflows:
