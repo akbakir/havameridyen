@@ -59,8 +59,22 @@ struct HmSky {
     static func of(_ key: String) -> HmSky { table[key] ?? table["nodata"]! }
 }
 
-/// Zemin: gökyüzü, ışıma ve tahmin bantları (ölçüler tasarım birimiyle; HmGeo). iOS'un cam efekti zemini açtığı için
-/// üstte biraz koyulaştırılır (25 Ara ölçümü).
+/// iOS 26 ana ekranda widget zeminine beyaz karıştırıyor: üstte %13, altta %5,5 (iki ekran görüntüsünden ölçüldü,
+/// 25 Ara 2026). Renk, karışımdan sonra tasarımdaki değere gelecek şekilde önceden koyulaştırılır. y: 0 üst, 1 alt.
+enum HmGlass {
+    static func undo(_ hex: UInt32, y: Double) -> Color {
+        guard #available(iOS 26.0, *) else { return Color(hex: hex) }
+        let a = 0.13 - 0.075 * y
+        func fix(_ shift: UInt32) -> Double {
+            let v = Double((hex >> shift) & 0xFF) / 255
+            return Swift.max(0, (v - a) / (1 - a))
+        }
+        return Color(.sRGB, red: fix(16), green: fix(8), blue: fix(0), opacity: 1)
+    }
+}
+
+/// Zemin: gökyüzü, ışıma ve tahmin bantları (ölçüler tasarım birimiyle; HmGeo). iOS 26'nın cam
+/// efekti zemine beyaz karıştırdığı için renkler HmGlass ile önceden düzeltilir.
 struct HmBackdrop: View {
     let kind: String
     let sky: HmSky
@@ -88,6 +102,11 @@ struct HmBackdrop: View {
         }
     }
 
+    private var skyColors: [Color] {
+        let n = Swift.max(1, sky.colors.count - 1)
+        return sky.colors.enumerated().map { HmGlass.undo($0.element, y: Double($0.offset) / Double(n)) }
+    }
+
     // Işımanın merkezi ve yarıçapı (ikonun arkası)
     private var glow: (x: CGFloat, y: CGFloat, r: CGFloat) {
         switch kind {
@@ -103,15 +122,17 @@ struct HmBackdrop: View {
             let sx = g.size.width / design.width
             let sy = g.size.height / design.height
             ZStack(alignment: .topLeading) {
-                LinearGradient(colors: sky.colors.map { Color(hex: $0) }, startPoint: .top, endPoint: .bottom)
-                LinearGradient(colors: [.black.opacity(0.14), .black.opacity(0.04)], startPoint: .top, endPoint: .bottom)
+                LinearGradient(colors: skyColors, startPoint: .top, endPoint: .bottom)
                 if let c = sky.glow {
                     RadialGradient(colors: [Color(hex: c, alpha: 0.75), Color(hex: c, alpha: 0)],
                                    center: UnitPoint(x: glow.x / design.width, y: glow.y / design.height),
                                    startRadius: 0, endRadius: glow.r * sy)
                 }
                 ForEach(Array(bands.enumerated()), id: \.offset) { _, b in
-                    Color(hex: sky.band, alpha: b.a)
+                    LinearGradient(colors: [HmGlass.undo(sky.band, y: Double(b.y / design.height)),
+                                            HmGlass.undo(sky.band, y: Double((b.y + b.h) / design.height))],
+                                   startPoint: .top, endPoint: .bottom)
+                        .opacity(b.a)
                         .frame(width: g.size.width - b.x * sx, height: b.h * sy)
                         .offset(x: b.x * sx, y: b.y * sy)
                 }
