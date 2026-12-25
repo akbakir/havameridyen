@@ -30,7 +30,8 @@ enum HmColor {
     }
 }
 
-/// Gökyüzü: üstten alta renkler, ikonun arkasındaki ışıma ve tahmin bandının koyusu. Uygulamadaki src/icons.jsx SKY ile aynı.
+/// Gökyüzü: üstten alta renkler, ikonun arkasındaki ışıma ve tahmin bandının koyusu. Uygulamadaki src/icons.jsx SKY ile
+/// aynı; geceler (_n, night_*) biraz daha açık ve mavi: iOS camı en koyu tonları griye çeviriyor (25 Ara akşam ölçümü).
 struct HmSky {
     let colors: [UInt32]
     let glow: UInt32?
@@ -43,16 +44,16 @@ struct HmSky {
         "dawn_cloud": HmSky(colors: [0x2A6FBE, 0x4A7FC4, 0x747FC0], glow: 0xFFB0E2, band: 0x181A5C),
         "dusk_clear": HmSky(colors: [0x2F62BD, 0x5B78C8, 0x9480C4], glow: 0xFF9ED6, band: 0x181A5C),
         "dusk_cloud": HmSky(colors: [0x2C58A8, 0x5068B4, 0x7C72B4], glow: 0xFF9ED6, band: 0x181A5C),
-        "night_clear": HmSky(colors: [0x050F33, 0x1C46A0], glow: 0x7896FF, band: 0x020822),
-        "night_cloud": HmSky(colors: [0x0A1740, 0x274F9E], glow: nil, band: 0x020822),
+        "night_clear": HmSky(colors: [0x1F2E6E, 0x2450AE], glow: 0x7896FF, band: 0x0B1A4A),
+        "night_cloud": HmSky(colors: [0x1F326C, 0x2A56A6], glow: nil, band: 0x0B1C4A),
         "rain": HmSky(colors: [0x0D3F86, 0x2F7CC8], glow: nil, band: 0x042654),
-        "rain_n": HmSky(colors: [0x071A3F, 0x16407A], glow: nil, band: 0x020822),
+        "rain_n": HmSky(colors: [0x1F3266, 0x1E4E92], glow: nil, band: 0x0A1C46),
         "snow": HmSky(colors: [0x2459AE, 0x3F7CCC], glow: 0xBEE1FF, band: 0x062254),
-        "snow_n": HmSky(colors: [0x0E2356, 0x2A4F96], glow: 0x6E8CDC, band: 0x020822),
+        "snow_n": HmSky(colors: [0x223A78, 0x2F5AA8], glow: 0x6E8CDC, band: 0x0D204E),
         "overcast": HmSky(colors: [0x1F5590, 0x3F7FBC], glow: nil, band: 0x051E40),
-        "overcast_n": HmSky(colors: [0x0D2242, 0x23477A], glow: nil, band: 0x020822),
+        "overcast_n": HmSky(colors: [0x203860, 0x2B5488], glow: nil, band: 0x0D2044),
         "fog": HmSky(colors: [0x1F6388, 0x3B84A6], glow: 0xAAE6FA, band: 0x04283C),
-        "fog_n": HmSky(colors: [0x0B2C40, 0x1C5670], glow: 0x4E8CA6, band: 0x021420),
+        "fog_n": HmSky(colors: [0x1F4058, 0x23647F], glow: 0x4E8CA6, band: 0x0A2638),
         "nodata": HmSky(colors: [0x24507F, 0x3F74A8], glow: nil, band: 0x051E40),
     ]
 
