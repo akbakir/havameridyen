@@ -6,31 +6,11 @@ import { mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { WX_ICONS, pathDataOf } from "../../../lib/wxicons.js";
+import { wxSvgVivid } from "../../../lib/wxicons.js";
 import { NAMES } from "./gen_widget_icons_names.mjs";
 
 const OUT = process.argv[2];
 if (!OUT) throw new Error("çıktı klasörü: .../Assets.xcassets");
-
-function node(n, op) {
-  if (n.t === "g") {
-    const o = n.op != null ? (op ?? 1) * n.op : op;
-    const kids = n.kids.map((k) => node(k, o)).join("");
-    if (!n.tr) return kids;
-    const [dx, dy, s] = n.tr;
-    return `<g transform="translate(${dx || 0},${dy || 0}) scale(${s ?? 1})">${kids}</g>`;
-  }
-  const a = [];
-  a.push(`fill="${n.fill || "none"}"`);
-  if (n.fill && op != null && op !== 1) a.push(`fill-opacity="${op}"`);
-  if (n.stroke) {
-    a.push(`stroke="${n.stroke}"`, `stroke-width="${n.sw}"`);
-    if (op != null && op !== 1) a.push(`stroke-opacity="${op}"`);
-    if (n.t === "path" && !n.fill) a.push(`stroke-linecap="round"`);
-    if (n.join) a.push(`stroke-linejoin="${n.join}"`);
-  }
-  return `<path ${a.join(" ")} d="${pathDataOf(n)}"/>`;
-}
 
 const tmp = join(tmpdir(), "hm-wx-svg");
 mkdirSync(tmp, { recursive: true });
@@ -38,8 +18,8 @@ mkdirSync(OUT, { recursive: true });
 writeFileSync(join(OUT, "Contents.json"), JSON.stringify({ info: { author: "xcode", version: 1 } }, null, 2) + "\n");
 
 for (const [ic, name] of Object.entries(NAMES)) {
-  const body = WX_ICONS[ic].map((n) => node(n, null)).join("");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">${body}</svg>`;
+  // Canlı renkler (kenarsız, beyaz bulut): widget zemini hep renkli gökyüzü
+  const svg = wxSvgVivid(ic).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" ').replace(/ class="[^"]*"/g, "");
   const svgPath = join(tmp, name + ".svg");
   writeFileSync(svgPath, svg);
   const dir = join(OUT, name + ".imageset");

@@ -95,11 +95,7 @@ private struct HomeView: View {
             default: SmallView(c: c)
             }
         }
-        .containerBackground(for: .widget) {
-            // iOS'un cam efekti zemini açıyor (25 Ara ölçümü: üstte #1E6F8C yerine ~#3F859D); üstte daha çok koyulaştırılır
-            HmSky.gradient(c.look.sky)
-                .overlay(LinearGradient(colors: [.black.opacity(0.20), .black.opacity(0.08)], startPoint: .top, endPoint: .bottom))
-        }
+        .containerBackground(for: .widget) { HmBackdrop(kind: kind, sky: HmSky.of(c.look.sky)) }
     }
 }
 
@@ -132,7 +128,7 @@ struct HmSmallWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: HmKind.small, provider: HmProvider()) { HomeView(kind: HmKind.small, entry: $0) }
             .configurationDisplayName("Küçük")
-            .description("Şimdiki saat: 5 modelin ortancası ve uyumu")
+            .description("Şimdiki hava: 5 modelin ortancası")
             .supportedFamilies([.systemSmall])
             .contentMarginsDisabled()
     }
@@ -142,7 +138,7 @@ struct HmMixWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: HmKind.mix, provider: HmProvider()) { HomeView(kind: HmKind.mix, entry: $0) }
             .configurationDisplayName("Günler ve saatler")
-            .description("Şimdi, 4 gün ve sonraki 15 saat")
+            .description("Şimdi, 4 gün ve sonraki saatler, yağış miktarlarıyla")
             .supportedFamilies([.systemMedium])
             .contentMarginsDisabled()
     }

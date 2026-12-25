@@ -354,8 +354,10 @@ struct HmLook {
 
     static func look(ic: String, wet: Bool, hour h: Int, sun: HmSun) -> HmLook {
         if ic.isEmpty { return HmLook(icon: "wx_cloud", sky: "nodata") }
+        // Gece yağışlı, kapalı ve sisli gökyüzü de kararır (src/icons.jsx condView, "-n")
+        let nt = sun.phase(h) == "night" ? "_n" : ""
         if wet {
-            return HmLook(icon: wetIcons[ic] ?? "wx_rain", sky: ic.hasPrefix("snow") ? "snow" : "rain")
+            return HmLook(icon: wetIcons[ic] ?? "wx_rain", sky: (ic.hasPrefix("snow") ? "snow" : "rain") + nt)
         }
         let base = ic.hasSuffix("N") ? String(ic.dropLast()) : ic
         let ph = sun.phase(h)
@@ -364,9 +366,9 @@ struct HmLook {
             return HmLook(icon: base == "gale" ? "wx_gale" : "wx_windy", sky: ph + "_cloud")
         }
         // Sis / pus: zemin kapalı gökyüzü
-        if base == "fog" { return HmLook(icon: "wx_fog", sky: "overcast") }
-        if base == "hazeC" { return HmLook(icon: "wx_haze_cloud", sky: "overcast") }
-        if base == "haze" { return HmLook(icon: sun.isDay(h) ? "wx_haze" : "wx_haze_night", sky: "overcast") }
+        if base == "fog" { return HmLook(icon: "wx_fog", sky: "fog" + nt) }
+        if base == "hazeC" { return HmLook(icon: "wx_haze_cloud", sky: "fog" + nt) }
+        if base == "haze" { return HmLook(icon: sun.isDay(h) ? "wx_haze" : "wx_haze_night", sky: "fog" + nt) }
         let k: Int
         switch base {
         case "clear": k = 0
@@ -380,7 +382,7 @@ struct HmLook {
             : k == 1 ? (night ? "wx_moon_few" : "wx_sun_few")
             : k == 2 ? (night ? "wx_moon_cloud" : "wx_sun_cloud")
             : k == 3 ? "wx_cloud" : "wx_overcast"
-        let sky = k == 4 ? "overcast" : k <= 1 ? ph + "_clear" : ph + "_cloud"
+        let sky = k == 4 ? "overcast" + nt : k <= 1 ? ph + "_clear" : ph + "_cloud"
         return HmLook(icon: icon, sky: sky)
     }
 

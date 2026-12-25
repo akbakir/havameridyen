@@ -1,10 +1,10 @@
-// havameridyen iOS widget görünümleri (v1.1). Renkler ve ölçüler Android düzenlerinden
-// (android/app/src/main/res/layout/hm_widget_*.xml, values/hm_widget.xml); gökyüzü zeminleri src/icons.jsx SKY.
+// havameridyen iOS widget görünümleri (v1.1). Tasarım 25 Ara 2026 ("A · Canlı gökyüzü", Ali Kemal ile): doygun mavi
+// gökyüzü, kenarsız beyaz bulutlar, tahminler koyu bantta, 2 birimlik uyum çubuğu. Renkler src/icons.jsx SKY ile aynı.
 
 import SwiftUI
 import WidgetKit
 
-// MARK: - Renkler
+// MARK: - Renkler (25 Ara 2026: canlı mavi-beyaz tasarım; gri ve kum rengi yok)
 
 extension Color {
     init(hex: UInt32, alpha: Double = 1) {
@@ -15,47 +15,120 @@ extension Color {
 
 enum HmColor {
     static let text = Color.white
-    static let soft = Color.white.opacity(0.95)
-    static let faint = Color.white.opacity(0.85)
-    static let line = Color.white.opacity(0.30)
-    static let rain = Color(hex: 0xE0EEFF)
-    static let max = Color(hex: 0xFF8A75) // en yüksek (kırmızı)
-    static let min = Color(hex: 0x8CC4FF) // en düşük (mavi)
-    static let halo = Color.black.opacity(0.85)
-    static let bed = Color.black.opacity(0.45) // uyum çubuğunun koyu yatağı
+    static let hour = Color(hex: 0xCFE6FF)
+    static let rain = Color(hex: 0x9ED8FF)
+    static let min = Color(hex: 0xB5DCFF) // en düşük; en yüksek beyaz
 
-    // Uyum renkleri: uygulamadaki Sayfa 1 çubuğu (views/P1.jsx AG_COL)
+    // Uyum: hemfikir beyaz, kısmen sarı, ayrışıyor turuncu
     static func level(_ l: String) -> Color? {
         switch l {
-        case "ok": return Color(hex: 0xDDE0DB)
-        case "partial": return Color(hex: 0xF0C98A)
-        case "split": return Color(hex: 0xD98E2B)
+        case "ok": return .white
+        case "partial": return Color(hex: 0xFFC44D)
+        case "split": return Color(hex: 0xFF7A45)
         default: return nil
         }
     }
 }
 
-// src/icons.jsx SKY (scripts/gen_widget_res.py ile aynı): üstten alta renkler
-enum HmSky {
-    static let colors: [String: [UInt32]] = [
-        "day_clear": [0x1E6F8C, 0x4E9DB0, 0xE3C58E],
-        "day_cloud": [0x4F6A75, 0x7C939A, 0xBDB8A2],
-        "dawn_clear": [0x34466E, 0xA67B69, 0xD4B282],
-        "dawn_cloud": [0x3B4760, 0x86736E, 0xBAA28B],
-        "dusk_clear": [0x2C3560, 0x966A68, 0xCC9D75],
-        "dusk_cloud": [0x343B55, 0x75656A, 0xA68F82],
-        "night_clear": [0x0E1A24, 0x1B3040, 0x34495A],
-        "night_cloud": [0x171D22, 0x2B343B, 0x454E55],
-        "rain": [0x2F3F4C, 0x4E6170, 0x7F919B],
-        "nodata": [0x3A423E, 0x4A524E, 0x59625D],
-        "snow": [0x4D6070, 0x8395A5, 0xC3CFD8],
-        "overcast": [0x3E4A50, 0x5E6B71, 0x8E989B],
+/// Gökyüzü: üstten alta renkler, ikonun arkasındaki ışıma ve tahmin bandının koyusu. Uygulamadaki src/icons.jsx SKY ile aynı.
+struct HmSky {
+    let colors: [UInt32]
+    let glow: UInt32?
+    let band: UInt32
+
+    static let table: [String: HmSky] = [
+        "day_clear": HmSky(colors: [0x0A5CB8, 0x2A8FE0], glow: 0x78D7FF, band: 0x042654),
+        "day_cloud": HmSky(colors: [0x1D60AE, 0x3A80C6], glow: 0x96CDFF, band: 0x051E40),
+        "dawn_clear": HmSky(colors: [0x2A7BD0, 0x4F8BD2, 0x8088CC], glow: 0xFFB0E2, band: 0x181A5C),
+        "dawn_cloud": HmSky(colors: [0x2A6FBE, 0x4A7FC4, 0x747FC0], glow: 0xFFB0E2, band: 0x181A5C),
+        "dusk_clear": HmSky(colors: [0x2F62BD, 0x5B78C8, 0x9480C4], glow: 0xFF9ED6, band: 0x181A5C),
+        "dusk_cloud": HmSky(colors: [0x2C58A8, 0x5068B4, 0x7C72B4], glow: 0xFF9ED6, band: 0x181A5C),
+        "night_clear": HmSky(colors: [0x050F33, 0x1C46A0], glow: 0x7896FF, band: 0x020822),
+        "night_cloud": HmSky(colors: [0x0A1740, 0x274F9E], glow: nil, band: 0x020822),
+        "rain": HmSky(colors: [0x0D3F86, 0x2F7CC8], glow: nil, band: 0x042654),
+        "rain_n": HmSky(colors: [0x071A3F, 0x16407A], glow: nil, band: 0x020822),
+        "snow": HmSky(colors: [0x2459AE, 0x3F7CCC], glow: 0xBEE1FF, band: 0x062254),
+        "snow_n": HmSky(colors: [0x0E2356, 0x2A4F96], glow: 0x6E8CDC, band: 0x020822),
+        "overcast": HmSky(colors: [0x1F5590, 0x3F7FBC], glow: nil, band: 0x051E40),
+        "overcast_n": HmSky(colors: [0x0D2242, 0x23477A], glow: nil, band: 0x020822),
+        "fog": HmSky(colors: [0x1F6388, 0x3B84A6], glow: 0xAAE6FA, band: 0x04283C),
+        "fog_n": HmSky(colors: [0x0B2C40, 0x1C5670], glow: 0x4E8CA6, band: 0x021420),
+        "nodata": HmSky(colors: [0x24507F, 0x3F74A8], glow: nil, band: 0x051E40),
     ]
 
-    static func gradient(_ key: String) -> LinearGradient {
-        let c = (colors[key] ?? colors["nodata"]!).map { Color(hex: $0) }
-        return LinearGradient(colors: c, startPoint: .top, endPoint: .bottom)
+    static func of(_ key: String) -> HmSky { table[key] ?? table["nodata"]! }
+}
+
+/// Zemin: gökyüzü, ışıma ve tahmin bantları (ölçüler tasarım birimiyle; HmGeo). iOS'un cam efekti zemini açtığı için
+/// üstte biraz koyulaştırılır (25 Ara ölçümü).
+struct HmBackdrop: View {
+    let kind: String
+    let sky: HmSky
+
+    private struct Band {
+        let x: CGFloat, y: CGFloat, h: CGFloat, a: Double
     }
+
+    private var design: CGSize {
+        switch kind {
+        case HmKind.small: return CGSize(width: HmGeo.small, height: HmGeo.small)
+        case HmKind.large: return CGSize(width: HmGeo.wide, height: HmGeo.tall)
+        default: return CGSize(width: HmGeo.wide, height: HmGeo.small)
+        }
+    }
+
+    private var bands: [Band] {
+        switch kind {
+        case HmKind.small: return []
+        case HmKind.mix:
+            return [Band(x: HmGeo.mixLeft, y: 0, h: HmGeo.mixDays, a: 0.52),
+                    Band(x: HmGeo.mixLeft, y: HmGeo.mixDays, h: HmGeo.small - HmGeo.mixDays, a: 0.76)]
+        case HmKind.large: return [Band(x: 0, y: HmGeo.largeTop, h: HmGeo.tall - HmGeo.largeTop, a: 0.60)]
+        default: return [Band(x: 0, y: HmGeo.header, h: HmGeo.small - HmGeo.header, a: 0.60)]
+        }
+    }
+
+    // Işımanın merkezi ve yarıçapı (ikonun arkası)
+    private var glow: (x: CGFloat, y: CGFloat, r: CGFloat) {
+        switch kind {
+        case HmKind.small: return (46, 72, 92)
+        case HmKind.mix: return (46, 66, 95)
+        case HmKind.large: return (296, 66, 135)
+        default: return (312, 32, 108)
+        }
+    }
+
+    var body: some View {
+        GeometryReader { g in
+            let sx = g.size.width / design.width
+            let sy = g.size.height / design.height
+            ZStack(alignment: .topLeading) {
+                LinearGradient(colors: sky.colors.map { Color(hex: $0) }, startPoint: .top, endPoint: .bottom)
+                LinearGradient(colors: [.black.opacity(0.14), .black.opacity(0.04)], startPoint: .top, endPoint: .bottom)
+                if let c = sky.glow {
+                    RadialGradient(colors: [Color(hex: c, alpha: 0.75), Color(hex: c, alpha: 0)],
+                                   center: UnitPoint(x: glow.x / design.width, y: glow.y / design.height),
+                                   startRadius: 0, endRadius: glow.r * sy)
+                }
+                ForEach(Array(bands.enumerated()), id: \.offset) { _, b in
+                    Color(hex: sky.band, alpha: b.a)
+                        .frame(width: g.size.width - b.x * sx, height: b.h * sy)
+                        .offset(x: b.x * sx, y: b.y * sy)
+                }
+            }
+        }
+    }
+}
+
+/// Tasarım ölçüleri (iPhone 11: küçük 169 × 169, orta 360 × 169, büyük 360 × 379)
+enum HmGeo {
+    static let small: CGFloat = 169
+    static let wide: CGFloat = 360
+    static let tall: CGFloat = 379
+    static let header: CGFloat = 62 // Günler, Sonraki saatler: üst gökyüzü şeridi
+    static let mixLeft: CGFloat = 94 // Günler ve saatler: soldaki gökyüzü sütunu
+    static let mixDays: CGFloat = 87
+    static let largeTop: CGFloat = 122
 }
 
 // MARK: - Ortak parçalar
@@ -80,6 +153,15 @@ struct HmCtx {
     var time: String { snap.now.map { HmFmt.hhmm($0.t) } ?? "" }
     var level: String { snap.now?.level ?? "na" }
 
+    var minMax: String {
+        guard snap.now != nil, let t = snap.today else { return "" }
+        return HmFmt.deg(t.min) + " / " + HmFmt.deg(t.max)
+    }
+
+    var rainToday: String { snap.now != nil && snap.today?.wet == true ? HmFmt.mm(snap.today?.mm) : "" }
+    var condTime: String { [cond, time].filter { !$0.isEmpty }.joined(separator: " · ") }
+    var condMinMaxTime: String { [cond, minMax, time].filter { !$0.isEmpty }.joined(separator: " · ") }
+
     func dayIcon(_ d: HmDay) -> String {
         d.ic.isEmpty ? "wx_cloud" : HmLook.look(ic: d.ic, wet: d.wet, hour: 12, sun: sun).icon
     }
@@ -102,122 +184,68 @@ struct WxIcon: View {
     }
 }
 
-/// Önce en düşük (mavi), sonra en yüksek (kırmızı); arkalarında koyu hale
+extension Text {
+    func hm(_ size: CGFloat, _ color: Color = HmColor.text, weight: Font.Weight = .semibold) -> some View {
+        self.font(.system(size: size, weight: weight)).foregroundColor(color).lineLimit(1)
+    }
+}
+
+/// Önce en düşük (açık mavi), sonra en yüksek (beyaz)
 struct MinMax: View {
     let min: Double?
     let max: Double?
     let size: CGFloat
-    var sep = " / "
     var body: some View {
-        (Text(HmFmt.deg(min)).foregroundColor(HmColor.min) + Text(sep).foregroundColor(HmColor.soft)
-            + Text(HmFmt.deg(max)).foregroundColor(HmColor.max))
+        (Text(HmFmt.deg(min)).foregroundColor(HmColor.min) + Text(" ") + Text(HmFmt.deg(max)).foregroundColor(.white))
             .font(.system(size: size, weight: .bold))
-            .shadow(color: HmColor.halo, radius: 2)
             .lineLimit(1)
+            .minimumScaleFactor(0.65)
     }
 }
 
-/// Uyum: koyu yatağın içinde renkli çubuk (uyum yoksa boşluk)
+/// Uyum çubuğu: 2 birim ince çizgi (uyum yoksa boşluk)
 struct AgreeBar: View {
     let level: String
+    let k: CGFloat
     var width: CGFloat = 26
     var body: some View {
-        if let c = HmColor.level(level) {
-            Capsule().fill(HmColor.bed).frame(width: width, height: 6)
-                .overlay(Capsule().fill(c).frame(width: width - 4, height: 2))
-        } else {
-            Color.clear.frame(width: width, height: 6)
-        }
+        Capsule().fill(HmColor.level(level) ?? .clear).frame(width: width * k, height: 2 * k)
     }
 }
 
-extension Text {
-    func hm(_ size: CGFloat, _ color: Color = HmColor.text, weight: Font.Weight = .medium) -> some View {
-        // Android gibi dolgun yazı; ince koyu gölge açık (kum rengi) zeminde okunurluğu korur
-        self.font(.system(size: size, weight: weight)).foregroundColor(color).lineLimit(1)
-            .shadow(color: .black.opacity(0.35), radius: 1, y: 0.5)
-    }
-}
-
-/// Yükseklik dar gelirse (küçük ekranlı iPhone) bütün ölçüler orantılı küçülür
-struct Fit<Content: View>: View {
-    let design: CGFloat
+/// Ölçek: tasarım boyuna göre k; yükseklik ve genişliğin dar olanı belirler
+struct Scaled<Content: View>: View {
+    let width: CGFloat
+    let height: CGFloat
     @ViewBuilder let content: (CGFloat) -> Content
     var body: some View {
         GeometryReader { g in
-            content(Swift.min(1, g.size.height / design))
-                .frame(width: g.size.width, height: g.size.height, alignment: .center)
+            content(Swift.min(g.size.width / width, g.size.height / height))
+                .frame(width: g.size.width, height: g.size.height)
         }
     }
 }
 
-// MARK: - Küçük
-
-struct SmallView: View {
-    let c: HmCtx
-    var body: some View {
-        Fit(design: 132) { k in
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text(c.snap.place).hm(14 * k, weight: .bold)
-                    Spacer(minLength: 4)
-                    Text(c.time).hm(11 * k, HmColor.faint)
-                }
-                HStack(spacing: 4 * k) {
-                    WxIcon(name: c.look.icon, size: 38 * k)
-                    Text(c.temp).hm(34 * k, weight: .semibold).minimumScaleFactor(0.7)
-                }
-                .padding(.top, 4 * k)
-                Text(c.cond).hm(13 * k, HmColor.soft).minimumScaleFactor(0.8).padding(.top, 2 * k)
-                let rain = c.snap.today?.wet == true ? HmFmt.mm(c.snap.today?.mm, prefix: "bugün ") : ""
-                Text(rain.isEmpty ? " " : rain).hm(11.5 * k, HmColor.rain, weight: .semibold).padding(.top, 1 * k)
-                Spacer(minLength: 0)
-                HStack(spacing: 4 * k) {
-                    if c.snap.now != nil { MinMax(min: c.snap.today?.min, max: c.snap.today?.max, size: 14 * k) }
-                    Spacer(minLength: 2)
-                    if let col = HmColor.level(c.level) {
-                        Circle().fill(col).frame(width: 6 * k, height: 6 * k)
-                        Text(HmFmt.levelText(c.level)).hm(11 * k, HmColor.soft)
-                    }
-                }
-            }
-        }
-        .padding(12)
-    }
-}
-
-// MARK: - Orta: şimdiki durum sütunu (Sonraki saatler / Günler)
-
-struct NowColumn: View {
-    let c: HmCtx
+struct HmEmpty: View {
     let k: CGFloat
-    var minmax = false // Günler'de "Bugün" sütunu zaten gösteriyor
     var body: some View {
-        VStack(alignment: .leading, spacing: 2 * k) {
-            Text(c.snap.place).hm(14.5 * k, weight: .bold)
-            HStack(spacing: 3 * k) {
-                WxIcon(name: c.look.icon, size: 30 * k)
-                Text(c.temp).hm(29 * k, weight: .semibold).minimumScaleFactor(0.7)
-            }
-            Text(c.cond).hm(12.5 * k, HmColor.soft).minimumScaleFactor(0.75)
-            if minmax, c.snap.now != nil { MinMax(min: c.snap.today?.min, max: c.snap.today?.max, size: 13 * k) }
-            Text(c.time).hm(11 * k, HmColor.faint)
-        }
-        .frame(width: (minmax ? 90 : 84) * k, alignment: .leading)
+        Text("Uygulamayı açınca tahmin gelir").hm(12 * k).frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
-// Sütun sırası Android'deki gibi: ad / saat, ikon, yağış, sıcaklık (ve günlerde uyum çubuğu)
 struct SlotCell: View {
     let s: HmSnapshot.HmSlotView
     let k: CGFloat
-    var tight = false // Günler ve saatler: iki sıra sığsın
+    let icon: CGFloat
+    let temp: CGFloat
+    var hour: CGFloat = 12
+    var hourColor = HmColor.text
     var body: some View {
-        VStack(spacing: (tight ? 0.5 : 2) * k) {
-            Text(String(format: "%02d", s.hour)).hm((tight ? 10 : 12.5) * k, weight: .semibold)
-            WxIcon(name: s.icon, size: (tight ? 19 : 30) * k)
-            Text(s.wet ? HmFmt.mm(s.mm) : " ").hm((tight ? 8.5 : 10) * k, HmColor.rain, weight: .semibold).minimumScaleFactor(0.7)
-            Text(HmFmt.deg(s.temp)).hm((tight ? 11.5 : 15) * k, weight: .bold)
+        VStack(spacing: 0) {
+            Text(String(format: "%02d", s.hour)).hm(hour * k, hourColor, weight: .bold)
+            WxIcon(name: s.icon, size: icon * k)
+            Text(HmFmt.deg(s.temp)).hm(temp * k, weight: .bold)
+            Text(s.wet ? HmFmt.mm(s.mm) : " ").hm(10 * k, HmColor.rain).minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity)
     }
@@ -227,97 +255,176 @@ struct DayCell: View {
     let c: HmCtx
     let d: HmDay
     let k: CGFloat
-    var tight = false
+    let icon: CGFloat
+    let temp: CGFloat
+    var gap: CGFloat = 2
     var body: some View {
-        VStack(spacing: (tight ? 0.5 : 2) * k) {
-            Text(c.dayName(d)).hm((tight ? 10.5 : 13) * k, weight: .semibold)
-            WxIcon(name: c.dayIcon(d), size: (tight ? 20 : 30) * k)
-            Text(d.wet ? HmFmt.mm(d.mm) : " ").hm((tight ? 8.5 : 10.5) * k, HmColor.rain, weight: .semibold).minimumScaleFactor(0.7)
-            MinMax(min: d.min, max: d.max, size: (tight ? 11 : 14) * k, sep: " ").minimumScaleFactor(0.7)
-            AgreeBar(level: d.level, width: (tight ? 24 : 32) * k)
+        VStack(spacing: 0) {
+            Text(c.dayName(d)).hm(12 * k, weight: .bold)
+            WxIcon(name: c.dayIcon(d), size: icon * k)
+            MinMax(min: d.min, max: d.max, size: temp * k)
+            Text(d.wet ? HmFmt.mm(d.mm) : " ").hm(10 * k, HmColor.rain).minimumScaleFactor(0.7)
+            AgreeBar(level: d.level, k: k).padding(.top, gap * k)
         }
         .frame(maxWidth: .infinity)
     }
 }
 
-struct HmEmpty: View {
+struct SlotRow: View {
+    let slots: ArraySlice<HmSnapshot.HmSlotView>
     let k: CGFloat
+    let icon: CGFloat
+    let temp: CGFloat
+    var hour: CGFloat = 12
+    var hourColor = HmColor.text
     var body: some View {
-        Text("Uygulamayı açınca tahmin gelir").hm(11 * k, HmColor.faint).frame(maxWidth: .infinity)
+        HStack(alignment: .top, spacing: 0) {
+            ForEach(Array(slots.enumerated()), id: \.offset) { _, s in
+                SlotCell(s: s, k: k, icon: icon, temp: temp, hour: hour, hourColor: hourColor)
+            }
+        }
     }
 }
 
-struct MediumHoursView: View {
+// MARK: - Küçük
+
+struct SmallView: View {
     let c: HmCtx
     var body: some View {
-        Fit(design: 128) { k in
-            HStack(spacing: 5 * k) {
-                NowColumn(c: c, k: k, minmax: true)
-                Rectangle().fill(HmColor.line).frame(width: 1)
-                if c.snap.slots.isEmpty { HmEmpty(k: k) }
-                HStack(spacing: 0) { ForEach(Array(c.snap.slots.prefix(5).enumerated()), id: \.offset) { SlotCell(s: $0.element, k: k) } }
+        Scaled(width: HmGeo.small, height: HmGeo.small) { k in
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(alignment: .firstTextBaseline, spacing: 4 * k) {
+                    Text(c.snap.place).hm(15 * k, weight: .bold)
+                    Spacer(minLength: 0)
+                    Text(c.time).hm(13 * k).layoutPriority(1)
+                }
+                HStack(spacing: 0) {
+                    WxIcon(name: c.look.icon, size: 74 * k).padding(.leading, -5 * k)
+                    Spacer(minLength: 0)
+                    Text(c.temp).hm(46 * k).minimumScaleFactor(0.6)
+                }
+                .padding(.top, 2 * k)
+                Spacer(minLength: 0)
+                Text(c.cond).hm(15 * k, weight: .bold).minimumScaleFactor(0.7)
+                HStack(alignment: .firstTextBaseline, spacing: 4 * k) {
+                    Text(c.minMax).hm(14 * k, weight: .bold)
+                    Spacer(minLength: 0)
+                    Text(c.rainToday).hm(12 * k)
+                }
+                .padding(.top, 2 * k)
             }
+            .padding(13 * k)
         }
-        .padding(.leading, 13).padding(.trailing, 8).padding(.vertical, 10)
+    }
+}
+
+// MARK: - Orta: üst şerit (Günler, Sonraki saatler)
+
+struct HeaderRow: View {
+    let c: HmCtx
+    let k: CGFloat
+    let sub: String
+    var body: some View {
+        HStack(spacing: 8 * k) {
+            Text(c.temp).hm(42 * k).fixedSize()
+            VStack(alignment: .leading, spacing: 1 * k) {
+                Text(c.snap.place).hm(15 * k, weight: .bold)
+                Text(sub).hm(12.5 * k).minimumScaleFactor(0.7)
+            }
+            Spacer(minLength: 0)
+            WxIcon(name: c.look.icon, size: 60 * k)
+        }
+        .padding(.horizontal, 14 * k)
     }
 }
 
 struct MediumDaysView: View {
     let c: HmCtx
     var body: some View {
-        Fit(design: 128) { k in
-            HStack(spacing: 5 * k) {
-                NowColumn(c: c, k: k)
-                Rectangle().fill(HmColor.line).frame(width: 1)
-                if c.snap.days.isEmpty { HmEmpty(k: k) }
-                HStack(spacing: 0) { ForEach(Array(c.snap.days.prefix(4).enumerated()), id: \.offset) { DayCell(c: c, d: $0.element, k: k) } }
+        GeometryReader { g in
+            let k = Swift.min(g.size.width / HmGeo.wide, g.size.height / HmGeo.small)
+            let top = g.size.height * HmGeo.header / HmGeo.small
+            VStack(spacing: 0) {
+                HeaderRow(c: c, k: k, sub: c.condTime).frame(height: top)
+                Group {
+                    if c.snap.days.isEmpty {
+                        HmEmpty(k: k)
+                    } else {
+                        HStack(alignment: .top, spacing: 0) {
+                            ForEach(Array(c.snap.days.prefix(4).enumerated()), id: \.offset) { _, d in
+                                DayCell(c: c, d: d, k: k, icon: 40, temp: 15, gap: 3)
+                            }
+                        }
+                        .padding(.horizontal, 8 * k)
+                    }
+                }
+                .frame(height: g.size.height - top)
             }
         }
-        .padding(.leading, 13).padding(.trailing, 8).padding(.vertical, 10)
     }
 }
 
-// MARK: - Orta: Günler ve saatler (Android 4×2 Birleşik)
-
-struct HeaderRow: View {
+struct MediumHoursView: View {
     let c: HmCtx
-    let k: CGFloat
-    var icon: CGFloat = 26
-    var temp: CGFloat = 24
     var body: some View {
-        HStack(spacing: 5 * k) {
-            WxIcon(name: c.look.icon, size: icon * k)
-            Text(c.temp).hm(temp * k, weight: .semibold)
-            Text(c.cond).hm(12.5 * k, HmColor.soft).minimumScaleFactor(0.8)
-            Spacer(minLength: 4)
-            VStack(alignment: .trailing, spacing: 1) {
-                Text(c.snap.place).hm(14 * k, weight: .bold)
-                Text(c.time).hm(10 * k, HmColor.faint)
+        GeometryReader { g in
+            let k = Swift.min(g.size.width / HmGeo.wide, g.size.height / HmGeo.small)
+            let top = g.size.height * HmGeo.header / HmGeo.small
+            VStack(spacing: 0) {
+                HeaderRow(c: c, k: k, sub: c.condMinMaxTime).frame(height: top)
+                Group {
+                    if c.snap.slots.isEmpty {
+                        HmEmpty(k: k)
+                    } else {
+                        SlotRow(slots: c.snap.slots.prefix(5), k: k, icon: 42, temp: 17, hour: 13).padding(.horizontal, 8 * k)
+                    }
+                }
+                .frame(height: g.size.height - top)
             }
         }
     }
 }
+
+// MARK: - Orta: Günler ve saatler (solda gökyüzü, sağda günler ve saatler)
 
 struct MediumMixView: View {
     let c: HmCtx
     var body: some View {
-        Fit(design: 156) { k in
-            VStack(spacing: 3 * k) {
-                HeaderRow(c: c, k: k)
-                if c.snap.now == nil {
-                    Spacer(); HmEmpty(k: k); Spacer()
-                } else {
-                    HStack(spacing: 0) {
-                        ForEach(Array(c.snap.days.prefix(4).enumerated()), id: \.offset) { DayCell(c: c, d: $0.element, k: k, tight: true) }
-                    }
-                    Rectangle().fill(HmColor.line).frame(height: 1)
-                    HStack(spacing: 0) {
-                        ForEach(Array(c.snap.slots.prefix(5).enumerated()), id: \.offset) { SlotCell(s: $0.element, k: k, tight: true) }
+        GeometryReader { g in
+            let k = Swift.min(g.size.width / HmGeo.wide, g.size.height / HmGeo.small)
+            let left = g.size.width * HmGeo.mixLeft / HmGeo.wide
+            let days = g.size.height * HmGeo.mixDays / HmGeo.small
+            HStack(spacing: 0) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(c.snap.place).hm(15 * k, weight: .bold).minimumScaleFactor(0.7)
+                    WxIcon(name: c.look.icon, size: 54 * k).padding(.leading, -4 * k)
+                    Text(c.temp).hm(37 * k).minimumScaleFactor(0.7)
+                    Spacer(minLength: 0)
+                    Text(c.cond).font(.system(size: 12 * k, weight: .bold)).foregroundColor(.white)
+                        .lineLimit(2).minimumScaleFactor(0.75).fixedSize(horizontal: false, vertical: true)
+                    Text(c.time).hm(11 * k)
+                }
+                .padding(.leading, 13 * k).padding(.trailing, 3 * k).padding(.vertical, 10 * k)
+                .frame(width: left, height: g.size.height, alignment: .leading)
+                VStack(spacing: 0) {
+                    if c.snap.now == nil {
+                        HmEmpty(k: k * 0.9)
+                    } else {
+                        HStack(alignment: .top, spacing: 0) {
+                            ForEach(Array(c.snap.days.prefix(4).enumerated()), id: \.offset) { _, d in
+                                DayCell(c: c, d: d, k: k, icon: 28, temp: 14)
+                            }
+                        }
+                        .padding(.top, 5 * k)
+                        .frame(height: days, alignment: .top)
+                        SlotRow(slots: c.snap.slots.prefix(5), k: k, icon: 26, temp: 15, hourColor: HmColor.hour)
+                            .padding(.top, 7 * k)
+                            .frame(height: g.size.height - days, alignment: .top)
                     }
                 }
+                .padding(.leading, 5 * k).padding(.trailing, 10 * k)
             }
         }
-        .padding(.horizontal, 12).padding(.vertical, 10)
     }
 }
 
@@ -326,46 +433,47 @@ struct MediumMixView: View {
 struct LargeView: View {
     let c: HmCtx
     var body: some View {
-        Fit(design: 356) { k in
-            VStack(alignment: .leading, spacing: 8 * k) {
-                HStack(alignment: .top) {
+        GeometryReader { g in
+            let k = Swift.min(g.size.width / HmGeo.wide, g.size.height / HmGeo.tall)
+            let top = g.size.height * HmGeo.largeTop / HmGeo.tall
+            VStack(spacing: 0) {
+                HStack(spacing: 0) {
                     VStack(alignment: .leading, spacing: 2 * k) {
-                        Text(c.snap.place).hm(17 * k, weight: .bold)
-                        Text(c.time.isEmpty ? " " : "\(c.time) · 5 modelin ortancası").hm(11 * k, HmColor.faint)
-                    }
-                    Spacer()
-                    if let col = HmColor.level(c.level) {
-                        HStack(spacing: 4) {
-                            Circle().fill(col).frame(width: 7 * k, height: 7 * k)
-                            Text(HmFmt.levelText(c.level)).hm(12 * k, HmColor.soft)
+                        HStack(alignment: .firstTextBaseline, spacing: 6 * k) {
+                            Text(c.snap.place).hm(17 * k, weight: .bold)
+                            Text(c.time).hm(13 * k)
+                        }
+                        HStack(spacing: 12 * k) {
+                            Text(c.temp).hm(58 * k).fixedSize()
+                            VStack(alignment: .leading, spacing: 2 * k) {
+                                Text(c.cond).font(.system(size: 16 * k, weight: .bold)).foregroundColor(.white)
+                                    .lineLimit(2).minimumScaleFactor(0.7)
+                                Text(c.minMax).hm(14 * k, weight: .bold)
+                                if !c.rainToday.isEmpty { Text("bugün " + c.rainToday).hm(12 * k) }
+                            }
                         }
                     }
-                }
-                HStack(spacing: 10 * k) {
-                    WxIcon(name: c.look.icon, size: 52 * k)
-                    Text(c.temp).hm(46 * k, weight: .semibold)
-                    VStack(alignment: .leading, spacing: 3 * k) {
-                        Text(c.cond).hm(15 * k, HmColor.soft).minimumScaleFactor(0.8)
-                        if c.snap.now != nil { MinMax(min: c.snap.today?.min, max: c.snap.today?.max, size: 15 * k) }
-                        let rain = c.snap.today?.wet == true ? HmFmt.mm(c.snap.today?.mm, prefix: "bugün ") : ""
-                        if !rain.isEmpty { Text(rain).hm(12 * k, HmColor.rain, weight: .semibold) }
-                    }
-                }
-                if c.snap.now == nil {
-                    Spacer(); HmEmpty(k: k); Spacer()
-                } else {
-                    HStack(spacing: 0) {
-                        ForEach(Array(c.snap.slots.prefix(6).enumerated()), id: \.offset) { SlotCell(s: $0.element, k: k) }
-                    }
-                    Rectangle().fill(HmColor.line).frame(height: 1)
-                    VStack(spacing: 2 * k) {
-                        ForEach(Array(c.snap.days.prefix(5).enumerated()), id: \.offset) { DayRow(c: c, d: $0.element, k: k) }
-                    }
                     Spacer(minLength: 0)
+                    WxIcon(name: c.look.icon, size: 96 * k)
+                }
+                .padding(.leading, 18 * k).padding(.trailing, 14 * k)
+                .frame(height: top)
+                if c.snap.now == nil {
+                    HmEmpty(k: k)
+                } else {
+                    SlotRow(slots: c.snap.slots.prefix(6), k: k, icon: 34, temp: 15)
+                        .padding(.horizontal, 8 * k).padding(.top, 8 * k)
+                    Rectangle().fill(Color.white.opacity(0.28)).frame(height: 1)
+                        .padding(.horizontal, 16 * k).padding(.top, 5 * k)
+                    VStack(spacing: 0) {
+                        ForEach(Array(c.snap.days.prefix(5).enumerated()), id: \.offset) { _, d in
+                            DayRow(c: c, d: d, k: k).frame(maxHeight: .infinity)
+                        }
+                    }
+                    .padding(.horizontal, 18 * k).padding(.vertical, 5 * k)
                 }
             }
         }
-        .padding(14)
     }
 }
 
@@ -374,16 +482,14 @@ struct DayRow: View {
     let d: HmDay
     let k: CGFloat
     var body: some View {
-        HStack(spacing: 6 * k) {
-            Text(c.dayName(d)).hm(15 * k, weight: .semibold).frame(width: 52 * k, alignment: .leading)
-            WxIcon(name: c.dayIcon(d), size: 28 * k)
-            Text(d.wet ? HmFmt.mm(d.mm) : "").hm(12 * k, HmColor.rain, weight: .semibold).frame(width: 54 * k, alignment: .leading)
+        HStack(spacing: 0) {
+            Text(c.dayName(d)).hm(15 * k, weight: .bold).frame(width: 60 * k, alignment: .leading)
+            WxIcon(name: c.dayIcon(d), size: 31 * k)
+            Text(d.wet ? HmFmt.mm(d.mm) : "").hm(12 * k, HmColor.rain).padding(.leading, 12 * k)
             Spacer(minLength: 0)
-            Text(HmFmt.deg(d.min)).hm(16 * k, HmColor.min, weight: .bold).shadow(color: HmColor.halo, radius: 2)
-                .frame(width: 40 * k, alignment: .trailing)
-            AgreeBar(level: d.level, width: 30 * k)
-            Text(HmFmt.deg(d.max)).hm(16 * k, HmColor.max, weight: .bold).shadow(color: HmColor.halo, radius: 2)
-                .frame(width: 40 * k, alignment: .leading)
+            Text(HmFmt.deg(d.min)).hm(15 * k, HmColor.min, weight: .bold).frame(width: 38 * k, alignment: .trailing)
+            AgreeBar(level: d.level, k: k, width: 34).padding(.horizontal, 9 * k)
+            Text(HmFmt.deg(d.max)).hm(15 * k, weight: .bold).frame(width: 38 * k, alignment: .leading)
         }
     }
 }
