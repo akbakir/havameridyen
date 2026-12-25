@@ -182,7 +182,7 @@ struct SmallView: View {
                 }
             }
         }
-        .padding(14)
+        .padding(12)
     }
 }
 
@@ -195,15 +195,15 @@ struct NowColumn: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2 * k) {
             Text(c.snap.place).hm(14.5 * k, weight: .bold)
-            HStack(spacing: 4 * k) {
-                WxIcon(name: c.look.icon, size: 34 * k)
-                Text(c.temp).hm(32 * k, weight: .semibold).minimumScaleFactor(0.7)
+            HStack(spacing: 3 * k) {
+                WxIcon(name: c.look.icon, size: 30 * k)
+                Text(c.temp).hm(29 * k, weight: .semibold).minimumScaleFactor(0.7)
             }
             Text(c.cond).hm(12.5 * k, HmColor.soft).minimumScaleFactor(0.75)
             if minmax, c.snap.now != nil { MinMax(min: c.snap.today?.min, max: c.snap.today?.max, size: 13 * k) }
             Text(c.time).hm(11 * k, HmColor.faint)
         }
-        .frame(width: 98 * k, alignment: .leading)
+        .frame(width: (minmax ? 90 : 84) * k, alignment: .leading)
     }
 }
 
@@ -251,14 +251,14 @@ struct MediumHoursView: View {
     let c: HmCtx
     var body: some View {
         Fit(design: 128) { k in
-            HStack(spacing: 8 * k) {
+            HStack(spacing: 5 * k) {
                 NowColumn(c: c, k: k, minmax: true)
                 Rectangle().fill(HmColor.line).frame(width: 1)
                 if c.snap.slots.isEmpty { HmEmpty(k: k) }
                 HStack(spacing: 0) { ForEach(Array(c.snap.slots.prefix(5).enumerated()), id: \.offset) { SlotCell(s: $0.element, k: k) } }
             }
         }
-        .padding(.horizontal, 14).padding(.vertical, 12)
+        .padding(.leading, 13).padding(.trailing, 8).padding(.vertical, 10)
     }
 }
 
@@ -266,14 +266,14 @@ struct MediumDaysView: View {
     let c: HmCtx
     var body: some View {
         Fit(design: 128) { k in
-            HStack(spacing: 8 * k) {
+            HStack(spacing: 5 * k) {
                 NowColumn(c: c, k: k)
                 Rectangle().fill(HmColor.line).frame(width: 1)
                 if c.snap.days.isEmpty { HmEmpty(k: k) }
                 HStack(spacing: 0) { ForEach(Array(c.snap.days.prefix(4).enumerated()), id: \.offset) { DayCell(c: c, d: $0.element, k: k) } }
             }
         }
-        .padding(.horizontal, 14).padding(.vertical, 12)
+        .padding(.leading, 13).padding(.trailing, 8).padding(.vertical, 10)
     }
 }
 
@@ -365,7 +365,7 @@ struct LargeView: View {
                 }
             }
         }
-        .padding(16)
+        .padding(14)
     }
 }
 
