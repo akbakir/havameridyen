@@ -25,19 +25,19 @@ export function setSunPlace(lat, lon) {
 // wxSvg(ad) tam SVG metnini verir, bilinmeyen ad → Çok Bulutlu.
 // 25 Ara 2026: iOS widget'larıyla aynı canlı renkler (gri ve kum rengi yok); ışıma ikonun arkasında (solda)
 export const SKY = {
-  "day-clear": "radial-gradient(circle at 14% 34%,rgba(120,215,255,.62) 0%,rgba(120,215,255,0) 46%),linear-gradient(180deg,#0A5CB8,#2A8FE0)",
-  "day-cloud": "radial-gradient(circle at 14% 34%,rgba(150,205,255,.62) 0%,rgba(150,205,255,0) 46%),linear-gradient(180deg,#1D60AE,#3A80C6)",
-  "dawn-clear": "radial-gradient(circle at 14% 34%,rgba(255,176,226,.62) 0%,rgba(255,176,226,0) 46%),linear-gradient(180deg,#2A7BD0,#4F8BD2 55%,#8088CC)",
-  "dawn-cloud": "radial-gradient(circle at 14% 34%,rgba(255,176,226,.62) 0%,rgba(255,176,226,0) 46%),linear-gradient(180deg,#2A6FBE,#4A7FC4 55%,#747FC0)",
-  "dusk-clear": "radial-gradient(circle at 14% 34%,rgba(255,158,214,.62) 0%,rgba(255,158,214,0) 46%),linear-gradient(180deg,#2F62BD,#5B78C8 55%,#9480C4)",
-  "dusk-cloud": "radial-gradient(circle at 14% 34%,rgba(255,158,214,.62) 0%,rgba(255,158,214,0) 46%),linear-gradient(180deg,#2C58A8,#5068B4 55%,#7C72B4)",
-  "night-clear": "radial-gradient(circle at 14% 34%,rgba(120,150,255,.62) 0%,rgba(120,150,255,0) 46%),linear-gradient(180deg,#050F33,#1C46A0)",
+  "day-clear": "radial-gradient(circle at 14% 34%,rgba(120,215,255,.75) 0%,rgba(120,215,255,0) 46%),linear-gradient(180deg,#0A5CB8,#2A8FE0)",
+  "day-cloud": "radial-gradient(circle at 14% 34%,rgba(150,205,255,.75) 0%,rgba(150,205,255,0) 46%),linear-gradient(180deg,#1D60AE,#3A80C6)",
+  "dawn-clear": "radial-gradient(circle at 14% 34%,rgba(255,176,226,.75) 0%,rgba(255,176,226,0) 46%),linear-gradient(180deg,#2A7BD0,#4F8BD2 55%,#8088CC)",
+  "dawn-cloud": "radial-gradient(circle at 14% 34%,rgba(255,176,226,.75) 0%,rgba(255,176,226,0) 46%),linear-gradient(180deg,#2A6FBE,#4A7FC4 55%,#747FC0)",
+  "dusk-clear": "radial-gradient(circle at 14% 34%,rgba(255,158,214,.75) 0%,rgba(255,158,214,0) 46%),linear-gradient(180deg,#2F62BD,#5B78C8 55%,#9480C4)",
+  "dusk-cloud": "radial-gradient(circle at 14% 34%,rgba(255,158,214,.75) 0%,rgba(255,158,214,0) 46%),linear-gradient(180deg,#2C58A8,#5068B4 55%,#7C72B4)",
+  "night-clear": "radial-gradient(circle at 14% 34%,rgba(120,150,255,.75) 0%,rgba(120,150,255,0) 46%),linear-gradient(180deg,#050F33,#1C46A0)",
   "night-cloud": "linear-gradient(180deg,#0A1740,#274F9E)",
   "rain": "linear-gradient(180deg,#0D3F86,#2F7CC8)",
   "nodata": "linear-gradient(180deg,#24507F,#3F74A8)",
-  "snow": "radial-gradient(circle at 14% 34%,rgba(190,225,255,.62) 0%,rgba(190,225,255,0) 46%),linear-gradient(180deg,#2459AE,#3F7CCC)",
+  "snow": "radial-gradient(circle at 14% 34%,rgba(190,225,255,.75) 0%,rgba(190,225,255,0) 46%),linear-gradient(180deg,#2459AE,#3F7CCC)",
   "overcast": "linear-gradient(180deg,#1F5590,#3F7FBC)",
-  "fog": "radial-gradient(circle at 14% 34%,rgba(170,230,250,.62) 0%,rgba(170,230,250,0) 46%),linear-gradient(180deg,#1F6388,#3B84A6)",
+  "fog": "radial-gradient(circle at 14% 34%,rgba(170,230,250,.75) 0%,rgba(170,230,250,0) 46%),linear-gradient(180deg,#1F6388,#3B84A6)",
 };
 
 export const CLS_TXT = ["Açık", "Az Bulutlu", "Parçalı Bulutlu", "Çok Bulutlu", "Kapalı"];
