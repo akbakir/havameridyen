@@ -53,28 +53,28 @@ public final class HmWidgets {
     private static final long STALE_MS = 30L * 60L * 1000L; // 30 dk'dan yeni veri varsa yeniden çekilmez
     private static final int KEEP_HOURS = 96;
 
-    static final int KIND_K = 0, KIND_G1 = 1, KIND_G2 = 2, KIND_I = 3, KIND_GS = 4;
+    static final int KIND_K = 0, KIND_G1 = 1, KIND_G2 = 2, KIND_I = 3, KIND_GS = 4, KIND_B = 5;
     private static final int[] LAYOUT = {
         R.layout.hm_widget_kucuk, R.layout.hm_widget_saat, R.layout.hm_widget_gun, R.layout.hm_widget_ince,
-        R.layout.hm_widget_birlesik
+        R.layout.hm_widget_birlesik, R.layout.hm_widget_buyuk
     };
-    private static final Class<?>[] PROVIDER = {KucukWidget.class, SaatWidget.class, GunWidget.class, InceWidget.class, BirlesikWidget.class};
+    private static final Class<?>[] PROVIDER = {KucukWidget.class, SaatWidget.class, GunWidget.class, InceWidget.class, BirlesikWidget.class,
+        BuyukWidget.class};
 
-    private static final int[] H_T = {R.id.w_h0_t, R.id.w_h1_t, R.id.w_h2_t, R.id.w_h3_t, R.id.w_h4_t};
-    private static final int[] H_I = {R.id.w_h0_i, R.id.w_h1_i, R.id.w_h2_i, R.id.w_h3_i, R.id.w_h4_i};
-    private static final int[] H_V = {R.id.w_h0_v, R.id.w_h1_v, R.id.w_h2_v, R.id.w_h3_v, R.id.w_h4_v};
-    private static final int[] H_P = {R.id.w_h0_p, R.id.w_h1_p, R.id.w_h2_p, R.id.w_h3_p, R.id.w_h4_p};
-    private static final int[] D_N = {R.id.w_d0_n, R.id.w_d1_n, R.id.w_d2_n, R.id.w_d3_n};
-    private static final int[] D_I = {R.id.w_d0_i, R.id.w_d1_i, R.id.w_d2_i, R.id.w_d3_i};
-    private static final int[] D_MAX = {R.id.w_d0_max, R.id.w_d1_max, R.id.w_d2_max, R.id.w_d3_max};
-    private static final int[] D_MIN = {R.id.w_d0_min, R.id.w_d1_min, R.id.w_d2_min, R.id.w_d3_min};
-    private static final int[] D_BAR = {R.id.w_d0_bar, R.id.w_d1_bar, R.id.w_d2_bar, R.id.w_d3_bar};
-    private static final int[] D_BARC = {R.id.w_d0_barc, R.id.w_d1_barc, R.id.w_d2_barc, R.id.w_d3_barc};
-    private static final int[] D_P = {R.id.w_d0_p, R.id.w_d1_p, R.id.w_d2_p, R.id.w_d3_p};
+    private static final int[] H_T = {R.id.w_h0_t, R.id.w_h1_t, R.id.w_h2_t, R.id.w_h3_t, R.id.w_h4_t, R.id.w_h5_t};
+    private static final int[] H_I = {R.id.w_h0_i, R.id.w_h1_i, R.id.w_h2_i, R.id.w_h3_i, R.id.w_h4_i, R.id.w_h5_i};
+    private static final int[] H_V = {R.id.w_h0_v, R.id.w_h1_v, R.id.w_h2_v, R.id.w_h3_v, R.id.w_h4_v, R.id.w_h5_v};
+    private static final int[] H_P = {R.id.w_h0_p, R.id.w_h1_p, R.id.w_h2_p, R.id.w_h3_p, R.id.w_h4_p, R.id.w_h5_p};
+    private static final int[] D_N = {R.id.w_d0_n, R.id.w_d1_n, R.id.w_d2_n, R.id.w_d3_n, R.id.w_d4_n};
+    private static final int[] D_I = {R.id.w_d0_i, R.id.w_d1_i, R.id.w_d2_i, R.id.w_d3_i, R.id.w_d4_i};
+    private static final int[] D_MAX = {R.id.w_d0_max, R.id.w_d1_max, R.id.w_d2_max, R.id.w_d3_max, R.id.w_d4_max};
+    private static final int[] D_MIN = {R.id.w_d0_min, R.id.w_d1_min, R.id.w_d2_min, R.id.w_d3_min, R.id.w_d4_min};
+    private static final int[] D_BAR = {R.id.w_d0_bar, R.id.w_d1_bar, R.id.w_d2_bar, R.id.w_d3_bar, R.id.w_d4_bar};
+    private static final int[] D_P = {R.id.w_d0_p, R.id.w_d1_p, R.id.w_d2_p, R.id.w_d3_p, R.id.w_d4_p};
     private static final String[] WEEKDAY = {"Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"};
 
-    // Uyum renkleri: uygulamadaki Sayfa 1 çubuğu (views/P1.jsx AG_COL)
-    private static final int COL_OK = 0xFFDDE0DB, COL_PARTIAL = 0xFFF0C98A, COL_SPLIT = 0xFFD98E2B;
+    // Uyum renkleri (iOS HmColor.level): hemfikir beyaz, kısmen sarı, ayrışıyor turuncu
+    private static final int COL_OK = 0xFFFFFFFF, COL_PARTIAL = 0xFFFFC44D, COL_SPLIT = 0xFFFF7A45;
 
     private static final Object LOCK = new Object();
 
@@ -273,15 +273,18 @@ public final class HmWidgets {
     // Hangi düzende hangi görünüm var (yanlış kimlik widget'ı "yüklenemedi" yapar):
     //   K: yer, saat, en/en düşük, nokta, uyum yazısı · G1: yer, saat, saat dilimleri (uyum noktası yok, G2 gibi; widget7) · G2: yer, saat, günler
     //   İ: en/en düşük, sağda yer, saat, uyum çubuğu · GS: yer, saat, günler, saat dilimleri (widget6)
+    //   B: yer, saat, en/en düşük, bugünün yağışı, 6 dilim, 5 gün (25 Ara)
+    private static int slotCount(int k) { return k == KIND_B ? 6 : 5; }
+    private static int dayCount(int k) { return k == KIND_B ? 5 : 4; }
     private static boolean hasPlace(int k) { return true; }
     private static boolean hasTime(int k) { return true; }
-    private static boolean hasMinmax(int k) { return k == KIND_K || k == KIND_I; }
+    private static boolean hasMinmax(int k) { return k == KIND_K || k == KIND_I || k == KIND_B; }
     private static boolean hasDot(int k) { return k == KIND_K; }
     private static boolean hasAgree(int k) { return k == KIND_K; }
     private static boolean hasNowBar(int k) { return k == KIND_I; }
-    private static boolean hasHours(int k) { return k == KIND_G1 || k == KIND_GS; }
-    private static boolean hasDays(int k) { return k == KIND_G2 || k == KIND_GS; }
-    private static boolean hasNowRain(int k) { return k == KIND_K || k == KIND_I; } // K: bugünün toplamı · İ: içinde bulunulan 3 saatlik dilim (saat aralığıyla)
+    private static boolean hasHours(int k) { return k == KIND_G1 || k == KIND_GS || k == KIND_B; }
+    private static boolean hasDays(int k) { return k == KIND_G2 || k == KIND_GS || k == KIND_B; }
+    private static boolean hasNowRain(int k) { return k == KIND_K || k == KIND_I || k == KIND_B; } // K, B: bugünün toplamı · İ: içinde bulunulan 3 saatlik dilim (saat aralığıyla)
 
     private static RemoteViews build(Context ctx, int kind, JSONObject d) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), LAYOUT[kind]);
@@ -297,7 +300,7 @@ public final class HmWidgets {
         int i = h == null ? -1 : nowIndex(h, d.optString("tz", "Europe/Istanbul"));
         if (i < 0) {
             // Veri yok ya da süresi geçmiş: yer tutucu
-            v.setInt(R.id.w_root, "setBackgroundResource", R.drawable.wsky_nodata);
+            paintSky(v, kind, sky("nodata"));
             v.setImageViewResource(R.id.w_icon, R.drawable.wx_cloud);
             v.setTextViewText(R.id.w_temp, "—");
             v.setTextViewText(R.id.w_cond, d == null ? "Veri bekleniyor" : "Veri eski");
@@ -308,15 +311,15 @@ public final class HmWidgets {
             if (hasAgree(kind)) v.setTextViewText(R.id.w_agree, "");
             if (hasNowRain(kind)) v.setTextViewText(R.id.w_p, "");
             if (kind == KIND_I) v.setViewVisibility(R.id.w_p, View.GONE);
-            if (hasHours(kind)) for (int k = 0; k < 5; k++) hideSlot(v, k);
-            if (hasDays(kind)) for (int k = 0; k < 4; k++) hideDay(v, k);
+            if (hasHours(kind)) for (int k = 0; k < slotCount(kind); k++) hideSlot(v, k);
+            if (hasDays(kind)) for (int k = 0; k < dayCount(kind); k++) hideDay(v, k);
             return v;
         }
 
         JSONObject now = h.optJSONObject(i);
         int hour = hourOf(now.optString("t"));
         Look look = look(now, hour);
-        v.setInt(R.id.w_root, "setBackgroundResource", look.sky);
+        paintSky(v, kind, look.sky);
         v.setImageViewResource(R.id.w_icon, look.icon);
         v.setTextViewText(R.id.w_temp, deg(now));
         v.setTextViewText(R.id.w_cond, now.optString("text", ""));
@@ -325,7 +328,7 @@ public final class HmWidgets {
 
         JSONArray days = d.optJSONArray("d");
         JSONObject today = dayOf(days, now.optString("t"));
-        // maks kırmızı, min mavi, arkalarında koyu hale (Ali Kemal, 25 Ekim; düzende shadow*)
+        // en düşük açık mavi, en yüksek beyaz (25 Ara, iPhone ile aynı; kırmızı ve hale kalktı)
         if (hasMinmax(kind)) v.setTextViewText(R.id.w_minmax, minmaxText(today, null));
 
         String level = now.optString("level", "na");
@@ -336,17 +339,17 @@ public final class HmWidgets {
         }
         if (hasAgree(kind)) v.setTextViewText(R.id.w_agree, levelText(level));
         if (hasNowBar(kind)) {
-            // İ: şimdiki saatin uyumu, günlerdeki gibi koyu yatağın içinde renkli çubuk
+            // İ: şimdiki saatin uyumu
             int col = levelColor(level);
             v.setViewVisibility(R.id.w_bar, col == 0 ? View.INVISIBLE : View.VISIBLE);
-            if (col != 0) v.setInt(R.id.w_barc, "setColorFilter", col);
+            if (col != 0) v.setInt(R.id.w_bar, "setColorFilter", col);
         }
 
         JSONArray slots = d.optJSONArray("s");
         int s0 = slots == null ? -1 : slotIndex(slots, now.optString("t"));
         if (hasNowRain(kind)) {
             String p = "";
-            if (kind == KIND_K && today != null && today.optBoolean("wet", false)) p = mm(today, "bugün ");
+            if ((kind == KIND_K || kind == KIND_B) && today != null && today.optBoolean("wet", false)) p = mm(today, kind == KIND_B ? "bugün " : "");
             if (kind == KIND_I && s0 >= 0) {
                 JSONObject cur = slots.optJSONObject(s0);
                 if (cur != null && cur.optBoolean("wet", false)) {
@@ -371,7 +374,7 @@ public final class HmWidgets {
         }
 
         if (hasHours(kind)) {
-            for (int k = 0; k < 5; k++) {
+            for (int k = 0; k < slotCount(kind); k++) {
                 JSONObject s;
                 if (s0 >= 0) {
                     // 3 saatlik dilim (00, 03 … 21): ikon dilimin ortak durumu, sıcaklık dilim başının ortancası,
@@ -400,7 +403,7 @@ public final class HmWidgets {
 
         if (hasDays(kind)) {
             int d0 = dayIndex(days, now.optString("t"));
-            for (int k = 0; k < 4; k++) {
+            for (int k = 0; k < dayCount(kind); k++) {
                 JSONObject x = days == null || d0 < 0 || d0 + k >= days.length() ? null : days.optJSONObject(d0 + k);
                 if (x == null || x.isNull("max")) {
                     hideDay(v, k);
@@ -418,7 +421,7 @@ public final class HmWidgets {
                 v.setTextViewText(D_P[k], x.optBoolean("wet", false) ? mm(x, "") : "");
                 int col = levelColor(x.optString("level", "na"));
                 v.setViewVisibility(D_BAR[k], col == 0 ? View.INVISIBLE : View.VISIBLE);
-                if (col != 0) v.setInt(D_BARC[k], "setColorFilter", col); // çubuk koyu yatağın (D_BAR) içinde
+                if (col != 0) v.setInt(D_BAR[k], "setColorFilter", col);
             }
         }
         return v;
@@ -440,7 +443,7 @@ public final class HmWidgets {
         v.setViewVisibility(D_P[k], View.INVISIBLE);
     }
 
-    private static final int COL_MAX = 0xFFFF8A75, COL_MIN = 0xFF8CC4FF; // values/hm_widget.xml hm_w_max / hm_w_min
+    private static final int COL_MAX = 0xFFFFFFFF, COL_MIN = 0xFFB5DCFF; // values/hm_widget.xml hm_w_max / hm_w_min
 
     private static CharSequence minmaxText(JSONObject day, String suffix) {
         SpannableStringBuilder b = new SpannableStringBuilder();
@@ -559,12 +562,64 @@ public final class HmWidgets {
 
     // ---- ikon ve gökyüzü: uygulamadaki condView ile aynı kural (src/icons.jsx) ---------------------------------
 
-    private static final class Look {
-        final int icon, sky;
+    /** Gökyüzü: zemin, ikonun arkasındaki ışıma (0 = yok) ve tahmin bandının tonu (iOS HmSky ile aynı tablo). */
+    private static final class Sky {
+        final int bg, glow, band;
 
-        Look(int icon, int sky) {
+        Sky(int bg, int glow, int band) {
+            this.bg = bg;
+            this.glow = glow;
+            this.band = band;
+        }
+    }
+
+    private static final int B_DAY = 0, B_DUSK = 1, B_NIGHT = 2, B_FOG = 3;
+    private static final int[] BAND_R = {R.drawable.hm_band_r_day, R.drawable.hm_band_r_dusk, R.drawable.hm_band_r_night, R.drawable.hm_band_r_fog};
+    private static final int[] BAND_TR = {R.drawable.hm_band_tr_day, R.drawable.hm_band_tr_dusk, R.drawable.hm_band_tr_night, R.drawable.hm_band_tr_fog};
+    private static final int[] BAND_BR = {R.drawable.hm_band_br_day, R.drawable.hm_band_br_dusk, R.drawable.hm_band_br_night, R.drawable.hm_band_br_fog};
+    private static final int[] BAND_B = {R.drawable.hm_band_b_day, R.drawable.hm_band_b_dusk, R.drawable.hm_band_b_night, R.drawable.hm_band_b_fog};
+
+    private static Sky sky(String key) {
+        switch (key) {
+            case "day_clear": return new Sky(R.drawable.wsky_day_clear, 0xFF78D7FF, B_DAY);
+            case "day_cloud": return new Sky(R.drawable.wsky_day_cloud, 0xFF96CDFF, B_DAY);
+            case "dawn_clear": return new Sky(R.drawable.wsky_dawn_clear, 0xFFFFB0E2, B_DUSK);
+            case "dawn_cloud": return new Sky(R.drawable.wsky_dawn_cloud, 0xFFFFB0E2, B_DUSK);
+            case "dusk_clear": return new Sky(R.drawable.wsky_dusk_clear, 0xFFFF9ED6, B_DUSK);
+            case "dusk_cloud": return new Sky(R.drawable.wsky_dusk_cloud, 0xFFFF9ED6, B_DUSK);
+            case "night_clear": return new Sky(R.drawable.wsky_night_clear, 0xFF7896FF, B_NIGHT);
+            case "night_cloud": return new Sky(R.drawable.wsky_night_cloud, 0, B_NIGHT);
+            case "rain": return new Sky(R.drawable.wsky_rain, 0, B_DAY);
+            case "rain_n": return new Sky(R.drawable.wsky_rain_n, 0, B_NIGHT);
+            case "snow": return new Sky(R.drawable.wsky_snow, 0xFFBEE1FF, B_DAY);
+            case "snow_n": return new Sky(R.drawable.wsky_snow_n, 0xFF6E8CDC, B_NIGHT);
+            case "overcast": return new Sky(R.drawable.wsky_overcast, 0, B_DAY);
+            case "overcast_n": return new Sky(R.drawable.wsky_overcast_n, 0, B_NIGHT);
+            case "fog": return new Sky(R.drawable.wsky_fog, 0xFFAAE6FA, B_FOG);
+            case "fog_n": return new Sky(R.drawable.wsky_fog_n, 0xFF4E8CA6, B_FOG);
+            default: return new Sky(R.drawable.wsky_nodata, 0, B_DAY);
+        }
+    }
+
+    private static void paintSky(RemoteViews v, int kind, Sky s) {
+        v.setInt(R.id.w_root, "setBackgroundResource", s.bg);
+        v.setViewVisibility(R.id.w_glow, s.glow == 0 ? View.GONE : View.VISIBLE);
+        if (s.glow != 0) v.setInt(R.id.w_glow, "setColorFilter", s.glow);
+        if (kind == KIND_G1 || kind == KIND_G2) v.setInt(R.id.w_band, "setBackgroundResource", BAND_R[s.band]);
+        if (kind == KIND_B) v.setInt(R.id.w_band, "setBackgroundResource", BAND_B[s.band]);
+        if (kind == KIND_GS) {
+            v.setInt(R.id.w_band, "setBackgroundResource", BAND_TR[s.band]);
+            v.setInt(R.id.w_band2, "setBackgroundResource", BAND_BR[s.band]);
+        }
+    }
+
+    private static final class Look {
+        final int icon;
+        final Sky sky;
+
+        Look(int icon, String sky) {
             this.icon = icon;
-            this.sky = sky;
+            this.sky = sky(sky);
         }
     }
 
@@ -616,7 +671,8 @@ public final class HmWidgets {
 
     private static Look look(JSONObject c, int h) {
         String ic = c.optString("ic", "");
-        if (ic.isEmpty()) return new Look(R.drawable.wx_cloud, R.drawable.wsky_nodata);
+        if (ic.isEmpty()) return new Look(R.drawable.wx_cloud, "nodata");
+        String nt = phase(h).equals("night") ? "_n" : ""; // gece yağışlı, kapalı ve sisli gökyüzü de kararır
         if (c.optBoolean("wet", false)) {
             int icon;
             switch (ic) {
@@ -651,22 +707,19 @@ public final class HmWidgets {
                 case "snowstormH": icon = R.drawable.wx_snow_storm_strong; break;
                 default: icon = R.drawable.wx_rain;
             }
-            return new Look(icon, ic.startsWith("snow") ? R.drawable.wsky_snow : R.drawable.wsky_rain);
+            return new Look(icon, (ic.startsWith("snow") ? "snow" : "rain") + nt);
         }
         String base = ic.endsWith("N") ? ic.substring(0, ic.length() - 1) : ic;
         // Rüzgar (13 Kas 2026): Fırtınamsı Rüzgar / Fırtına; zemin bulutlu gökyüzü
         if (base.equals("windy") || base.equals("gale")) {
-            String phw = phase(h);
-            int skyw = phw.equals("day") ? R.drawable.wsky_day_cloud : phw.equals("dawn") ? R.drawable.wsky_dawn_cloud
-                : phw.equals("dusk") ? R.drawable.wsky_dusk_cloud : R.drawable.wsky_night_cloud;
-            return new Look(base.equals("gale") ? R.drawable.wx_gale : R.drawable.wx_windy, skyw);
+            return new Look(base.equals("gale") ? R.drawable.wx_gale : R.drawable.wx_windy, phase(h) + "_cloud");
         }
-        // Sis / pus (30 Ekim): yağış yokken görüş veren modellerin en az yarısı ≤ 1 km Sisli, 1–5 km Puslu; zemin kapalı gökyüzü
-        if (base.equals("fog")) return new Look(R.drawable.wx_fog, R.drawable.wsky_overcast);
-        if (base.equals("hazeC")) return new Look(R.drawable.wx_haze_cloud, R.drawable.wsky_overcast); // Puslu + Kapalı (31 Ekim)
+        // Sis / pus (30 Ekim): yağış yokken görüş veren modellerin en az yarısı ≤ 1 km Sisli, 1–5 km Puslu; zemin sisli gökyüzü
+        if (base.equals("fog")) return new Look(R.drawable.wx_fog, "fog" + nt);
+        if (base.equals("hazeC")) return new Look(R.drawable.wx_haze_cloud, "fog" + nt); // Puslu + Kapalı (31 Ekim)
         if (base.equals("haze")) {
-            boolean nt = !isDayHour(h);
-            return new Look(nt ? R.drawable.wx_haze_night : R.drawable.wx_haze, R.drawable.wsky_overcast);
+            boolean moon = !isDayHour(h);
+            return new Look(moon ? R.drawable.wx_haze_night : R.drawable.wx_haze, "fog" + nt);
         }
         int k;
         switch (base) {
@@ -683,12 +736,7 @@ public final class HmWidgets {
             : k == 1 ? (night ? R.drawable.wx_moon_few : R.drawable.wx_sun_few)
             : k == 2 ? (night ? R.drawable.wx_moon_cloud : R.drawable.wx_sun_cloud)
             : k == 3 ? R.drawable.wx_cloud : R.drawable.wx_overcast;
-        int sky;
-        if (k == 4) sky = R.drawable.wsky_overcast;
-        else if (k <= 1) sky = ph.equals("day") ? R.drawable.wsky_day_clear : ph.equals("dawn") ? R.drawable.wsky_dawn_clear
-            : ph.equals("dusk") ? R.drawable.wsky_dusk_clear : R.drawable.wsky_night_clear;
-        else sky = ph.equals("day") ? R.drawable.wsky_day_cloud : ph.equals("dawn") ? R.drawable.wsky_dawn_cloud
-            : ph.equals("dusk") ? R.drawable.wsky_dusk_cloud : R.drawable.wsky_night_cloud;
+        String sky = k == 4 ? "overcast" + nt : ph + (k <= 1 ? "_clear" : "_cloud");
         return new Look(icon, sky);
     }
 }
