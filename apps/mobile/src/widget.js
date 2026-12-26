@@ -16,7 +16,9 @@ export function syncWidgetPlace(place) {
   const key = `${place.name}|${place.lat}|${place.lon}`;
   if (key === last) return;
   last = key;
-  HmWidget.setPlace({ name: place.name || "", lat: place.lat, lon: place.lon })
+  // Araç takımında yer dar: "Konumum · İzmit" yerine "İzmit" (26 Ara 2026)
+  const name = String(place.name || "").replace(/^Konumum · /, "");
+  HmWidget.setPlace({ name, lat: place.lat, lon: place.lon })
     .catch(() => {})
     .then(() => syncWidgetData(place));
 }

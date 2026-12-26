@@ -25,7 +25,7 @@ BAND = {"day": "042654", "rain": "053066", "dusk": "181A5C", "night": "0A1C46", 
 # Bandın köşeleri ve koyuluğu: r sağ sütun · tr / br Günler ve saatler'in üst ve alt yarısı · b Büyük'ün altı
 SHAPE = {"r": (0, 1, 0, 1, .60), "tr": (0, 1, 0, 0, .52), "br": (0, 0, 0, 1, .76), "b": (0, 0, 1, 1, .60)}
 # Işıma: ikonun arkası (merkez x, y; yarıçap kısa kenarın yüzdesi). Rengi koddan (setColorFilter).
-GLOW = {"kucuk": (.17, .36, 95), "satir": (.09, .52, 105), "gs": (.13, .40, 58), "buyuk": (.83, .16, 40)}
+GLOW = {"kucuk": (.17, .42, 95), "satir": (.09, .52, 105), "gs": (.13, .40, 58), "buyuk": (.83, .16, 40)}
 
 
 def write(rel, text):
@@ -165,12 +165,13 @@ def band(id, s, *k, **a):
 
 
 L = {}
-L["kucuk"] = root("kucuk", "Küçük · 2×1: şimdiki saat", col(
-    row(icon(31, ms=-3), temp(26, ms=1),
-        col(fit(11.5, 15, gravity="end"), text("w_time", 10, mt=1), w=0, wt=1, ms=4, gravity="end"), w=M),
-    text("w_cond", 12, w=M, mt=2),
+L["kucuk"] = root("kucuk", "Küçük · 2×1: üstte yer ve saat, ikon ve sıcaklık, durum, en düşük / en yüksek ve bugünün yağışı", col(
+    row(fit(11.5, 14).replace('layout_width="match_parent"', 'layout_width="0dp"\n    android:layout_weight="1"'), text("w_time", 10, ms=4), w=M),
+    row(icon(27, ms=-2), temp(25, w=0, wt=1, gravity="end"), w=M),
+    text("w_cond", 11.5, w=M, h=15, autoSizeTextType="uniform", autoSizeMinTextSize="8dp", autoSizeMaxTextSize="11.5dp",
+         autoSizeStepGranularity="0.5dp"),
     row(col(pill(10.5), w=0, wt=1), text("w_p", 9.5, "rain", ms=4), w=M, mt=2),
-    w=M, h=M, gravity="center_vertical", ps=12, pe=12, pt=6, pb=6))
+    w=M, h=M, gravity="center_vertical", ps=12, pe=12, pt=4, pb=4))
 L["gun"] = root("satir", "Günler · 4×1: şimdi + 4 gün", row(
     side(84, 27, 23), band("w_band", "r", *[day(i, 26) for i in range(4)], w=0, h=M, wt=1, ps=4, pe=6), w=M, h=M))
 L["saat"] = root("satir", "Sonraki saatler · 4×1: şimdi + beş 3 saatlik dilim", row(

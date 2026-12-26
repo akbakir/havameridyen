@@ -335,7 +335,7 @@ struct SmallView: View {
         Scaled(width: HmGeo.small, height: HmGeo.small) { k in
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .firstTextBaseline, spacing: 4 * k) {
-                    Text(c.snap.place).hm(14 * k, weight: .medium)
+                    Text(c.snap.place).hm(14 * k, weight: .medium).minimumScaleFactor(0.6)
                     Spacer(minLength: 0)
                     Text(c.time).hm(12 * k).layoutPriority(1)
                 }
@@ -485,7 +485,7 @@ struct LargeView: View {
                 HStack(spacing: 0) {
                     VStack(alignment: .leading, spacing: 2 * k) {
                         HStack(alignment: .firstTextBaseline, spacing: 6 * k) {
-                            Text(c.snap.place).hm(16 * k, weight: .medium)
+                            Text(c.snap.place).hm(16 * k, weight: .medium).minimumScaleFactor(0.6)
                             Text(c.time).hm(12 * k)
                         }
                         HStack(spacing: 12 * k) {

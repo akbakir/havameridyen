@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- havameridyen: üretildi (scripts/gen_widget_layouts.py). Elle düzenlemeyin. -->
-<!-- Küçük · 2×1: şimdiki saat -->
+<!-- Küçük · 2×1: üstte yer ve saat, ikon ve sıcaklık, durum, en düşük / en yüksek ve bugünün yağışı -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/w_root"
     android:layout_width="match_parent"
@@ -22,9 +22,43 @@
         android:gravity="center_vertical"
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
-        android:paddingTop="6dp"
-        android:paddingBottom="6dp">
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp">
 
+        <LinearLayout
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/w_place"
+                android:textSize="11.5dp"
+                android:textColor="@color/hm_w_text"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/app_name"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="14dp"
+                android:autoSizeTextType="uniform"
+                android:autoSizeMinTextSize="8dp"
+                android:autoSizeMaxTextSize="11.5dp"
+                android:autoSizeStepGranularity="0.5dp" />
+            <TextView
+                android:id="@+id/w_time"
+                android:textSize="10dp"
+                android:textColor="@color/hm_w_text"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:fontFamily="sans-serif"
+                android:layout_marginStart="4dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
         <LinearLayout
             android:orientation="horizontal"
             android:gravity="center_vertical"
@@ -33,71 +67,39 @@
 
             <ImageView
                 android:id="@+id/w_icon"
-                android:layout_width="31dp"
-                android:layout_height="31dp"
+                android:layout_width="27dp"
+                android:layout_height="27dp"
                 android:importantForAccessibility="no"
                 android:scaleType="fitCenter"
                 android:src="@drawable/wx_cloud"
-                android:layout_marginStart="-3dp" />
+                android:layout_marginStart="-2dp" />
             <TextView
                 android:id="@+id/w_temp"
-                android:textSize="26dp"
+                android:textSize="25dp"
                 android:textColor="@color/hm_w_text"
                 android:fontFamily="sans-serif"
                 android:includeFontPadding="false"
                 android:maxLines="1"
                 android:text="—"
-                android:layout_marginStart="1dp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-            <LinearLayout
-                android:orientation="vertical"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_marginStart="4dp"
                 android:gravity="end"
-                android:layout_height="wrap_content">
-
-                <TextView
-                    android:id="@+id/w_place"
-                    android:textSize="11.5dp"
-                    android:textColor="@color/hm_w_text"
-                    android:ellipsize="end"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="@string/app_name"
-                    android:layout_width="match_parent"
-                    android:layout_height="15dp"
-                    android:autoSizeTextType="uniform"
-                    android:autoSizeMinTextSize="8dp"
-                    android:autoSizeMaxTextSize="11.5dp"
-                    android:autoSizeStepGranularity="0.5dp"
-                    android:gravity="end" />
-                <TextView
-                    android:id="@+id/w_time"
-                    android:textSize="10dp"
-                    android:textColor="@color/hm_w_text"
-                    android:ellipsize="end"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:fontFamily="sans-serif"
-                    android:layout_marginTop="1dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
+                android:layout_height="wrap_content" />
         </LinearLayout>
         <TextView
             android:id="@+id/w_cond"
-            android:textSize="12dp"
+            android:textSize="11.5dp"
             android:textColor="@color/hm_w_text"
             android:ellipsize="end"
             android:includeFontPadding="false"
             android:maxLines="1"
             android:fontFamily="sans-serif"
             android:layout_width="match_parent"
-            android:layout_marginTop="2dp"
-            android:layout_height="wrap_content" />
+            android:layout_height="15dp"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="8dp"
+            android:autoSizeMaxTextSize="11.5dp"
+            android:autoSizeStepGranularity="0.5dp" />
         <LinearLayout
             android:orientation="horizontal"
             android:gravity="center_vertical"
