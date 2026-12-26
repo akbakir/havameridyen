@@ -611,4 +611,4 @@ body:has(.sheet)::before{background:#8290A1}
 /* 25 Ara 2026 akşam (Ali Kemal): en düşük mavi, en yüksek kırmızı — widget'larla aynı. Gökyüzünün üstünde duran değerler
    her renkte okunsun diye koyu bir hap içinde; koyu bantta (gün sütunları) hap yok. */
 .mmp{display:inline-block;background:rgba(4,26,66,.3);border-radius:99px;padding:2px 11px}
-.gd-t.mmp{margin-top:4px;padding:1px 11px}
+.gd-t.mmp{align-self:flex-start;margin-top:4px;padding:1px 11px}
