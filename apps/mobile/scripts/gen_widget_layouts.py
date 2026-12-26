@@ -170,7 +170,7 @@ L["kucuk"] = root("kucuk", "Küçük · 2×1: üstte yer ve saat, ikon ve sıcak
     row(icon(27, ms=-2), temp(25, w=0, wt=1, gravity="end"), w=M),
     text("w_cond", 11.5, w=M, h=15, autoSizeTextType="uniform", autoSizeMinTextSize="8dp", autoSizeMaxTextSize="11.5dp",
          autoSizeStepGranularity="0.5dp"),
-    row(col(pill(10.5), w=0, wt=1), text("w_p", 9.5, "rain", ms=4), w=M, mt=2),
+    row(col(pill(10.5), w=0, wt=1), text("w_p", 9.5, ms=4), w=M, mt=2),
     w=M, h=M, gravity="center_vertical", ps=12, pe=12, pt=4, pb=4))
 L["gun"] = root("satir", "Günler · 4×1: şimdi + 4 gün", row(
     side(84, 27, 23), band("w_band", "r", *[day(i, 26) for i in range(4)], w=0, h=M, wt=1, ps=4, pe=6), w=M, h=M))

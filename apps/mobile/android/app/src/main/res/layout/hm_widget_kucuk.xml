@@ -132,7 +132,7 @@
             <TextView
                 android:id="@+id/w_p"
                 android:textSize="9.5dp"
-                android:textColor="@color/hm_w_rain"
+                android:textColor="@color/hm_w_text"
                 android:ellipsize="end"
                 android:includeFontPadding="false"
                 android:maxLines="1"
