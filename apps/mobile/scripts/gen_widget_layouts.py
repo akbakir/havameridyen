@@ -183,19 +183,19 @@ L["birlesik"] = root("gs", "Günler ve saatler · 4×2: solda şimdi, sağda gü
 
 
 def dayrow(i):
-    return row(text(f"w_d{i}_n", 13.5, med=True, w=50), img(f"w_d{i}_i", 28), text(f"w_d{i}_p", 11, "rain", w=0, wt=1, ms=8),
+    return row(text(f"w_d{i}_n", 13.5, med=True, w=50), img(f"w_d{i}_i", 25).replace('layout_height="25dp"', 'layout_height="match_parent"'), text(f"w_d{i}_p", 11, "rain", w=0, wt=1, ms=8),
                text(f"w_d{i}_min", 13.5, "min", True, w=30, gravity="end"), bar(f"w_d{i}_bar", 26, ms=7, me=7),
                text(f"w_d{i}_max", 13.5, "max", True, w=30), w=M, h=0, wt=1)
 
 
-L["buyuk"] = root("buyuk", "Büyük · 4×4: şimdi, sonraki 18 saat ve 5 gün", col(
+L["buyuk"] = root("buyuk", "Büyük · 4×3: şimdi, sonraki 18 saat ve 5 gün", col(
     row(col(row(place(15, maxWidth=150), text("w_time", 12, ms=6)),
             row(temp(48), col(two(text("w_cond", 14, w=M)), pill(12.5, mt=2), text("w_p", 11, mt=2), w=0, wt=1, ms=9), w=M),
-            w=0, wt=1), icon(72, ms=2), w=M, ps=17, pe=10, pt=10, pb=8),
-    col(row(*[slot(i, 30, 11.5, 14, 9) for i in range(6)], w=M, gravity="top"),
-        tag("ImageView", id="w_line", w=M, h=1, mt=5, ms=10, me=10, importantForAccessibility="no", bg="@color/hm_w_line"),
-        col(*[dayrow(i) for i in range(5)], w=M, h=0, wt=1, ps=10, pe=10, pt=3),
-        id="w_band", bg="@drawable/hm_band_b_day", w=M, h=0, wt=1, ps=8, pe=8, pt=8, pb=9), w=M, h=M))
+            w=0, wt=1), icon(70, ms=2), w=M, ps=17, pe=10, pt=7, pb=6),
+    col(row(*[slot(i, 28, 11, 13.5, 9) for i in range(6)], w=M, gravity="top"),
+        tag("ImageView", id="w_line", w=M, h=1, mt=3, ms=10, me=10, importantForAccessibility="no", bg="@color/hm_w_line"),
+        col(*[dayrow(i) for i in range(5)], w=M, h=0, wt=1, ps=10, pe=10, pt=2),
+        id="w_band", bg="@drawable/hm_band_b_day", w=M, h=0, wt=1, ps=8, pe=8, pt=7, pb=7), w=M, h=M))
 for n, x in L.items():
     write(f"layout/hm_widget_{n}.xml", x)
 print(len(L), "düzen,", len(SKY), "gökyüzü,", len(GLOW), "ışıma,", len(SHAPE) * len(BAND), "bant")
