@@ -7,11 +7,9 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
-import android.text.style.RelativeSizeSpan;
 import android.view.View;
 import android.widget.RemoteViews;
 
@@ -53,12 +51,12 @@ public final class HmWidgets {
     private static final long STALE_MS = 30L * 60L * 1000L; // 30 dk'dan yeni veri varsa yeniden çekilmez
     private static final int KEEP_HOURS = 96;
 
-    static final int KIND_K = 0, KIND_G2 = 1, KIND_I = 2, KIND_GS = 3, KIND_B = 4;
+    static final int KIND_K = 0, KIND_G1 = 1, KIND_G2 = 2, KIND_GS = 3, KIND_B = 4;
     private static final int[] LAYOUT = {
-        R.layout.hm_widget_kucuk, R.layout.hm_widget_gun, R.layout.hm_widget_ince,
+        R.layout.hm_widget_kucuk, R.layout.hm_widget_saat, R.layout.hm_widget_gun,
         R.layout.hm_widget_birlesik, R.layout.hm_widget_buyuk
     };
-    private static final Class<?>[] PROVIDER = {KucukWidget.class, GunWidget.class, InceWidget.class, BirlesikWidget.class,
+    private static final Class<?>[] PROVIDER = {KucukWidget.class, SaatWidget.class, GunWidget.class, BirlesikWidget.class,
         BuyukWidget.class};
 
     private static final int[] H_T = {R.id.w_h0_t, R.id.w_h1_t, R.id.w_h2_t, R.id.w_h3_t, R.id.w_h4_t, R.id.w_h5_t};
@@ -311,19 +309,18 @@ public final class HmWidgets {
 
     // Hangi düzende hangi görünüm var (yanlış kimlik widget'ı "yüklenemedi" yapar):
     //   K: yer, saat, en/en düşük, nokta, uyum yazısı · G2: yer, saat, günler
-    //   İ: en/en düşük, sağda yer, saat, uyum çubuğu · GS: yer, saat, günler, saat dilimleri (widget6)
+    //   G1: yer, saat, saat dilimleri · GS: yer, saat, günler, saat dilimleri (widget6)
     //   B: yer, saat, en/en düşük, bugünün yağışı, 6 dilim, 5 gün (25 Ara)
     private static int slotCount(int k) { return k == KIND_B ? 6 : 5; }
     private static int dayCount(int k) { return k == KIND_B ? 5 : 4; }
     private static boolean hasPlace(int k) { return true; }
     private static boolean hasTime(int k) { return true; }
-    private static boolean hasMinmax(int k) { return k == KIND_K || k == KIND_I || k == KIND_B; }
+    private static boolean hasMinmax(int k) { return k == KIND_K || k == KIND_B; }
     private static boolean hasDot(int k) { return k == KIND_K; }
     private static boolean hasAgree(int k) { return k == KIND_K; }
-    private static boolean hasNowBar(int k) { return k == KIND_I; }
-    private static boolean hasHours(int k) { return k == KIND_GS || k == KIND_B; }
+    private static boolean hasHours(int k) { return k == KIND_G1 || k == KIND_GS || k == KIND_B; }
     private static boolean hasDays(int k) { return k == KIND_G2 || k == KIND_GS || k == KIND_B; }
-    private static boolean hasNowRain(int k) { return k == KIND_K || k == KIND_I || k == KIND_B; } // K, B: bugünün toplamı · İ: içinde bulunulan 3 saatlik dilim (saat aralığıyla)
+    private static boolean hasNowRain(int k) { return k == KIND_K || k == KIND_B; } // bugünün toplamı
 
     private static RemoteViews build(Context ctx, int kind, JSONObject d) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), LAYOUT[kind]);
@@ -346,10 +343,8 @@ public final class HmWidgets {
             if (hasTime(kind)) v.setTextViewText(R.id.w_time, "");
             if (hasMinmax(kind)) v.setViewVisibility(R.id.w_minmax, View.INVISIBLE);
             if (hasDot(kind)) v.setViewVisibility(R.id.w_dot, View.GONE);
-            if (hasNowBar(kind)) v.setViewVisibility(R.id.w_bar, View.INVISIBLE);
             if (hasAgree(kind)) v.setTextViewText(R.id.w_agree, "");
             if (hasNowRain(kind)) v.setTextViewText(R.id.w_p, "");
-            if (kind == KIND_I) v.setViewVisibility(R.id.w_p, View.GONE);
             if (hasHours(kind)) for (int k = 0; k < slotCount(kind); k++) hideSlot(v, k);
             if (hasDays(kind)) for (int k = 0; k < dayCount(kind); k++) hideDay(v, k);
             return v;
@@ -380,39 +375,12 @@ public final class HmWidgets {
             if (col != 0) v.setInt(R.id.w_dot, "setColorFilter", col);
         }
         if (hasAgree(kind)) v.setTextViewText(R.id.w_agree, levelText(level));
-        if (hasNowBar(kind)) {
-            // İ: şimdiki saatin uyumu
-            int col = levelColor(level);
-            v.setViewVisibility(R.id.w_bar, col == 0 ? View.INVISIBLE : View.VISIBLE);
-            if (col != 0) v.setInt(R.id.w_bar, "setColorFilter", col);
-        }
-
         JSONArray slots = d.optJSONArray("s");
         int s0 = slots == null ? -1 : slotIndex(slots, now.optString("t"));
         if (hasNowRain(kind)) {
             String p = "";
             if ((kind == KIND_K || kind == KIND_B) && today != null && today.optBoolean("wet", false)) p = mm(today, kind == KIND_B ? "bugün " : "");
-            if (kind == KIND_I && s0 >= 0) {
-                JSONObject cur = slots.optJSONObject(s0);
-                if (cur != null && cur.optBoolean("wet", false)) {
-                    // Dilimin saat aralığı küçük puntoyla ("21.00-24.00 2,6 mm"; 3 Kasım, Ali Kemal — eski "3 sa")
-                    String amt = mm(cur, "");
-                    if (!amt.isEmpty()) {
-                        int sh = hourOf(cur.optString("t"));
-                        String rng = String.format(Locale.US, "%02d.00-%02d.00 ", sh, sh + 3);
-                        SpannableString ss = new SpannableString(rng + amt);
-                        ss.setSpan(new RelativeSizeSpan(0.8f), 0, rng.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                        v.setTextViewText(R.id.w_p, ss);
-                        p = null;
-                        v.setViewVisibility(R.id.w_p, View.VISIBLE);
-                    }
-                }
-            }
-            if (p != null) {
-                v.setTextViewText(R.id.w_p, p);
-                // İ: yağış kendi satırında; boşken GONE (hadise kesilmesin — ince2, 3 Kasım)
-                if (kind == KIND_I) v.setViewVisibility(R.id.w_p, p.isEmpty() ? View.GONE : View.VISIBLE);
-            }
+            v.setTextViewText(R.id.w_p, p);
         }
 
         if (hasHours(kind)) {
@@ -649,7 +617,7 @@ public final class HmWidgets {
         v.setViewVisibility(R.id.w_glow, s.glow == 0 ? View.GONE : View.VISIBLE);
         if (s.glow != 0) v.setInt(R.id.w_glow, "setColorFilter", s.glow);
         if (hasMinmax(kind)) v.setInt(R.id.w_minmax, "setBackgroundResource", PILL[s.band]);
-        if (kind == KIND_G2) v.setInt(R.id.w_band, "setBackgroundResource", BAND_R[s.band]);
+        if (kind == KIND_G1 || kind == KIND_G2) v.setInt(R.id.w_band, "setBackgroundResource", BAND_R[s.band]);
         if (kind == KIND_B) v.setInt(R.id.w_band, "setBackgroundResource", BAND_B[s.band]);
         if (kind == KIND_GS) {
             v.setInt(R.id.w_band, "setBackgroundResource", BAND_TR[s.band]);

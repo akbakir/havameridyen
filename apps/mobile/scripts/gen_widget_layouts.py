@@ -25,7 +25,7 @@ BAND = {"day": "042654", "rain": "053066", "dusk": "181A5C", "night": "0A1C46", 
 # Bandın köşeleri ve koyuluğu: r sağ sütun · tr / br Günler ve saatler'in üst ve alt yarısı · b Büyük'ün altı
 SHAPE = {"r": (0, 1, 0, 1, .60), "tr": (0, 1, 0, 0, .52), "br": (0, 0, 0, 1, .76), "b": (0, 0, 1, 1, .60)}
 # Işıma: ikonun arkası (merkez x, y; yarıçap kısa kenarın yüzdesi). Rengi koddan (setColorFilter).
-GLOW = {"kucuk": (.17, .36, 95), "ince": (.10, .50, 130), "gun": (.09, .52, 105), "gs": (.13, .40, 58), "buyuk": (.83, .16, 40)}
+GLOW = {"kucuk": (.17, .36, 95), "satir": (.09, .52, 105), "gs": (.13, .40, 58), "buyuk": (.83, .16, 40)}
 
 
 def write(rel, text):
@@ -166,14 +166,10 @@ L["kucuk"] = root("kucuk", "Küçük · 2×1: şimdiki saat", col(
     row(col(pill(10.5), w=0, wt=1), img("w_dot", 6, src="@drawable/w_dot", visibility="gone"),
         text("w_agree", 9.5, ms=3), w=M, mt=2),
     w=M, h=M, gravity="center_vertical", ps=12, pe=12, pt=6, pb=6))
-L["ince"] = root("ince", "İnce · 4×1: şimdi; sağda yer, saat, uyum çubuğu", row(
-    icon(44), temp(34, ms=4),
-    col(two(text("w_cond", 13, w=M)), text("w_p", 11, "rain", w=M, mt=2, visibility="gone"),
-        pill(12.5, mt=2), w=0, wt=1, ms=10),
-    col(place(12.5, maxWidth=78), text("w_time", 11, mt=2), bar("w_bar", 30, mt=6, visibility="invisible"), ms=8, gravity="end"),
-    w=M, h=M, ps=12, pe=16, pt=6, pb=6))
-L["gun"] = root("gun", "Günler · 4×1: şimdi + 4 gün", row(
+L["gun"] = root("satir", "Günler · 4×1: şimdi + 4 gün", row(
     side(84, 27, 23), band("w_band", "r", *[day(i, 26) for i in range(4)], w=0, h=M, wt=1, ps=4, pe=6), w=M, h=M))
+L["saat"] = root("satir", "Sonraki saatler · 4×1: şimdi + beş 3 saatlik dilim", row(
+    side(84, 27, 23), band("w_band", "r", *[slot(i, 28) for i in range(5)], w=0, h=M, wt=1, ps=4, pe=6), w=M, h=M))
 L["birlesik"] = root("gs", "Günler ve saatler · 4×2: solda şimdi, sağda günler (üst) ve saatler (alt)", row(
     col(place(13, w=M), icon(50, ms=-4, mt=2), temp(34), two(text("w_cond", 11, w=M, mt=2)),
         text("w_time", 10.5, mt=2), w=92, h=M, gravity="center_vertical", ps=13, pe=4),

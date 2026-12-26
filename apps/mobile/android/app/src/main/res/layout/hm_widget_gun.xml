@@ -13,7 +13,7 @@
         android:layout_height="match_parent"
         android:importantForAccessibility="no"
         android:scaleType="fitXY"
-        android:src="@drawable/hm_glow_gun"
+        android:src="@drawable/hm_glow_satir"
         android:visibility="gone" />
     <LinearLayout
         android:orientation="horizontal"
