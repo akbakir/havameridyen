@@ -27,7 +27,7 @@ export default function Yasal() {
 
       <div className="kicker">Yasal</div>
       <h1>Gizlilik Politikası ve Kullanım Şartları</h1>
-      <div className="legal-meta">Son güncelleme: 31 Ekim 2026</div>
+      <div className="legal-meta">Son güncelleme: 26 Aralık 2026</div>
 
       <div className="legal-section">
         <h2>1. Gizlilik Politikası</h2>
@@ -44,19 +44,21 @@ export default function Yasal() {
         <ul>
           <li>
             <strong>Konum/şehir arama verisi:</strong> Sitede arama yaptığında girdiğin şehir/konum bilgisi sunucuya
-            iletilir, ancak kalıcı olarak saklanmaz veya kullanıcı profiliyle ilişkilendirilmez.
+            iletilir, kullanıcı profiliyle ilişkilendirilmez. Aranan yerin yaklaşık 1 km&apos;ye yuvarlanmış koordinatı
+            yalnız kullanım sayımı için, kime ait olduğu bilinmeden en çok 40 gün tutulur; sonra kendiliğinden silinir.
           </li>
           <li>
             <strong>Favoriler:</strong> Favori şehirlerin yalnızca kendi tarayıcının yerel depolama alanında
             (localStorage) tutulur; bu veri sunucularımıza hiç gönderilmez ve tarayıcından silindiğinde kaybolur.
           </li>
           <li>
-            <strong>Mobil uygulama (Android) ve konum:</strong> Uygulamada hesap, reklam ve takip aracı yoktur.
+            <strong>Mobil uygulama (Android ve iOS) ve konum:</strong> Uygulamada hesap, reklam ve takip aracı yoktur.
             &quot;Konumumu kullan&quot; yalnız uygulama açıkken ve yalnız <em>yaklaşık konum</em> izniyle çalışır; hassas
             konum istenmez. Tahmin ve yer adı için koordinat yaklaşık 1 km&apos;ye (iki ondalık) yuvarlanarak
-            sunucumuza gönderilir, kullanıcıyla ya da cihazla ilişkilendirilmez ve saklanmaz. Yer adı, sunucumuz
+            sunucumuza gönderilir, kullanıcıyla ya da cihazla ilişkilendirilmez. Yuvarlanmış koordinatlar
+            yalnız kullanım sayımı için, kime ait olduğu bilinmeden en çok 40 gün tutulur. Yer adı, sunucumuz
             üzerinden OpenStreetMap servislerinden (Nominatim, Photon) alınır; bu servislere de yalnız yuvarlanmış
-            koordinat gider. Favoriler, ayarlar, ana ekran widget&apos;ının konumu ve çevrimdışı görmek için son tahmin
+            koordinat gider. Favoriler, ayarlar, ana ekran ve kilit ekranı araç takımlarının (widget) konumu ve tahmini ve çevrimdışı görmek için son tahmin
             yalnız cihazda saklanır.
           </li>
           <li>
@@ -72,8 +74,8 @@ export default function Yasal() {
 
         <h3>1.3 Verilerin İşlenme Amacı</h3>
         <p>
-          Toplanan sınırlı veriler yalnızca: (i) hava durumu tahminini görüntülemek, (ii) sitenin teknik olarak
-          çalışmasını sağlamak ve (iii) kötüye kullanımı/güvenlik risklerini önlemek amacıyla işlenir. Hiçbir veri
+          Toplanan sınırlı veriler yalnızca: (i) hava durumu tahminini görüntülemek, (ii) sitenin ve uygulamanın teknik olarak
+          çalışmasını sağlamak, (iii) veri kaynağının ücretsiz kullanım sınırını izlemek için istekleri saymak ve (iv) kötüye kullanımı/güvenlik risklerini önlemek amacıyla işlenir. Hiçbir veri
           üçüncü taraflara satılmaz veya pazarlama amacıyla paylaşılmaz.
         </p>
 

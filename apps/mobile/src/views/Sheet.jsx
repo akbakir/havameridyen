@@ -178,8 +178,8 @@ function Body({ page, allModels, loaded, onPage }) {
         <p>Hesap yok, reklam ve takip aracı yok. Favoriler, ayarlar ve son tahmin (çevrimdışı görmek için) yalnız cihazda saklanır.</p>
         <p>
           Konum: "Konumumu kullan" yalnız uygulama açıkken ve yalnız <b>yaklaşık konum</b> izniyle çalışır. Tahmin ve yer adı için
-          koordinat yaklaşık 1 km'ye yuvarlanarak havameridyen sunucusuna gönderilir; hesapla ya da cihazla ilişkilendirilmez ve
-          saklanmaz. Yer adı OpenStreetMap servislerinden (Nominatim, Photon) sunucu üzerinden alınır.
+          koordinat yaklaşık 1 km'ye yuvarlanarak havameridyen sunucusuna gönderilir; hesapla ya da cihazla ilişkilendirilmez.
+          Yuvarlanmış koordinatlar yalnız kullanım sayımı için, kime ait olduğu bilinmeden en çok 40 gün tutulur. Yer adı OpenStreetMap servislerinden (Nominatim, Photon) sunucu üzerinden alınır.
         </p>
         <h4>Sorumluluk</h4>
         <p>Gösterilen değerler model tahminidir, ölçüm değildir. Afet ve acil durumlarda MGM uyarıları esas alınır.</p>
