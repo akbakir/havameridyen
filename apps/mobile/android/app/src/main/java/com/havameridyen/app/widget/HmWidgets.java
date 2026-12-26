@@ -53,12 +53,12 @@ public final class HmWidgets {
     private static final long STALE_MS = 30L * 60L * 1000L; // 30 dk'dan yeni veri varsa yeniden çekilmez
     private static final int KEEP_HOURS = 96;
 
-    static final int KIND_K = 0, KIND_G1 = 1, KIND_G2 = 2, KIND_I = 3, KIND_GS = 4, KIND_B = 5;
+    static final int KIND_K = 0, KIND_G2 = 1, KIND_I = 2, KIND_GS = 3, KIND_B = 4;
     private static final int[] LAYOUT = {
-        R.layout.hm_widget_kucuk, R.layout.hm_widget_saat, R.layout.hm_widget_gun, R.layout.hm_widget_ince,
+        R.layout.hm_widget_kucuk, R.layout.hm_widget_gun, R.layout.hm_widget_ince,
         R.layout.hm_widget_birlesik, R.layout.hm_widget_buyuk
     };
-    private static final Class<?>[] PROVIDER = {KucukWidget.class, SaatWidget.class, GunWidget.class, InceWidget.class, BirlesikWidget.class,
+    private static final Class<?>[] PROVIDER = {KucukWidget.class, GunWidget.class, InceWidget.class, BirlesikWidget.class,
         BuyukWidget.class};
 
     private static final int[] H_T = {R.id.w_h0_t, R.id.w_h1_t, R.id.w_h2_t, R.id.w_h3_t, R.id.w_h4_t, R.id.w_h5_t};
@@ -310,7 +310,7 @@ public final class HmWidgets {
     }
 
     // Hangi düzende hangi görünüm var (yanlış kimlik widget'ı "yüklenemedi" yapar):
-    //   K: yer, saat, en/en düşük, nokta, uyum yazısı · G1: yer, saat, saat dilimleri (uyum noktası yok, G2 gibi; widget7) · G2: yer, saat, günler
+    //   K: yer, saat, en/en düşük, nokta, uyum yazısı · G2: yer, saat, günler
     //   İ: en/en düşük, sağda yer, saat, uyum çubuğu · GS: yer, saat, günler, saat dilimleri (widget6)
     //   B: yer, saat, en/en düşük, bugünün yağışı, 6 dilim, 5 gün (25 Ara)
     private static int slotCount(int k) { return k == KIND_B ? 6 : 5; }
@@ -321,7 +321,7 @@ public final class HmWidgets {
     private static boolean hasDot(int k) { return k == KIND_K; }
     private static boolean hasAgree(int k) { return k == KIND_K; }
     private static boolean hasNowBar(int k) { return k == KIND_I; }
-    private static boolean hasHours(int k) { return k == KIND_G1 || k == KIND_GS || k == KIND_B; }
+    private static boolean hasHours(int k) { return k == KIND_GS || k == KIND_B; }
     private static boolean hasDays(int k) { return k == KIND_G2 || k == KIND_GS || k == KIND_B; }
     private static boolean hasNowRain(int k) { return k == KIND_K || k == KIND_I || k == KIND_B; } // K, B: bugünün toplamı · İ: içinde bulunulan 3 saatlik dilim (saat aralığıyla)
 
@@ -615,12 +615,12 @@ public final class HmWidgets {
         }
     }
 
-    private static final int B_DAY = 0, B_DUSK = 1, B_NIGHT = 2, B_FOG = 3;
-    private static final int[] PILL = {R.drawable.hm_pill_day, R.drawable.hm_pill_dusk, R.drawable.hm_pill_night, R.drawable.hm_pill_fog};
-    private static final int[] BAND_R = {R.drawable.hm_band_r_day, R.drawable.hm_band_r_dusk, R.drawable.hm_band_r_night, R.drawable.hm_band_r_fog};
-    private static final int[] BAND_TR = {R.drawable.hm_band_tr_day, R.drawable.hm_band_tr_dusk, R.drawable.hm_band_tr_night, R.drawable.hm_band_tr_fog};
-    private static final int[] BAND_BR = {R.drawable.hm_band_br_day, R.drawable.hm_band_br_dusk, R.drawable.hm_band_br_night, R.drawable.hm_band_br_fog};
-    private static final int[] BAND_B = {R.drawable.hm_band_b_day, R.drawable.hm_band_b_dusk, R.drawable.hm_band_b_night, R.drawable.hm_band_b_fog};
+    private static final int B_DAY = 0, B_DUSK = 1, B_NIGHT = 2, B_FOG = 3, B_RAIN = 4;
+    private static final int[] PILL = {R.drawable.hm_pill_day, R.drawable.hm_pill_dusk, R.drawable.hm_pill_night, R.drawable.hm_pill_fog, R.drawable.hm_pill_rain};
+    private static final int[] BAND_R = {R.drawable.hm_band_r_day, R.drawable.hm_band_r_dusk, R.drawable.hm_band_r_night, R.drawable.hm_band_r_fog, R.drawable.hm_band_r_rain};
+    private static final int[] BAND_TR = {R.drawable.hm_band_tr_day, R.drawable.hm_band_tr_dusk, R.drawable.hm_band_tr_night, R.drawable.hm_band_tr_fog, R.drawable.hm_band_tr_rain};
+    private static final int[] BAND_BR = {R.drawable.hm_band_br_day, R.drawable.hm_band_br_dusk, R.drawable.hm_band_br_night, R.drawable.hm_band_br_fog, R.drawable.hm_band_br_rain};
+    private static final int[] BAND_B = {R.drawable.hm_band_b_day, R.drawable.hm_band_b_dusk, R.drawable.hm_band_b_night, R.drawable.hm_band_b_fog, R.drawable.hm_band_b_rain};
 
     private static Sky sky(String key) {
         switch (key) {
@@ -632,7 +632,7 @@ public final class HmWidgets {
             case "dusk_cloud": return new Sky(R.drawable.wsky_dusk_cloud, 0xFFFF9ED6, B_DUSK);
             case "night_clear": return new Sky(R.drawable.wsky_night_clear, 0xFF7896FF, B_NIGHT);
             case "night_cloud": return new Sky(R.drawable.wsky_night_cloud, 0, B_NIGHT);
-            case "rain": return new Sky(R.drawable.wsky_rain, 0, B_DAY);
+            case "rain": return new Sky(R.drawable.wsky_rain, 0, B_RAIN);
             case "rain_n": return new Sky(R.drawable.wsky_rain_n, 0, B_NIGHT);
             case "snow": return new Sky(R.drawable.wsky_snow, 0xFFBEE1FF, B_DAY);
             case "snow_n": return new Sky(R.drawable.wsky_snow_n, 0xFF6E8CDC, B_NIGHT);
@@ -649,7 +649,7 @@ public final class HmWidgets {
         v.setViewVisibility(R.id.w_glow, s.glow == 0 ? View.GONE : View.VISIBLE);
         if (s.glow != 0) v.setInt(R.id.w_glow, "setColorFilter", s.glow);
         if (hasMinmax(kind)) v.setInt(R.id.w_minmax, "setBackgroundResource", PILL[s.band]);
-        if (kind == KIND_G1 || kind == KIND_G2) v.setInt(R.id.w_band, "setBackgroundResource", BAND_R[s.band]);
+        if (kind == KIND_G2) v.setInt(R.id.w_band, "setBackgroundResource", BAND_R[s.band]);
         if (kind == KIND_B) v.setInt(R.id.w_band, "setBackgroundResource", BAND_B[s.band]);
         if (kind == KIND_GS) {
             v.setInt(R.id.w_band, "setBackgroundResource", BAND_TR[s.band]);

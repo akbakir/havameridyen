@@ -6,7 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 
 /**
- * Altı widget boyutunun ortak sağlayıcısı. Sistem her saat (updatePeriodMillis) ve widget eklenince onUpdate çağırır;
+ * Beş widget boyutunun ortak sağlayıcısı. Sistem her saat (updatePeriodMillis) ve widget eklenince onUpdate çağırır;
  * ayrıca HmWidgets her çizimden sonra saat başına bir alarm (ACTION_TICK) kurar. İkisinde de önce önbellekteki veriyle
  * hemen çizilir, sonra veri 30 dakikadan eskiyse arka planda yenilenip yeniden çizilir.
  */

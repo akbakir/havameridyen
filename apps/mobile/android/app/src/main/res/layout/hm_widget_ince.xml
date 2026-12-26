@@ -36,7 +36,7 @@
             android:id="@+id/w_temp"
             android:textSize="34dp"
             android:textColor="@color/hm_w_text"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="sans-serif"
             android:includeFontPadding="false"
             android:maxLines="1"
             android:text="—"
@@ -52,29 +52,29 @@
 
             <TextView
                 android:id="@+id/w_cond"
-                android:textSize="14dp"
+                android:textSize="13dp"
                 android:textColor="@color/hm_w_text"
                 android:ellipsize="end"
                 android:includeFontPadding="false"
                 android:maxLines="2"
-                android:textStyle="bold"
+                android:fontFamily="sans-serif"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
             <TextView
                 android:id="@+id/w_p"
-                android:textSize="11.5dp"
+                android:textSize="11dp"
                 android:textColor="@color/hm_w_rain"
                 android:ellipsize="end"
                 android:includeFontPadding="false"
                 android:maxLines="1"
-                android:fontFamily="sans-serif-medium"
+                android:fontFamily="sans-serif"
                 android:layout_width="match_parent"
                 android:layout_marginTop="2dp"
                 android:visibility="gone"
                 android:layout_height="wrap_content" />
             <TextView
                 android:id="@+id/w_minmax"
-                android:textSize="13dp"
+                android:textSize="12.5dp"
                 android:textColor="@color/hm_w_text"
                 android:ellipsize="end"
                 android:includeFontPadding="false"
@@ -98,12 +98,12 @@
 
             <TextView
                 android:id="@+id/w_place"
-                android:textSize="13.5dp"
+                android:textSize="12.5dp"
                 android:textColor="@color/hm_w_text"
                 android:ellipsize="end"
                 android:includeFontPadding="false"
                 android:maxLines="1"
-                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/app_name"
                 android:maxWidth="78dp"
                 android:layout_width="wrap_content"
@@ -115,7 +115,7 @@
                 android:ellipsize="end"
                 android:includeFontPadding="false"
                 android:maxLines="1"
-                android:fontFamily="sans-serif-medium"
+                android:fontFamily="sans-serif"
                 android:layout_marginTop="2dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content" />

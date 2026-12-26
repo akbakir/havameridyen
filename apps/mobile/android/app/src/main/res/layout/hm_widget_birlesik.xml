@@ -31,12 +31,12 @@
 
             <TextView
                 android:id="@+id/w_place"
-                android:textSize="14dp"
+                android:textSize="13dp"
                 android:textColor="@color/hm_w_text"
                 android:ellipsize="end"
                 android:includeFontPadding="false"
                 android:maxLines="1"
-                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/app_name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
@@ -53,7 +53,7 @@
                 android:id="@+id/w_temp"
                 android:textSize="34dp"
                 android:textColor="@color/hm_w_text"
-                android:fontFamily="sans-serif-medium"
+                android:fontFamily="sans-serif"
                 android:includeFontPadding="false"
                 android:maxLines="1"
                 android:text="—"
@@ -61,12 +61,12 @@
                 android:layout_height="wrap_content" />
             <TextView
                 android:id="@+id/w_cond"
-                android:textSize="11.5dp"
+                android:textSize="11dp"
                 android:textColor="@color/hm_w_text"
                 android:ellipsize="end"
                 android:includeFontPadding="false"
                 android:maxLines="2"
-                android:textStyle="bold"
+                android:fontFamily="sans-serif"
                 android:layout_width="match_parent"
                 android:layout_marginTop="2dp"
                 android:layout_height="wrap_content" />
@@ -77,7 +77,7 @@
                 android:ellipsize="end"
                 android:includeFontPadding="false"
                 android:maxLines="1"
-                android:fontFamily="sans-serif-medium"
+                android:fontFamily="sans-serif"
                 android:layout_marginTop="2dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content" />
@@ -108,12 +108,12 @@
 
                     <TextView
                         android:id="@+id/w_d0_n"
-                        android:textSize="11.5dp"
+                        android:textSize="11dp"
                         android:textColor="@color/hm_w_text"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:textStyle="bold"
+                        android:fontFamily="sans-serif-medium"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                     <ImageView
@@ -130,7 +130,7 @@
 
                         <TextView
                             android:id="@+id/w_d0_min"
-                            android:textSize="12.5dp"
+                            android:textSize="12dp"
                             android:textColor="@color/hm_w_min"
                             android:ellipsize="end"
                             android:includeFontPadding="false"
@@ -140,7 +140,7 @@
                             android:layout_height="wrap_content" />
                         <TextView
                             android:id="@+id/w_d0_max"
-                            android:textSize="12.5dp"
+                            android:textSize="12dp"
                             android:textColor="@color/hm_w_max"
                             android:ellipsize="end"
                             android:includeFontPadding="false"
@@ -152,12 +152,12 @@
                     </LinearLayout>
                     <TextView
                         android:id="@+id/w_d0_p"
-                        android:textSize="9.5dp"
+                        android:textSize="9dp"
                         android:textColor="@color/hm_w_rain"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="sans-serif"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                     <ImageView
@@ -178,12 +178,12 @@
 
                     <TextView
                         android:id="@+id/w_d1_n"
-                        android:textSize="11.5dp"
+                        android:textSize="11dp"
                         android:textColor="@color/hm_w_text"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:textStyle="bold"
+                        android:fontFamily="sans-serif-medium"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                     <ImageView
@@ -200,7 +200,7 @@
 
                         <TextView
                             android:id="@+id/w_d1_min"
-                            android:textSize="12.5dp"
+                            android:textSize="12dp"
                             android:textColor="@color/hm_w_min"
                             android:ellipsize="end"
                             android:includeFontPadding="false"
@@ -210,7 +210,7 @@
                             android:layout_height="wrap_content" />
                         <TextView
                             android:id="@+id/w_d1_max"
-                            android:textSize="12.5dp"
+                            android:textSize="12dp"
                             android:textColor="@color/hm_w_max"
                             android:ellipsize="end"
                             android:includeFontPadding="false"
@@ -222,12 +222,12 @@
                     </LinearLayout>
                     <TextView
                         android:id="@+id/w_d1_p"
-                        android:textSize="9.5dp"
+                        android:textSize="9dp"
                         android:textColor="@color/hm_w_rain"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="sans-serif"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                     <ImageView
@@ -248,12 +248,12 @@
 
                     <TextView
                         android:id="@+id/w_d2_n"
-                        android:textSize="11.5dp"
+                        android:textSize="11dp"
                         android:textColor="@color/hm_w_text"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:textStyle="bold"
+                        android:fontFamily="sans-serif-medium"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                     <ImageView
@@ -270,7 +270,7 @@
 
                         <TextView
                             android:id="@+id/w_d2_min"
-                            android:textSize="12.5dp"
+                            android:textSize="12dp"
                             android:textColor="@color/hm_w_min"
                             android:ellipsize="end"
                             android:includeFontPadding="false"
@@ -280,7 +280,7 @@
                             android:layout_height="wrap_content" />
                         <TextView
                             android:id="@+id/w_d2_max"
-                            android:textSize="12.5dp"
+                            android:textSize="12dp"
                             android:textColor="@color/hm_w_max"
                             android:ellipsize="end"
                             android:includeFontPadding="false"
@@ -292,12 +292,12 @@
                     </LinearLayout>
                     <TextView
                         android:id="@+id/w_d2_p"
-                        android:textSize="9.5dp"
+                        android:textSize="9dp"
                         android:textColor="@color/hm_w_rain"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="sans-serif"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                     <ImageView
@@ -318,12 +318,12 @@
 
                     <TextView
                         android:id="@+id/w_d3_n"
-                        android:textSize="11.5dp"
+                        android:textSize="11dp"
                         android:textColor="@color/hm_w_text"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:textStyle="bold"
+                        android:fontFamily="sans-serif-medium"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                     <ImageView
@@ -340,7 +340,7 @@
 
                         <TextView
                             android:id="@+id/w_d3_min"
-                            android:textSize="12.5dp"
+                            android:textSize="12dp"
                             android:textColor="@color/hm_w_min"
                             android:ellipsize="end"
                             android:includeFontPadding="false"
@@ -350,7 +350,7 @@
                             android:layout_height="wrap_content" />
                         <TextView
                             android:id="@+id/w_d3_max"
-                            android:textSize="12.5dp"
+                            android:textSize="12dp"
                             android:textColor="@color/hm_w_max"
                             android:ellipsize="end"
                             android:includeFontPadding="false"
@@ -362,12 +362,12 @@
                     </LinearLayout>
                     <TextView
                         android:id="@+id/w_d3_p"
-                        android:textSize="9.5dp"
+                        android:textSize="9dp"
                         android:textColor="@color/hm_w_rain"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="sans-serif"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                     <ImageView
@@ -400,12 +400,12 @@
 
                     <TextView
                         android:id="@+id/w_h0_t"
-                        android:textSize="11.5dp"
+                        android:textSize="11dp"
                         android:textColor="@color/hm_w_text"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:textStyle="bold"
+                        android:fontFamily="sans-serif"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                     <ImageView
@@ -416,7 +416,7 @@
                         android:scaleType="fitCenter" />
                     <TextView
                         android:id="@+id/w_h0_v"
-                        android:textSize="13dp"
+                        android:textSize="12.5dp"
                         android:textColor="@color/hm_w_text"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
@@ -426,12 +426,12 @@
                         android:layout_height="wrap_content" />
                     <TextView
                         android:id="@+id/w_h0_p"
-                        android:textSize="9.5dp"
+                        android:textSize="8.5dp"
                         android:textColor="@color/hm_w_rain"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="sans-serif"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                 </LinearLayout>
@@ -444,12 +444,12 @@
 
                     <TextView
                         android:id="@+id/w_h1_t"
-                        android:textSize="11.5dp"
+                        android:textSize="11dp"
                         android:textColor="@color/hm_w_text"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:textStyle="bold"
+                        android:fontFamily="sans-serif"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                     <ImageView
@@ -460,7 +460,7 @@
                         android:scaleType="fitCenter" />
                     <TextView
                         android:id="@+id/w_h1_v"
-                        android:textSize="13dp"
+                        android:textSize="12.5dp"
                         android:textColor="@color/hm_w_text"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
@@ -470,12 +470,12 @@
                         android:layout_height="wrap_content" />
                     <TextView
                         android:id="@+id/w_h1_p"
-                        android:textSize="9.5dp"
+                        android:textSize="8.5dp"
                         android:textColor="@color/hm_w_rain"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="sans-serif"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                 </LinearLayout>
@@ -488,12 +488,12 @@
 
                     <TextView
                         android:id="@+id/w_h2_t"
-                        android:textSize="11.5dp"
+                        android:textSize="11dp"
                         android:textColor="@color/hm_w_text"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:textStyle="bold"
+                        android:fontFamily="sans-serif"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                     <ImageView
@@ -504,7 +504,7 @@
                         android:scaleType="fitCenter" />
                     <TextView
                         android:id="@+id/w_h2_v"
-                        android:textSize="13dp"
+                        android:textSize="12.5dp"
                         android:textColor="@color/hm_w_text"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
@@ -514,12 +514,12 @@
                         android:layout_height="wrap_content" />
                     <TextView
                         android:id="@+id/w_h2_p"
-                        android:textSize="9.5dp"
+                        android:textSize="8.5dp"
                         android:textColor="@color/hm_w_rain"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="sans-serif"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                 </LinearLayout>
@@ -532,12 +532,12 @@
 
                     <TextView
                         android:id="@+id/w_h3_t"
-                        android:textSize="11.5dp"
+                        android:textSize="11dp"
                         android:textColor="@color/hm_w_text"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:textStyle="bold"
+                        android:fontFamily="sans-serif"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                     <ImageView
@@ -548,7 +548,7 @@
                         android:scaleType="fitCenter" />
                     <TextView
                         android:id="@+id/w_h3_v"
-                        android:textSize="13dp"
+                        android:textSize="12.5dp"
                         android:textColor="@color/hm_w_text"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
@@ -558,12 +558,12 @@
                         android:layout_height="wrap_content" />
                     <TextView
                         android:id="@+id/w_h3_p"
-                        android:textSize="9.5dp"
+                        android:textSize="8.5dp"
                         android:textColor="@color/hm_w_rain"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="sans-serif"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                 </LinearLayout>
@@ -576,12 +576,12 @@
 
                     <TextView
                         android:id="@+id/w_h4_t"
-                        android:textSize="11.5dp"
+                        android:textSize="11dp"
                         android:textColor="@color/hm_w_text"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:textStyle="bold"
+                        android:fontFamily="sans-serif"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                     <ImageView
@@ -592,7 +592,7 @@
                         android:scaleType="fitCenter" />
                     <TextView
                         android:id="@+id/w_h4_v"
-                        android:textSize="13dp"
+                        android:textSize="12.5dp"
                         android:textColor="@color/hm_w_text"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
@@ -602,12 +602,12 @@
                         android:layout_height="wrap_content" />
                     <TextView
                         android:id="@+id/w_h4_p"
-                        android:textSize="9.5dp"
+                        android:textSize="8.5dp"
                         android:textColor="@color/hm_w_rain"
                         android:ellipsize="end"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="sans-serif"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                 </LinearLayout>

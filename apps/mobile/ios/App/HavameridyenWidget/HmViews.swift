@@ -47,7 +47,7 @@ struct HmSky {
         "dusk_cloud": HmSky(colors: [0x2C58A8, 0x5068B4, 0x7C72B4], glow: 0xFF9ED6, band: 0x181A5C),
         "night_clear": HmSky(colors: [0x1F2E6E, 0x2450AE], glow: 0x7896FF, band: 0x0B1A4A),
         "night_cloud": HmSky(colors: [0x1F326C, 0x2A56A6], glow: nil, band: 0x0B1C4A),
-        "rain": HmSky(colors: [0x0D3F86, 0x2F7CC8], glow: nil, band: 0x042654),
+        "rain": HmSky(colors: [0x16529E, 0x3C8AD4], glow: nil, band: 0x053066),
         "rain_n": HmSky(colors: [0x1F3266, 0x1E4E92], glow: nil, band: 0x0A1C46),
         "snow": HmSky(colors: [0x2459AE, 0x3F7CCC], glow: 0xBEE1FF, band: 0x062254),
         "snow_n": HmSky(colors: [0x223A78, 0x2F5AA8], glow: 0x6E8CDC, band: 0x0D204E),
@@ -206,8 +206,9 @@ struct WxIcon: View {
     }
 }
 
+/// Kalınlık (26 Ara 2026): yalnız saatlik ve en düşük / en yüksek sıcaklıklar kalın; yer ve gün adları orta; kalanı normal
 extension Text {
-    func hm(_ size: CGFloat, _ color: Color = HmColor.text, weight: Font.Weight = .semibold) -> some View {
+    func hm(_ size: CGFloat, _ color: Color = HmColor.text, weight: Font.Weight = .regular) -> some View {
         self.font(.system(size: size, weight: weight)).foregroundColor(color).lineLimit(1)
     }
 }
@@ -278,14 +279,14 @@ struct SlotCell: View {
     let k: CGFloat
     let icon: CGFloat
     let temp: CGFloat
-    var hour: CGFloat = 12
+    var hour: CGFloat = 11.5
     var hourColor = HmColor.text
     var body: some View {
         VStack(spacing: 0) {
-            Text(String(format: "%02d", s.hour)).hm(hour * k, hourColor, weight: .bold)
+            Text(String(format: "%02d", s.hour)).hm(hour * k, hourColor)
             WxIcon(name: s.icon, size: icon * k)
             Text(HmFmt.deg(s.temp)).hm(temp * k, weight: .bold)
-            Text(s.wet ? HmFmt.mm(s.mm) : " ").hm(10 * k, HmColor.rain).minimumScaleFactor(0.7)
+            Text(s.wet ? HmFmt.mm(s.mm) : " ").hm(9 * k, HmColor.rain).minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity)
     }
@@ -300,10 +301,10 @@ struct DayCell: View {
     var gap: CGFloat = 2
     var body: some View {
         VStack(spacing: 0) {
-            Text(c.dayName(d)).hm(12 * k, weight: .bold)
+            Text(c.dayName(d)).hm(11.5 * k, weight: .medium)
             WxIcon(name: c.dayIcon(d), size: icon * k)
             MinMax(min: d.min, max: d.max, size: temp * k)
-            Text(d.wet ? HmFmt.mm(d.mm) : " ").hm(10 * k, HmColor.rain).minimumScaleFactor(0.7)
+            Text(d.wet ? HmFmt.mm(d.mm) : " ").hm(9.5 * k, HmColor.rain).minimumScaleFactor(0.7)
             AgreeBar(level: d.level, k: k).padding(.top, gap * k)
         }
         .frame(maxWidth: .infinity)
@@ -315,7 +316,7 @@ struct SlotRow: View {
     let k: CGFloat
     let icon: CGFloat
     let temp: CGFloat
-    var hour: CGFloat = 12
+    var hour: CGFloat = 11.5
     var hourColor = HmColor.text
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
@@ -334,9 +335,9 @@ struct SmallView: View {
         Scaled(width: HmGeo.small, height: HmGeo.small) { k in
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .firstTextBaseline, spacing: 4 * k) {
-                    Text(c.snap.place).hm(15 * k, weight: .bold)
+                    Text(c.snap.place).hm(14 * k, weight: .medium)
                     Spacer(minLength: 0)
-                    Text(c.time).hm(13 * k).layoutPriority(1)
+                    Text(c.time).hm(12 * k).layoutPriority(1)
                 }
                 HStack(spacing: 0) {
                     WxIcon(name: c.look.icon, size: 74 * k).padding(.leading, -5 * k)
@@ -345,9 +346,9 @@ struct SmallView: View {
                 }
                 .padding(.top, 2 * k)
                 Spacer(minLength: 0)
-                Text(c.cond).hm(15 * k, weight: .bold).minimumScaleFactor(0.7)
+                Text(c.cond).hm(14 * k).minimumScaleFactor(0.7)
                 HStack(alignment: .firstTextBaseline, spacing: 4 * k) {
-                    MinMaxPill(c: c, k: k, size: 13.5).padding(.leading, -2 * k)
+                    MinMaxPill(c: c, k: k, size: 13).padding(.leading, -2 * k)
                     Spacer(minLength: 0)
                     Text(c.rainToday).hm(12 * k)
                 }
@@ -370,10 +371,10 @@ struct HeaderRow: View {
             Text(c.temp).hm(42 * k).fixedSize()
             VStack(alignment: .leading, spacing: 1 * k) {
                 HStack(spacing: 7 * k) {
-                    Text(c.snap.place).hm(15 * k, weight: .bold).minimumScaleFactor(0.7)
-                    if minMax { MinMaxPill(c: c, k: k, size: 12.5) }
+                    Text(c.snap.place).hm(14 * k, weight: .medium).minimumScaleFactor(0.7)
+                    if minMax { MinMaxPill(c: c, k: k, size: 12) }
                 }
-                Text(sub).hm(12.5 * k).minimumScaleFactor(0.7)
+                Text(sub).hm(12 * k).minimumScaleFactor(0.7)
             }
             Spacer(minLength: 0)
             WxIcon(name: c.look.icon, size: 60 * k)
@@ -396,7 +397,7 @@ struct MediumDaysView: View {
                     } else {
                         HStack(alignment: .top, spacing: 0) {
                             ForEach(Array(c.snap.days.prefix(4).enumerated()), id: \.offset) { _, d in
-                                DayCell(c: c, d: d, k: k, icon: 40, temp: 15, gap: 3)
+                                DayCell(c: c, d: d, k: k, icon: 40, temp: 14.5, gap: 3)
                             }
                         }
                         .padding(.horizontal, 8 * k)
@@ -420,7 +421,7 @@ struct MediumHoursView: View {
                     if c.snap.slots.isEmpty {
                         HmEmpty(k: k)
                     } else {
-                        SlotRow(slots: c.snap.slots.prefix(5), k: k, icon: 42, temp: 17, hour: 13).padding(.horizontal, 8 * k)
+                        SlotRow(slots: c.snap.slots.prefix(5), k: k, icon: 42, temp: 16.5, hour: 12.5).padding(.horizontal, 8 * k)
                     }
                 }
                 .frame(height: g.size.height - top)
@@ -440,11 +441,11 @@ struct MediumMixView: View {
             let days = g.size.height * HmGeo.mixDays / HmGeo.small
             HStack(spacing: 0) {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(c.snap.place).hm(15 * k, weight: .bold).minimumScaleFactor(0.7)
+                    Text(c.snap.place).hm(14 * k, weight: .medium).minimumScaleFactor(0.7)
                     WxIcon(name: c.look.icon, size: 54 * k).padding(.leading, -4 * k)
                     Text(c.temp).hm(37 * k).minimumScaleFactor(0.7)
                     Spacer(minLength: 0)
-                    Text(c.cond).font(.system(size: 12 * k, weight: .bold)).foregroundColor(.white)
+                    Text(c.cond).font(.system(size: 11.5 * k)).foregroundColor(.white)
                         .lineLimit(2).minimumScaleFactor(0.75).fixedSize(horizontal: false, vertical: true)
                     Text(c.time).hm(11 * k)
                 }
@@ -456,12 +457,12 @@ struct MediumMixView: View {
                     } else {
                         HStack(alignment: .top, spacing: 0) {
                             ForEach(Array(c.snap.days.prefix(4).enumerated()), id: \.offset) { _, d in
-                                DayCell(c: c, d: d, k: k, icon: 28, temp: 14)
+                                DayCell(c: c, d: d, k: k, icon: 28, temp: 13.5)
                             }
                         }
                         .padding(.top, 5 * k)
                         .frame(height: days, alignment: .top)
-                        SlotRow(slots: c.snap.slots.prefix(5), k: k, icon: 26, temp: 15, hourColor: HmColor.hour)
+                        SlotRow(slots: c.snap.slots.prefix(5), k: k, icon: 26, temp: 14.5, hourColor: HmColor.hour)
                             .padding(.top, 7 * k)
                             .frame(height: g.size.height - days, alignment: .top)
                     }
@@ -484,15 +485,15 @@ struct LargeView: View {
                 HStack(spacing: 0) {
                     VStack(alignment: .leading, spacing: 2 * k) {
                         HStack(alignment: .firstTextBaseline, spacing: 6 * k) {
-                            Text(c.snap.place).hm(17 * k, weight: .bold)
-                            Text(c.time).hm(13 * k)
+                            Text(c.snap.place).hm(16 * k, weight: .medium)
+                            Text(c.time).hm(12 * k)
                         }
                         HStack(spacing: 12 * k) {
                             Text(c.temp).hm(58 * k).fixedSize()
                             VStack(alignment: .leading, spacing: 2 * k) {
-                                Text(c.cond).font(.system(size: 16 * k, weight: .bold)).foregroundColor(.white)
+                                Text(c.cond).font(.system(size: 15 * k)).foregroundColor(.white)
                                     .lineLimit(2).minimumScaleFactor(0.7)
-                                MinMaxPill(c: c, k: k, size: 13.5).padding(.leading, -2 * k)
+                                MinMaxPill(c: c, k: k, size: 13).padding(.leading, -2 * k)
                                 if !c.rainToday.isEmpty { Text("bugün " + c.rainToday).hm(12 * k) }
                             }
                         }
@@ -505,7 +506,7 @@ struct LargeView: View {
                 if c.snap.now == nil {
                     HmEmpty(k: k)
                 } else {
-                    SlotRow(slots: c.snap.slots.prefix(6), k: k, icon: 34, temp: 15)
+                    SlotRow(slots: c.snap.slots.prefix(6), k: k, icon: 34, temp: 14.5)
                         .padding(.horizontal, 8 * k).padding(.top, 8 * k)
                     Rectangle().fill(Color.white.opacity(0.28)).frame(height: 1)
                         .padding(.horizontal, 16 * k).padding(.top, 5 * k)
@@ -527,13 +528,13 @@ struct DayRow: View {
     let k: CGFloat
     var body: some View {
         HStack(spacing: 0) {
-            Text(c.dayName(d)).hm(15 * k, weight: .bold).frame(width: 60 * k, alignment: .leading)
+            Text(c.dayName(d)).hm(14.5 * k, weight: .medium).frame(width: 60 * k, alignment: .leading)
             WxIcon(name: c.dayIcon(d), size: 31 * k)
-            Text(d.wet ? HmFmt.mm(d.mm) : "").hm(12 * k, HmColor.rain).padding(.leading, 12 * k)
+            Text(d.wet ? HmFmt.mm(d.mm) : "").hm(11.5 * k, HmColor.rain).padding(.leading, 12 * k)
             Spacer(minLength: 0)
-            Text(HmFmt.deg(d.min)).hm(15 * k, HmColor.min, weight: .bold).frame(width: 38 * k, alignment: .trailing)
+            Text(HmFmt.deg(d.min)).hm(14.5 * k, HmColor.min, weight: .bold).frame(width: 38 * k, alignment: .trailing)
             AgreeBar(level: d.level, k: k, width: 34).padding(.horizontal, 9 * k)
-            Text(HmFmt.deg(d.max)).hm(15 * k, HmColor.max, weight: .bold).frame(width: 38 * k, alignment: .leading)
+            Text(HmFmt.deg(d.max)).hm(14.5 * k, HmColor.max, weight: .bold).frame(width: 38 * k, alignment: .leading)
         }
     }
 }

@@ -8,12 +8,10 @@
     <color name="hm_w_min">#FF8CCBFF</color> <!-- en düşük sıcaklık: mavi -->
     <color name="hm_w_max">#FFFF5252</color> <!-- en yüksek sıcaklık: kırmızı -->
     <string name="hm_widget_k">havameridyen · Küçük</string>
-    <string name="hm_widget_g1">havameridyen · Sonraki saatler</string>
     <string name="hm_widget_g2">havameridyen · Günler</string>
     <string name="hm_widget_i">havameridyen · İnce</string>
     <string name="hm_widget_gs">havameridyen · Günler ve saatler</string>
     <string name="hm_widget_k_desc">Şimdiki saat: 5 modelin ortancası ve uyumu</string>
-    <string name="hm_widget_g1_desc">Şimdi ve sonraki 15 saat</string>
     <string name="hm_widget_g2_desc">Şimdi ve 4 gün</string>
     <string name="hm_widget_i_desc">Tek satır: şimdiki saat</string>
     <string name="hm_widget_gs_desc">Şimdi, 4 gün ve sonraki 15 saat</string>
