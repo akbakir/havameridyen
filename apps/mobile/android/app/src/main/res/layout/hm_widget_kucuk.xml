@@ -82,36 +82,17 @@
                     android:layout_height="wrap_content" />
             </LinearLayout>
         </LinearLayout>
-        <LinearLayout
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
+        <TextView
+            android:id="@+id/w_cond"
+            android:textSize="12dp"
+            android:textColor="@color/hm_w_text"
+            android:ellipsize="end"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:fontFamily="sans-serif"
             android:layout_width="match_parent"
             android:layout_marginTop="2dp"
-            android:layout_height="wrap_content">
-
-            <TextView
-                android:id="@+id/w_cond"
-                android:textSize="11.5dp"
-                android:textColor="@color/hm_w_text"
-                android:ellipsize="end"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:fontFamily="sans-serif"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:layout_height="wrap_content" />
-            <TextView
-                android:id="@+id/w_p"
-                android:textSize="9.5dp"
-                android:textColor="@color/hm_w_rain"
-                android:ellipsize="end"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:fontFamily="sans-serif"
-                android:layout_marginStart="4dp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-        </LinearLayout>
+            android:layout_height="wrap_content" />
         <LinearLayout
             android:orientation="horizontal"
             android:gravity="center_vertical"
@@ -141,23 +122,15 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content" />
             </LinearLayout>
-            <ImageView
-                android:id="@+id/w_dot"
-                android:layout_width="6dp"
-                android:layout_height="6dp"
-                android:importantForAccessibility="no"
-                android:scaleType="fitCenter"
-                android:src="@drawable/w_dot"
-                android:visibility="gone" />
             <TextView
-                android:id="@+id/w_agree"
+                android:id="@+id/w_p"
                 android:textSize="9.5dp"
-                android:textColor="@color/hm_w_text"
+                android:textColor="@color/hm_w_rain"
                 android:ellipsize="end"
                 android:includeFontPadding="false"
                 android:maxLines="1"
                 android:fontFamily="sans-serif"
-                android:layout_marginStart="3dp"
+                android:layout_marginStart="4dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content" />
         </LinearLayout>

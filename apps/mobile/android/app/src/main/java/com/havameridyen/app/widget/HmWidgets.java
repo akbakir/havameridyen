@@ -308,7 +308,7 @@ public final class HmWidgets {
     }
 
     // Hangi düzende hangi görünüm var (yanlış kimlik widget'ı "yüklenemedi" yapar):
-    //   K: yer, saat, en/en düşük, nokta, uyum yazısı · G2: yer, saat, günler
+    //   K: yer, saat, en/en düşük, bugünün yağışı · G2: yer, saat, günler
     //   G1: yer, saat, saat dilimleri · GS: yer, saat, günler, saat dilimleri (widget6)
     //   B: yer, saat, en/en düşük, bugünün yağışı, 6 dilim, 5 gün (25 Ara)
     private static int slotCount(int k) { return k == KIND_B ? 6 : 5; }
@@ -316,8 +316,6 @@ public final class HmWidgets {
     private static boolean hasPlace(int k) { return true; }
     private static boolean hasTime(int k) { return true; }
     private static boolean hasMinmax(int k) { return k == KIND_K || k == KIND_B; }
-    private static boolean hasDot(int k) { return k == KIND_K; }
-    private static boolean hasAgree(int k) { return k == KIND_K; }
     private static boolean hasHours(int k) { return k == KIND_G1 || k == KIND_GS || k == KIND_B; }
     private static boolean hasDays(int k) { return k == KIND_G2 || k == KIND_GS || k == KIND_B; }
     private static boolean hasNowRain(int k) { return k == KIND_K || k == KIND_B; } // bugünün toplamı
@@ -342,8 +340,6 @@ public final class HmWidgets {
             v.setTextViewText(R.id.w_cond, d == null ? "Veri bekleniyor" : "Veri eski");
             if (hasTime(kind)) v.setTextViewText(R.id.w_time, "");
             if (hasMinmax(kind)) v.setViewVisibility(R.id.w_minmax, View.INVISIBLE);
-            if (hasDot(kind)) v.setViewVisibility(R.id.w_dot, View.GONE);
-            if (hasAgree(kind)) v.setTextViewText(R.id.w_agree, "");
             if (hasNowRain(kind)) v.setTextViewText(R.id.w_p, "");
             if (hasHours(kind)) for (int k = 0; k < slotCount(kind); k++) hideSlot(v, k);
             if (hasDays(kind)) for (int k = 0; k < dayCount(kind); k++) hideDay(v, k);
@@ -368,13 +364,6 @@ public final class HmWidgets {
             v.setTextViewText(R.id.w_minmax, minmaxText(today, null));
         }
 
-        String level = now.optString("level", "na");
-        if (hasDot(kind)) {
-            int col = levelColor(level);
-            v.setViewVisibility(R.id.w_dot, col == 0 ? View.GONE : View.VISIBLE);
-            if (col != 0) v.setInt(R.id.w_dot, "setColorFilter", col);
-        }
-        if (hasAgree(kind)) v.setTextViewText(R.id.w_agree, levelText(level));
         JSONArray slots = d.optJSONArray("s");
         int s0 = slots == null ? -1 : slotIndex(slots, now.optString("t"));
         if (hasNowRain(kind)) {
@@ -561,14 +550,6 @@ public final class HmWidgets {
         }
     }
 
-    private static String levelText(String l) {
-        switch (l) {
-            case "ok": return "hemfikir";
-            case "partial": return "kısmen";
-            case "split": return "ayrışıyor";
-            default: return "";
-        }
-    }
 
     // ---- ikon ve gökyüzü: uygulamadaki condView ile aynı kural (src/icons.jsx) ---------------------------------
 

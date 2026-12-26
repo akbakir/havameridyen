@@ -162,9 +162,8 @@ L = {}
 L["kucuk"] = root("kucuk", "Küçük · 2×1: şimdiki saat", col(
     row(icon(32, ms=-3), temp(27, ms=2),
         col(place(11.5), text("w_time", 10, mt=1), w=0, wt=1, ms=4, gravity="end"), w=M),
-    row(text("w_cond", 11.5, w=0, wt=1), text("w_p", 9.5, "rain", ms=4), w=M, mt=2),
-    row(col(pill(10.5), w=0, wt=1), img("w_dot", 6, src="@drawable/w_dot", visibility="gone"),
-        text("w_agree", 9.5, ms=3), w=M, mt=2),
+    text("w_cond", 12, w=M, mt=2),
+    row(col(pill(10.5), w=0, wt=1), text("w_p", 9.5, "rain", ms=4), w=M, mt=2),
     w=M, h=M, gravity="center_vertical", ps=12, pe=12, pt=6, pb=6))
 L["gun"] = root("satir", "Günler · 4×1: şimdi + 4 gün", row(
     side(84, 27, 23), band("w_band", "r", *[day(i, 26) for i in range(4)], w=0, h=M, wt=1, ps=4, pe=6), w=M, h=M))
