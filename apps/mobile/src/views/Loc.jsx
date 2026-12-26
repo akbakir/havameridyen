@@ -9,7 +9,7 @@ import { watchFavorite, reverseName, searchLocations } from "../api";
 import { parseT, tsiNowHour } from "../format";
 import { SKY, WxIcon, condView, sunOf } from "../icons";
 import { nowIndex } from "../data";
-import { placeKey, placeLabel } from "../store";
+import { placeKey, placeLabel, provName } from "../store";
 import { MENU } from "./Sheet";
 
 // Favori kartı (28 Ekim; site favorileri ve widget'la aynı istek, aynı önbellek: 5 gün, varsayılan 5 modelin ortak
@@ -312,7 +312,7 @@ export default function Loc({ place, favorites, onPick, onMove, onRemove, onAddF
           {results.map((r, i) => (
             <button key={`${r.lat},${r.lon},${i}`} type="button" onClick={() => onPick(r)}>
               <span>{r.name}</span>
-              <small>{[r.admin1, r.country].filter(Boolean).join(", ")}</small>
+              <small>{[provName(r.admin1), r.country].filter(Boolean).join(", ")}</small>
             </button>
           ))}
         </div>

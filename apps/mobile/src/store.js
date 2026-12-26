@@ -46,4 +46,9 @@ export function savePrefs(p) {
 }
 
 export const placeKey = (p) => `${p.lat.toFixed(2)},${p.lon.toFixed(2)}`;
-export const placeLabel = (p) => (p.admin1 && p.admin1 !== p.name ? `${p.name}, ${p.admin1}` : p.name);
+// İl adı sade yazılır: konum servisi bazı illeri "Bursa İli" diye veriyor ("Bursa, Bursa İli" görünüyordu, 26 Ara 2026)
+export const provName = (a) => (a ? String(a).replace(/ (İli|ili|Province)$/, "") : null);
+export const placeLabel = (p) => {
+  const il = provName(p.admin1);
+  return il && il !== p.name ? `${p.name}, ${il}` : p.name;
+};
