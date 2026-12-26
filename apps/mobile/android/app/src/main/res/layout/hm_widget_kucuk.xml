@@ -33,21 +33,21 @@
 
             <ImageView
                 android:id="@+id/w_icon"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
+                android:layout_width="31dp"
+                android:layout_height="31dp"
                 android:importantForAccessibility="no"
                 android:scaleType="fitCenter"
                 android:src="@drawable/wx_cloud"
                 android:layout_marginStart="-3dp" />
             <TextView
                 android:id="@+id/w_temp"
-                android:textSize="27dp"
+                android:textSize="26dp"
                 android:textColor="@color/hm_w_text"
                 android:fontFamily="sans-serif"
                 android:includeFontPadding="false"
                 android:maxLines="1"
                 android:text="—"
-                android:layout_marginStart="2dp"
+                android:layout_marginStart="1dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content" />
             <LinearLayout
@@ -67,8 +67,13 @@
                     android:maxLines="1"
                     android:fontFamily="sans-serif-medium"
                     android:text="@string/app_name"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:layout_width="match_parent"
+                    android:layout_height="15dp"
+                    android:autoSizeTextType="uniform"
+                    android:autoSizeMinTextSize="8dp"
+                    android:autoSizeMaxTextSize="11.5dp"
+                    android:autoSizeStepGranularity="0.5dp"
+                    android:gravity="end" />
                 <TextView
                     android:id="@+id/w_time"
                     android:textSize="10dp"

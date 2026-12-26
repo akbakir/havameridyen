@@ -39,7 +39,11 @@
                 android:fontFamily="sans-serif-medium"
                 android:text="@string/app_name"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                android:layout_height="17dp"
+                android:autoSizeTextType="uniform"
+                android:autoSizeMinTextSize="8dp"
+                android:autoSizeMaxTextSize="13dp"
+                android:autoSizeStepGranularity="0.5dp" />
             <ImageView
                 android:id="@+id/w_icon"
                 android:layout_width="50dp"

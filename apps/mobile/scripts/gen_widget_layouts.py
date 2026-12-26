@@ -119,6 +119,12 @@ def place(s, **a):
     return text("w_place", s, med=True, text="@string/app_name", **a)
 
 
+def fit(s, h, **a):
+    """Dar yerdeki yer adı: sığmazsa 8 dp'ye kadar kendiliğinden küçülür (Android 8+), sonra kısalır"""
+    return place(s, w=M, h=h, autoSizeTextType="uniform", autoSizeMinTextSize="8dp", autoSizeMaxTextSize=f"{s}dp",
+                 autoSizeStepGranularity="0.5dp", **a)
+
+
 def day(i, ic, n=11, t=12, p=9):
     """Gün: ad, ikon, en düşük · en yüksek, mm, uyum çubuğu"""
     return col(text(f"w_d{i}_n", n, med=True), img(f"w_d{i}_i", ic),
@@ -143,7 +149,7 @@ def two(t):
 
 def side(w, ic, t):
     """4×1'lerin sol gökyüzü sütunu"""
-    return col(place(11, w=M), row(icon(ic, ms=-2), temp(t, ms=2)), two(text("w_cond", 9.5, w=M)), text("w_time", 9, mt=1),
+    return col(fit(11, 14), row(icon(ic, ms=-2), temp(t, ms=2)), two(text("w_cond", 9.5, w=M)), text("w_time", 9, mt=1),
                w=w, h=M, gravity="center_vertical", ps=12, pe=4)
 
 
@@ -160,8 +166,8 @@ def band(id, s, *k, **a):
 
 L = {}
 L["kucuk"] = root("kucuk", "Küçük · 2×1: şimdiki saat", col(
-    row(icon(32, ms=-3), temp(27, ms=2),
-        col(place(11.5), text("w_time", 10, mt=1), w=0, wt=1, ms=4, gravity="end"), w=M),
+    row(icon(31, ms=-3), temp(26, ms=1),
+        col(fit(11.5, 15, gravity="end"), text("w_time", 10, mt=1), w=0, wt=1, ms=4, gravity="end"), w=M),
     text("w_cond", 12, w=M, mt=2),
     row(col(pill(10.5), w=0, wt=1), text("w_p", 9.5, "rain", ms=4), w=M, mt=2),
     w=M, h=M, gravity="center_vertical", ps=12, pe=12, pt=6, pb=6))
@@ -170,7 +176,7 @@ L["gun"] = root("satir", "Günler · 4×1: şimdi + 4 gün", row(
 L["saat"] = root("satir", "Sonraki saatler · 4×1: şimdi + beş 3 saatlik dilim", row(
     side(84, 27, 23), band("w_band", "r", *[slot(i, 28) for i in range(5)], w=0, h=M, wt=1, ps=4, pe=6), w=M, h=M))
 L["birlesik"] = root("gs", "Günler ve saatler · 4×2: solda şimdi, sağda günler (üst) ve saatler (alt)", row(
-    col(place(13, w=M), icon(50, ms=-4, mt=2), temp(34), two(text("w_cond", 11, w=M, mt=2)),
+    col(fit(13, 17), icon(50, ms=-4, mt=2), temp(34), two(text("w_cond", 11, w=M, mt=2)),
         text("w_time", 10.5, mt=2), w=92, h=M, gravity="center_vertical", ps=13, pe=4),
     col(band("w_band", "tr", *[day(i, 27) for i in range(4)], w=M, h=0, wt=1, ps=4, pe=6),
         band("w_band2", "br", *[slot(i, 26) for i in range(5)], w=M, h=0, wt=1, ps=4, pe=6), w=0, h=M, wt=1), w=M, h=M))
