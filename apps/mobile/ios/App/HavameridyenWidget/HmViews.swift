@@ -335,14 +335,15 @@ struct SmallView: View {
         Scaled(width: HmGeo.small, height: HmGeo.small) { k in
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .firstTextBaseline, spacing: 4 * k) {
-                    Text(c.snap.place).hm(14 * k, weight: .medium).minimumScaleFactor(0.6)
+                    // Öncelik: boşluk (Spacer) yazıları gereksiz yere küçültmesin; önce saat, sonra yer adı yerini alır
+                    Text(c.snap.place).hm(14 * k, weight: .medium).minimumScaleFactor(0.6).layoutPriority(1)
                     Spacer(minLength: 0)
-                    Text(c.time).hm(12 * k).layoutPriority(1)
+                    Text(c.time).hm(12 * k).layoutPriority(2)
                 }
                 HStack(spacing: 0) {
                     WxIcon(name: c.look.icon, size: 74 * k).padding(.leading, -5 * k)
                     Spacer(minLength: 0)
-                    Text(c.temp).hm(46 * k).minimumScaleFactor(0.6)
+                    Text(c.temp).hm(46 * k).minimumScaleFactor(0.6).layoutPriority(1)
                 }
                 .padding(.top, 2 * k)
                 Spacer(minLength: 0)
@@ -376,6 +377,7 @@ struct HeaderRow: View {
                 }
                 Text(sub).hm(12 * k).minimumScaleFactor(0.7)
             }
+            .layoutPriority(1)
             Spacer(minLength: 0)
             WxIcon(name: c.look.icon, size: 60 * k)
         }
