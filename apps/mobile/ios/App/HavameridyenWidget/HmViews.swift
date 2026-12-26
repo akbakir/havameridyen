@@ -2,6 +2,7 @@
 // gökyüzü, kenarsız beyaz bulutlar, tahminler koyu bantta, 2 birimlik uyum çubuğu. Renkler src/icons.jsx SKY ile aynı.
 
 import SwiftUI
+import UIKit
 import WidgetKit
 
 // MARK: - Renkler (25 Ara 2026: canlı mavi-beyaz tasarım; gri ve kum rengi yok)
@@ -213,6 +214,17 @@ extension Text {
     }
 }
 
+/// Yazının tek satıra sığan en büyük boyu (26 Ara 2026): SwiftUI'nin minimumScaleFactor'ı yüksekliğe göre de küçültüyor
+/// (Küçük'te sıcaklık 46 yerine 27) ve sınırda yine "…" ile kesiyordu; genişlik ölçülüp boy buradan verilir.
+enum HmFit {
+    static func size(_ text: String, _ base: CGFloat, width: CGFloat, weight: UIFont.Weight = .regular, floor: CGFloat = 0.5) -> CGFloat {
+        guard width > 0, base > 0 else { return base }
+        let full = (text as NSString).size(withAttributes: [.font: UIFont.systemFont(ofSize: base, weight: weight)]).width
+        guard full > 0 else { return base }
+        return base * Swift.max(floor, Swift.min(1, width * 0.96 / full))
+    }
+}
+
 /// Önce en düşük (mavi), sonra en yüksek (kırmızı)
 struct MinMax: View {
     let min: Double?
@@ -343,7 +355,7 @@ struct SmallView: View {
                 HStack(spacing: 0) {
                     WxIcon(name: c.look.icon, size: 74 * k).padding(.leading, -5 * k)
                     Spacer(minLength: 0)
-                    Text(c.temp).hm(46 * k).minimumScaleFactor(0.6).layoutPriority(1)
+                    Text(c.temp).hm(HmFit.size(c.temp, 46 * k, width: 72 * k)).fixedSize()
                 }
                 .padding(.top, 2 * k)
                 Spacer(minLength: 0)
@@ -443,7 +455,9 @@ struct MediumMixView: View {
             let days = g.size.height * HmGeo.mixDays / HmGeo.small
             HStack(spacing: 0) {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(c.snap.place).hm(14 * k, weight: .medium).minimumScaleFactor(0.7)
+                    Text(c.snap.place)
+                        .hm(HmFit.size(c.snap.place, 14 * k, width: 78 * k, weight: .medium), weight: .medium)
+                        .minimumScaleFactor(0.8)
                     WxIcon(name: c.look.icon, size: 54 * k).padding(.leading, -4 * k)
                     Text(c.temp).hm(37 * k).minimumScaleFactor(0.7)
                     Spacer(minLength: 0)
